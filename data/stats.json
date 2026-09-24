@@ -1,0 +1,448 @@
+{
+ "county_area_km2": 43586,
+ "county_pop_worldpop2019": 500066,
+ "floods": {
+  "flood_2024_town": {
+   "label": "UNOSAT PlanetScope 05 May 2024 – Garissa Town",
+   "date": "2024-05-05",
+   "area_ha": 2152,
+   "area_in_county_ha": 584,
+   "pop_exposed": 12633
+  },
+  "flood_2024_tana": {
+   "label": "UNOSAT Sentinel-2 29 Apr 2024 – Tana River",
+   "date": "2024-04-29",
+   "area_ha": 8704,
+   "area_in_county_ha": 604,
+   "pop_exposed": 10932
+  },
+  "flood_2024_viirs": {
+   "label": "UNOSAT/NOAA VIIRS max flood 24–28 Apr 2024",
+   "date": "2024-04-28",
+   "area_ha": 15014,
+   "area_in_county_ha": 11821,
+   "pop_exposed": 3885
+  },
+  "flood_2023_town": {
+   "label": "UNOSAT Sentinel-2 26 Nov 2023 – Garissa City (El Niño)",
+   "date": "2023-11-26",
+   "area_ha": 4570,
+   "area_in_county_ha": 924,
+   "pop_exposed": 19001
+  },
+  "flood_2023_dadaab": {
+   "label": "UNOSAT Landsat-8/Sentinel-2 21–26 Nov 2023 – Dadaab (El Niño)",
+   "date": "2023-11-26",
+   "area_ha": 11063,
+   "area_in_county_ha": 10206,
+   "pop_exposed": 27655
+  },
+  "flood_2023_viirs": {
+   "label": "UNOSAT/NOAA VIIRS max flood 24–28 Nov 2023 (El Niño)",
+   "date": "2023-11-28",
+   "area_ha": 243942,
+   "area_in_county_ha": 198410,
+   "pop_exposed": 21123
+  }
+ },
+ "structures": {
+  "garissa_city_2023_analysed": 98070,
+  "garissa_city_2023_affected": 6480,
+  "dadaab_2023_analysed": 120425,
+  "dadaab_2023_affected": 4539,
+  "garissa_town_2024_affected": 3377,
+  "garissa_town_2024_possible_S2": 3440
+ },
+ "towns": 18,
+ "laghas": {
+  "segments": 1540,
+  "length_km": 13923,
+  "by_class_km": {
+   "I – Major lagha (≥2,000 km²)": 1718.0,
+   "II – Large lagha (500–2,000 km²)": 2346.0,
+   "III – Medium lagha (100–500 km²)": 4588.0,
+   "IV – Minor lagha / gully (15–100 km²)": 5271.0
+  },
+  "by_hazard_km": {
+   "High": 2501.0,
+   "Low": 5310.0,
+   "Moderate": 4246.0,
+   "Very High": 1865.0
+  }
+ },
+ "exposure": {
+  "schools": {
+   "total": 267,
+   "Moderate": 109,
+   "Low": 74,
+   "High": 71,
+   "Very High": 13,
+   "flooded_2023": 12,
+   "flooded_2024": 2
+  },
+  "health": {
+   "total": 87,
+   "Moderate": 38,
+   "High": 25,
+   "Low": 21,
+   "Very High": 3,
+   "flooded_2023": 3,
+   "flooded_2024": 0
+  },
+  "water_pans": {
+   "total": 322,
+   "Moderate": 150,
+   "Low": 123,
+   "High": 35,
+   "Very High": 14,
+   "flooded_2023": 13,
+   "flooded_2024": 1
+  },
+  "boreholes": {
+   "total": 190,
+   "Moderate": 73,
+   "High": 55,
+   "Very High": 36,
+   "Low": 26,
+   "flooded_2023": 33,
+   "flooded_2024": 25
+  }
+ },
+ "boreholes_functional": {
+  "Yes": 73,
+  "Fun": 41,
+  "No": 18,
+  "Par": 6,
+  "Non": 4
+ },
+ "elevation": {
+  "min": 4,
+  "max": 498,
+  "mean": 149
+ },
+ "lulc2010": {
+  "Urban / built-up": {
+   "km2": 1,
+   "pct": 0.0,
+   "color": "#e31a1c"
+  },
+  "Forest": {
+   "km2": 1342,
+   "pct": 3.03,
+   "color": "#1b7837"
+  },
+  "Water": {
+   "km2": 0,
+   "pct": 0.0,
+   "color": "#2c7fb8"
+  },
+  "Bare land": {
+   "km2": 290,
+   "pct": 0.65,
+   "color": "#e6c07b"
+  },
+  "Mangrove": {
+   "km2": 0,
+   "pct": 0.0,
+   "color": "#01665e"
+  },
+  "Shrubland": {
+   "km2": 20403,
+   "pct": 46.14,
+   "color": "#b8a07e"
+  },
+  "Grassland": {
+   "km2": 807,
+   "pct": 1.82,
+   "color": "#c2e699"
+  },
+  "Agriculture": {
+   "km2": 100,
+   "pct": 0.23,
+   "color": "#f781bf"
+  },
+  "Savannah": {
+   "km2": 21277,
+   "pct": 48.12,
+   "color": "#a6d96a"
+  },
+  "Wetland": {
+   "km2": 0,
+   "pct": 0.0,
+   "color": "#35978f"
+  }
+ },
+ "overlay_bounds": [
+  [
+   -2.0656,
+   38.6288
+  ],
+  [
+   1.0259,
+   41.5926
+  ]
+ ],
+ "nbs": {
+  "sites": 76,
+  "by_type": {
+   "Sand dam / sub-surface dam": 16,
+   "Off-channel water pan (diversion-fed)": 16,
+   "Flood detention & retention basin (hafir)": 14,
+   "Check dams, gully plugs & re-greening (land restoration)": 12,
+   "Flood-spreading bunds & spate irrigation (Zai/half-moons)": 10,
+   "Garissa Town flash-flood interception (detention basin + green corridor)": 8
+  },
+  "by_priority": {
+   "High": 40,
+   "Very High": 18,
+   "Medium": 18
+  },
+  "runoff_normal_m3": 1443888000.0,
+  "runoff_elnino_m3": 3369062000.0,
+  "diversions": 48,
+  "diversion_km": 63.7
+ },
+ "tana_riparian": {
+  "High": 7,
+  "Low": 25,
+  "Moderate": 17,
+  "Very High": 44
+ },
+ "seven_forks": {
+  "catchment_kiambere_km2": 11863,
+  "masinga_catchment_km2": 7119,
+  "masinga_to_garissa_km": 373,
+  "dist": {
+   "Masinga": 399,
+   "Kamburu": 383,
+   "Gitaru": 370,
+   "Kindaruma": 358,
+   "Kiambere": 323
+  }
+ },
+ "subcounties": [
+  {
+   "name": "Balambala",
+   "area_km2": 8004.0,
+   "worldpop2019_settled": 36668,
+   "schools": 26,
+   "health": 10,
+   "water_pans": 59,
+   "boreholes": 35,
+   "flood2023_km2": 43.7,
+   "flood2023_pct": 0.55,
+   "lagha_km": 1926,
+   "lagha_vhigh_km": 104,
+   "elev_min": 157,
+   "elev_mean": 290,
+   "elev_max": 498,
+   "color": "#e76f51"
+  },
+  {
+   "name": "Garissa Township",
+   "area_km2": 2385.0,
+   "worldpop2019_settled": 147518,
+   "schools": 27,
+   "health": 12,
+   "water_pans": 20,
+   "boreholes": 19,
+   "flood2023_km2": 50.3,
+   "flood2023_pct": 2.11,
+   "lagha_km": 502,
+   "lagha_vhigh_km": 21,
+   "elev_min": 131,
+   "elev_mean": 191,
+   "elev_max": 255,
+   "color": "#2a9d8f"
+  },
+  {
+   "name": "Dadaab",
+   "area_km2": 9676.0,
+   "worldpop2019_settled": 241340,
+   "schools": 77,
+   "health": 24,
+   "water_pans": 46,
+   "boreholes": 49,
+   "flood2023_km2": 751.0,
+   "flood2023_pct": 7.76,
+   "lagha_km": 2576,
+   "lagha_vhigh_km": 473,
+   "elev_min": 67,
+   "elev_mean": 126,
+   "elev_max": 182,
+   "color": "#e9c46a"
+  },
+  {
+   "name": "Lagdera",
+   "area_km2": 4901.0,
+   "worldpop2019_settled": 29382,
+   "schools": 29,
+   "health": 9,
+   "water_pans": 27,
+   "boreholes": 39,
+   "flood2023_km2": 859.3,
+   "flood2023_pct": 17.53,
+   "lagha_km": 1612,
+   "lagha_vhigh_km": 371,
+   "elev_min": 131,
+   "elev_mean": 202,
+   "elev_max": 370,
+   "color": "#7b2cbf"
+  },
+  {
+   "name": "Fafi",
+   "area_km2": 9133.0,
+   "worldpop2019_settled": 0,
+   "schools": 2,
+   "health": 0,
+   "water_pans": 20,
+   "boreholes": 1,
+   "flood2023_km2": 153.2,
+   "flood2023_pct": 1.68,
+   "lagha_km": 2305,
+   "lagha_vhigh_km": 15,
+   "elev_min": 64,
+   "elev_mean": 107,
+   "elev_max": 168,
+   "color": "#1d6fb8"
+  },
+  {
+   "name": "Hulugho",
+   "area_km2": 7244.0,
+   "worldpop2019_settled": 15978,
+   "schools": 40,
+   "health": 6,
+   "water_pans": 109,
+   "boreholes": 0,
+   "flood2023_km2": 135.9,
+   "flood2023_pct": 1.88,
+   "lagha_km": 1569,
+   "lagha_vhigh_km": 162,
+   "elev_min": 4,
+   "elev_mean": 54,
+   "elev_max": 127,
+   "color": "#f4a261"
+  },
+  {
+   "name": "Ijara",
+   "area_km2": 2242.0,
+   "worldpop2019_settled": 29180,
+   "schools": 18,
+   "health": 8,
+   "water_pans": 35,
+   "boreholes": 0,
+   "flood2023_km2": 55.4,
+   "flood2023_pct": 2.47,
+   "lagha_km": 463,
+   "lagha_vhigh_km": 26,
+   "elev_min": 25,
+   "elev_mean": 71,
+   "elev_max": 98,
+   "color": "#52b788"
+  }
+ ],
+ "meta": {
+  "title": "Garissa NBSOS — From Laghas to Lifelines",
+  "built": "2026-09-23",
+  "inception_meeting": "2026-09-24, Garissa",
+  "note": "Computed by the NBSOS pipeline from county datasets + open global data. Flood extents: UNOSAT/UNITAR (HDX). DEM: SRTM (Kenya 30 m, analysed at 60–120 m). Rivers: HydroSHEDS + SRTM-derived network. Population: WorldPop 2019 census-adjusted (u16 product under-counts dispersed rural population)."
+ },
+ "census_2019": {
+  "county_population": 841353,
+  "source": "KNBS 2019 Kenya Population and Housing Census"
+ },
+ "history": [
+  {
+   "year": "1997–98",
+   "event": "Very strong El Niño – extreme OND/MAM floods",
+   "impact": "One of the largest Rift Valley fever epidemics recorded, centred on Garissa: ≈27,500 human infections estimated in Garissa District alone (Woods et al., 2002, Emerging Infectious Diseases) and ≈89,000 infections / ≈478 deaths across north-eastern Kenya and southern Somalia (WHO); heavy livestock losses.",
+   "source": "Woods et al. 2002 (EID); WHO"
+  },
+  {
+   "year": "Nov–Dec 2023",
+   "event": "El Niño + positive IOD short rains",
+   "impact": "24,090 households affected, 4,114 displaced in Garissa County; OND among the 2nd–3rd wettest seasons in 40 years in northern Garissa; UNOSAT mapped ≈198,400 ha of flood water inside the county (24–28 Nov) and 6,480 + 4,539 potentially affected structures in Garissa City and Dadaab.",
+   "source": "FEWS NET Dec 2023; UNOSAT FL20231124KEN"
+  },
+  {
+   "year": "Apr–May 2024",
+   "event": "Long rains + Seven Forks releases",
+   "impact": "Tana burst its banks at Garissa; 3,377 flood-affected structures in Garissa Town (UNOSAT PlanetScope 05-May-2024); ≈7,500 farmers lost ≈KSh 2 billion; 8 people died when a boat capsized near Kona Punda (23 Apr); 14 IDP sites in Garissa Town.",
+   "source": "UNOSAT FL20240426KEN; Eastleigh Voice"
+  },
+  {
+   "year": "Apr–May 2026",
+   "event": "Seven Forks overflow alert (29 Apr); peak 2–3 May",
+   "impact": "Interior Ministry warned Garissa, Hola and Garsen of widespread flooding; ≈10,000 families fled their homes in Garissa (The Star, 10 May 2026).",
+   "source": "Capital FM / The Star"
+  },
+  {
+   "year": "Oct–Dec 2026",
+   "event": "Very strong El Niño forecast + positive IOD likely",
+   "impact": "NOAA CPC (10 Sep 2026): El Niño Advisory, Niño-3.4 ≈ +1.8 °C, >90% chance of a very strong event. KMD: above-average OND rain over ~80% of Kenya; onset in Garissa 2nd–3rd week of Oct. Government flags Garissa as highest-risk county: ≈89,000 households projected affected; KSh 1.413 bn for anticipatory action & response; five displacement sites identified.",
+   "source": "NOAA CPC; KMD; The Kenya Times"
+  }
+ ],
+ "drought_context": {
+  "bulletin": "NDMA Garissa Drought EWS Bulletin, October 2024",
+  "rain_mm": 16.5,
+  "rain_vs_lta_pct": -68,
+  "vci_3m": 70,
+  "water_distance_km": 10.3,
+  "livestock_trek_km": 18.7,
+  "water_sources_pct": {
+   "Boreholes": 47,
+   "River Tana": 30,
+   "Water pans": 17,
+   "Shallow wells & Benane springs": 6
+  },
+  "hh_water_lpd": "15–20 (pastoral) / 20–25 (agro-pastoral) vs normal 25–35",
+  "severe_vegetation_deficit_wards": [
+   "Sankuri",
+   "Saka",
+   "Nanighi"
+  ]
+ },
+ "climate_facts": {
+  "annual_rain_mm": "≈275 mm county average (≈600 mm Ijara; ≈200 mm Lagdera/Balambala)",
+  "elevation": "≈20–400 m a.s.l.",
+  "source": "Prof. Ahmed M. Mohamed (Garissa University) review of Rangeland Degradation Assessment, 2025"
+ },
+ "seven_forks_facts": [
+  {
+   "dam": "Masinga",
+   "year": 1981,
+   "MW": 40,
+   "storage_MCM": 1560
+  },
+  {
+   "dam": "Kamburu",
+   "year": 1974,
+   "MW": 94,
+   "storage_MCM": 150
+  },
+  {
+   "dam": "Gitaru",
+   "year": 1978,
+   "MW": 225,
+   "storage_MCM": 20
+  },
+  {
+   "dam": "Kindaruma",
+   "year": 1968,
+   "MW": 72,
+   "storage_MCM": 12
+  },
+  {
+   "dam": "Kiambere",
+   "year": 1988,
+   "MW": 168,
+   "storage_MCM": 585
+  }
+ ],
+ "model_discourse": {
+  "ecmwf": "European model (ECMWF) aggressive/bullish: up to ~300 mm of El Niño rain over Mt Kenya, Aberdares and coastal Kenya.",
+  "gfs": "American model (GFS) and US AI guidance: El Niño rains mainly over coastal Kenya and southern coastal Somalia, heavy rain only over highlands above ~2,400 m.",
+  "timing": "El Niño rains have started; heavy this week, a break next week, resumption in October (MeteoKenya commentary, Sept 2026)."
+ }
+}

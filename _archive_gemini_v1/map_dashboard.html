@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Dashboard | Garissa NBSOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#00ffcc', secondary: '#0066ff', darkbg: '#0f172a' } } } }
+    </script>
+    <style>
+        body { background-color: #0f172a; color: white; margin: 0; overflow: hidden; }
+        #map { height: calc(100vh - 64px); width: 100%; z-index: 1; }
+        .glass-panel { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .leaflet-popup-content-wrapper { background: rgba(30, 41, 59, 0.95); color: white; border: 1px solid rgba(255,255,255,0.2); }
+        .leaflet-popup-tip { background: rgba(30, 41, 59, 0.95); }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navbar -->
+    <nav class="h-16 w-full z-50 glass-panel relative flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <img src="../garissa_logo_neon.png" alt="Logo" class="h-8">
+            <span class="font-bold text-lg text-primary">NBSOS Map Dashboard</span>
+        </div>
+        <div class="flex gap-4">
+            <a href="index.html" class="text-sm hover:text-primary">Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="relative w-full">
+        <!-- Map Container -->
+        <div id="map"></div>
+
+        <!-- Floating Sidebar Control -->
+        <div class="absolute top-4 left-4 z-[1000] w-80 glass-panel p-5 rounded-2xl">
+            <h3 class="text-xl font-bold mb-4 border-b border-slate-700 pb-2">Layers & Analytics</h3>
+            
+            <div class="space-y-3 mb-6">
+                <label class="flex items-center space-x-3 cursor-pointer">
+                    <input type="checkbox" id="layer-laghas" checked class="form-checkbox h-5 w-5 text-primary rounded border-slate-600 bg-slate-800 focus:ring-primary focus:ring-offset-slate-900">
+                    <span class="text-white text-sm">Flash Flood Laghas (Cyan)</span>
+                </label>
+                <label class="flex items-center space-x-3 cursor-pointer">
+                    <input type="checkbox" id="layer-dams" checked class="form-checkbox h-5 w-5 text-pink-500 rounded border-slate-600 bg-slate-800">
+                    <span class="text-white text-sm">Proposed Dams/Pans (Pink)</span>
+                </label>
+                <label class="flex items-center space-x-3 cursor-pointer">
+                    <input type="checkbox" id="layer-flood" class="form-checkbox h-5 w-5 text-blue-500 rounded border-slate-600 bg-slate-800">
+                    <span class="text-white text-sm">UNOSAT Flood Extent</span>
+                </label>
+                <label class="flex items-center space-x-3 cursor-pointer">
+                    <input type="checkbox" id="layer-schools" class="form-checkbox h-5 w-5 text-yellow-500 rounded border-slate-600 bg-slate-800">
+                    <span class="text-white text-sm">Vulnerable Schools</span>
+                </label>
+                <label class="flex items-center space-x-3 cursor-pointer">
+                    <input type="checkbox" id="layer-hospitals" class="form-checkbox h-5 w-5 text-red-500 rounded border-slate-600 bg-slate-800">
+                    <span class="text-white text-sm">Vulnerable Hospitals</span>
+                </label>
+            </div>
+
+            <div class="bg-slate-800 rounded-xl p-4 mb-4">
+                <h4 class="text-sm text-gray-400 mb-1">Lagha Flow Diversion</h4>
+                <div class="text-2xl font-bold text-primary">120M m³</div>
+                <div class="text-xs text-green-400 mt-1">↑ 45% Harvestable volume</div>
+            </div>
+            
+            <div class="bg-slate-800 rounded-xl p-4">
+                <h4 class="text-sm text-gray-400 mb-1">Catchment Alert (Seven Forks)</h4>
+                <div class="text-lg font-bold text-red-500">Masinga at 88% Capacity</div>
+                <div class="text-xs text-gray-400 mt-1">Spillway opening likely in 14 days</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Script -->
+    <script src="chatbot.js"></script>
+
+    <script>
+        // Initialize Map
+        const map = L.map('map').setView([-0.4532, 39.6401], 8);
+
+        // Basemaps
+        const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri' }).addTo(map);
+        const darkMatter = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap' });
+        
+        L.control.layers({
+            "Satellite Hybrid": satellite,
+            "Dark Theme": darkMatter
+        }).addTo(map);
+
+        // Layers Storage
+        const layers = {};
+
+        // Helper to load GeoJSON
+        async function loadLayer(url, styleFn, pointToLayerFn) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('File not found');
+                const data = await response.json();
+                return L.geoJSON(data, {
+                    style: styleFn,
+                    pointToLayer: pointToLayerFn,
+                    onEachFeature: (feature, layer) => {
+                        let popup = '<div class="p-2"><h4 class="font-bold text-primary border-b border-gray-600 pb-1 mb-2">Feature Data</h4>';
+                        for (const [key, value] of Object.entries(feature.properties || {})) {
+                            popup += `<div class="text-xs mb-1"><span class="text-gray-400">${key}:</span> ${value}</div>`;
+                        }
+                        popup += '</div>';
+                        layer.bindPopup(popup);
+                    }
+                });
+            } catch (e) {
+                console.warn(`Could not load ${url}: ${e}`);
+                return L.layerGroup(); // Empty fallback
+            }
+        }
+
+        // Initialize layers
+        async function init() {
+            // Laghas
+            layers.laghas = await loadLayer('laghas.geojson', (feat) => ({
+                color: feat.properties.color || '#00ffcc',
+                weight: feat.properties.type === 'Lagha' ? 4 : 2,
+                opacity: 0.8
+            }));
+            
+            // Dams
+            layers.dams = await loadLayer('proposed_dams.geojson', null, (feat, latlng) => {
+                return L.circleMarker(latlng, {
+                    radius: 8,
+                    fillColor: feat.properties.color || '#ff00ff',
+                    color: '#fff',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.9
+                });
+            });
+
+            // UNOSAT Flood (from OUTPUT)
+            layers.flood = await loadLayer('../OUTPUT/flood_events.geojson', () => ({
+                color: '#0066ff',
+                fillColor: '#0066ff',
+                fillOpacity: 0.4,
+                weight: 1
+            }));
+
+            // Schools & Hospitals
+            layers.schools = await loadLayer('../OUTPUT/schools_risk_assessed.geojson', null, (feat, latlng) => L.circleMarker(latlng, {radius: 5, fillColor: 'yellow', color: '#000', weight: 1, fillOpacity: 0.8}));
+            layers.hospitals = await loadLayer('../OUTPUT/health_facilities_risk_assessed.geojson', null, (feat, latlng) => L.circleMarker(latlng, {radius: 6, fillColor: 'red', color: '#fff', weight: 1, fillOpacity: 0.8}));
+
+            // Add default ones
+            layers.laghas.addTo(map);
+            layers.dams.addTo(map);
+
+            // Bind checkboxes
+            const binds = {
+                'layer-laghas': layers.laghas,
+                'layer-dams': layers.dams,
+                'layer-flood': layers.flood,
+                'layer-schools': layers.schools,
+                'layer-hospitals': layers.hospitals
+            };
+
+            for (const [id, layer] of Object.entries(binds)) {
+                document.getElementById(id).addEventListener('change', (e) => {
+                    if (e.target.checked) layer.addTo(map);
+                    else map.removeLayer(layer);
+                });
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

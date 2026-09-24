@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garissa NBSOS | Nature-Based Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00ffcc',
+                        secondary: '#0066ff',
+                        darkbg: '#0f172a',
+                        glass: 'rgba(15, 23, 42, 0.75)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0f172a; color: white; font-family: 'Inter', sans-serif; }
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(15,23,42,0.9), rgba(15,23,42,0.4)), url('assets/nbsos_garissa_hero_1790189644615.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-black">
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-card border-b-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <img src="../garissa_logo_neon.png" alt="Garissa Logo" class="h-10 w-10">
+                    <span class="font-bold text-xl text-primary tracking-wider">GARISSA NBSOS</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="text-white hover:text-primary px-3 py-2 rounded-md font-medium transition">Overview</a>
+                        <a href="map_dashboard.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md font-medium transition">Interactive Map</a>
+                        <a href="elnino_watch.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md font-medium transition">El Niño Watch</a>
+                        <a href="community_manual.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md font-medium transition">Community Manual</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative pt-16 pb-32 flex content-center items-center justify-center min-h-[80vh] hero-bg">
+        <div class="absolute top-0 w-full h-full bg-darkbg opacity-50"></div>
+        <div class="container relative mx-auto px-4 mt-16">
+            <div class="flex flex-wrap items-center">
+                <div class="w-full lg:w-8/12 px-4 ml-auto mr-auto text-center">
+                    <h1 class="text-white font-bold text-5xl md:text-6xl drop-shadow-lg mb-6 leading-tight">
+                        <span class="text-primary">Nature-Based Solutions</span><br> Opportunity Scan
+                    </h1>
+                    <p class="mt-4 text-lg text-gray-200 drop-shadow mb-8 max-w-3xl mx-auto">
+                        Leveraging open science and Earth Observation to build climate resilience against pluvial flooding, riverine overflow, and prolonged drought in Garissa County.
+                    </p>
+                    <a href="map_dashboard.html" class="bg-primary text-black font-bold py-3 px-8 rounded-full shadow-lg shadow-primary/30 hover:bg-white hover:-translate-y-1 transition-all duration-300 inline-block">
+                        Explore Map Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Methodology & Workflow -->
+    <section class="py-20 bg-darkbg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white mb-4">Methodology & Workflows</h2>
+                <div class="h-1 w-20 bg-primary mx-auto rounded"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl hover:border-primary transition-colors">
+                    <div class="text-primary text-4xl mb-4">🌍</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Open Science Focus</h3>
+                    <p class="text-gray-400">Utilizing Google Earth Engine APIs, QGIS workflows, and multi-sensor data fusion to track compound hydroclimatic extremes openly.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl hover:border-primary transition-colors">
+                    <div class="text-primary text-4xl mb-4">💧</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Lagha Flash Flood Diversion</h3>
+                    <p class="text-gray-400">Algorithmic extraction of seasonal laghas to propose strategic dams and water pans, halting flash floods before they hit Iftin and Sankuri.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl hover:border-primary transition-colors">
+                    <div class="text-primary text-4xl mb-4">🌳</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Green Infrastructure</h3>
+                    <p class="text-gray-400">Implementing the World Bank's NBS families—bioretention, wetland restoration, and peri-urban afforestation to recharge aquifers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KPIs and Stats -->
+    <section class="py-20 relative bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-6">Impact by the Numbers</h2>
+                    <p class="text-gray-400 mb-8 text-lg">Our analysis of previous El Niño flooding and localized nature-based interventions reveals significant opportunities for risk mitigation and community resilience.</p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="border-l-4 border-primary pl-4">
+                            <div class="text-4xl font-bold text-white mb-1">340K+</div>
+                            <div class="text-sm text-gray-400 uppercase tracking-wide">Exposed Population</div>
+                        </div>
+                        <div class="border-l-4 border-secondary pl-4">
+                            <div class="text-4xl font-bold text-white mb-1">45</div>
+                            <div class="text-sm text-gray-400 uppercase tracking-wide">Proposed NBS Dams</div>
+                        </div>
+                        <div class="border-l-4 border-primary pl-4">
+                            <div class="text-4xl font-bold text-white mb-1">68%</div>
+                            <div class="text-sm text-gray-400 uppercase tracking-wide">Flood Risk Reduction</div>
+                        </div>
+                        <div class="border-l-4 border-secondary pl-4">
+                            <div class="text-4xl font-bold text-white mb-1">100%</div>
+                            <div class="text-sm text-gray-400 uppercase tracking-wide">Open Source Data</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden">
+                    <img src="../elnino_infographic.jpg" alt="El Nino Stats" class="w-full h-auto rounded-xl shadow-2xl opacity-80 mix-blend-screen" onerror="this.src='assets/elnino_watch_infographic_1790189668241.jpg'">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- AI Chatbot Integration Script -->
+    <script src="chatbot.js"></script>
+</body>
+</html>

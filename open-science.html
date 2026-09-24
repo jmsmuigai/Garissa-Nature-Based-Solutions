@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Science & Data · Garissa NBSOS</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="css/style.css">
+</head><body>
+<div id="site-header"></div>
+<section class="page-hero"><div class="bgimg" style="background-image:url(assets/img/ai_nbsos_dashboard_concept.jpg)"></div><img class="crest" src="assets/img/garissa_logo.png" alt="">
+ <div class="wrap"><span class="eyebrow" style="color:#e9c46a">Open data · open source · reproducible</span><h1>Open science behind every map</h1>
+ <p class="lead">Every layer on this platform comes from open data, open-source tools and a script you can re-run. That matches the NBSOS approach (global open EO data, Python, cloud processing) and the FAIR principles: findable, accessible, interoperable and reusable.</p>
+ <div class="btns"><a class="btn primary" href="#catalogue">Data catalogue</a><a class="btn ghost" href="#workflow">Workflow</a><a class="btn ghost" href="#code">QGIS · GEE · Colab code</a></div></div></section>
+
+<section class="section"><div class="wrap grid g4">
+ <div class="card accent" style="--c:#1d6fb8"><div class="ico">🔓</div><h3>Open data</h3><p class="small">UNOSAT (HDX), SRTM, HydroSHEDS, WorldPop, ESA WorldCover, Sentinel-1/2, CHIRPS, ECMWF and GFS (Open-Meteo), GloFAS, OpenStreetMap.</p></div>
+ <div class="card accent" style="--c:#2a9d8f"><div class="ico">🧰</div><h3>Open source</h3><p class="small">Python (GeoPandas, Rasterio, pysheds), QGIS/PyQGIS, Leaflet, Chart.js, Google Earth Engine (free for research and government use).</p></div>
+ <div class="card accent" style="--c:#e9a23b"><div class="ico">🔁</div><h3>Reproducible</h3><p class="small">The <code>pipeline/</code> scripts rebuild every GeoJSON and statistic from the raw files in the GARISSADRM folder.</p></div>
+ <div class="card accent" style="--c:#7b2cbf"><div class="ico">🤝</div><h3>Participatory</h3><p class="small">Model outputs are a starting point. PGIS with elders, KRCS drone surveys and Survey123 field checks validate them.</p></div>
+</div></section>
+
+<section class="section band" id="workflow"><div class="wrap">
+ <span class="eyebrow">Workflow & structure</span><h2>How the platform is built</h2>
+ <svg viewBox="0 0 1100 300" style="width:100%;margin-top:14px" role="img" aria-label="Data workflow diagram">
+  <defs><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#44525e"/></marker></defs>
+  <g font-family="Plus Jakarta Sans,sans-serif" font-size="13" text-anchor="middle" font-weight="700">
+   <rect x="10" y="30" width="190" height="240" rx="16" fill="#1d6fb8"/><text x="105" y="60" fill="#fff">1 · SOURCES</text>
+   <g font-weight="500" font-size="11.5" fill="#e3f0ff"><text x="105" y="90">UNOSAT flood extents</text><text x="105" y="110">SRTM DEM · HydroSHEDS</text><text x="105" y="130">LUC2010 · WorldPop</text><text x="105" y="150">County GIS: schools, HCF,</text><text x="105" y="168">water pans, boreholes</text><text x="105" y="190">KMD · NDMA · KRCS reports</text><text x="105" y="210">ECMWF · GFS · GloFAS</text><text x="105" y="230">Sentinel-1/2 · CHIRPS (GEE)</text></g>
+   <rect x="240" y="30" width="190" height="240" rx="16" fill="#0e9aa7"/><text x="335" y="60" fill="#fff">2 · PROCESS (Python)</text>
+   <g font-weight="500" font-size="11.5" fill="#e0fbfc"><text x="335" y="90">reproject · clip · simplify</text><text x="335" y="110">pysheds: fill, D8, flow acc.</text><text x="335" y="130">stream order · catchments</text><text x="335" y="150">lagha class + hazard index</text><text x="335" y="170">exposure joins</text><text x="335" y="190">NBS rule-based siting</text><text x="335" y="210">diversion routing</text><text x="335" y="230">stats.json</text></g>
+   <rect x="470" y="30" width="190" height="240" rx="16" fill="#2a9d8f"/><text x="565" y="60" fill="#fff">3 · STORE</text>
+   <g font-weight="500" font-size="11.5" fill="#e0fbfc"><text x="565" y="90">NBSOS/data/*.geojson</text><text x="565" y="110">overlays/*.webp</text><text x="565" y="130">maps/*.jpg atlas</text><text x="565" y="150">Google Drive sync</text><text x="565" y="170">County GIS portal</text><text x="565" y="190">(ArcGIS Enterprise)</text><text x="565" y="210">GEE assets</text></g>
+   <rect x="700" y="30" width="190" height="240" rx="16" fill="#e9a23b"/><text x="795" y="60" fill="#fff">4 · SERVE</text>
+   <g font-weight="500" font-size="11.5" fill="#fff8e1"><text x="795" y="90">server.py (localhost:8000)</text><text x="795" y="110">Leaflet map dashboard</text><text x="795" y="130">live Open-Meteo APIs</text><text x="795" y="150">Gemini AI gateway</text><text x="795" y="170">(key stays on server)</text><text x="795" y="190">QGIS project · Colab</text><text x="795" y="210">GEE app</text></g>
+   <rect x="930" y="30" width="160" height="240" rx="16" fill="#8b3a1e"/><text x="1010" y="60" fill="#fff">5 · ACT</text>
+   <g font-weight="500" font-size="11.5" fill="#ffe8d6"><text x="1010" y="90">EOC early action</text><text x="1010" y="110">SO / SW alerts</text><text x="1010" y="130">NBS design</text><text x="1010" y="150">KDSP II / FLLoCA</text><text x="1010" y="170">NBSOS (UTU)</text><text x="1010" y="190">community</text><text x="1010" y="210">validation</text></g>
+   <path d="M200 150H236M430 150H466M660 150H696M890 150H926" stroke="#44525e" stroke-width="3" marker-end="url(#m)"/>
+  </g></svg>
+ <div class="grid g2" style="margin-top:20px">
+  <div class="card"><h3>📁 Folder structure (NBSOS/)</h3><div class="code">NBSOS/
+├── index.html · map.html · nbs-plan.html · elnino.html · floods.html
+├── impact.html · community.html · open-science.html · gallery.html · about.html
+├── server.py                 ← local server + Gemini gateway (stdlib only)
+├── Start_NBSOS.command       ← double-click to launch (macOS)
+├── .env.example              ← GEMINI_API_KEY=... (copy to .env)
+├── css/ · js/ · vendor/      ← design system, map, charts, chatbot, Leaflet
+├── data/                     ← 30+ GeoJSON layers, stats.json, knowledge base
+├── assets/img · overlays · maps · generated
+├── pipeline/                 ← build_nbsos_layers.py (reproducible analysis)
+├── qgis/garissa_nbsos_qgis.py ← one-click styled QGIS project
+├── gee/garissa_nbsos_gee.js   ← Earth Engine app (Sentinel-1 floods, CHIRPS, NDVI)
+├── notebooks/Garissa_NBSOS_Story.ipynb ← Colab story notebook
+├── tools/generate_images.py · translate_manual.py
+└── README.md · docs/</div></div>
+  <div class="card"><h3>🔌 Live APIs</h3><div class="table-wrap"><table class="data"><thead><tr><th>API</th><th>Used for</th><th>Key?</th></tr></thead><tbody>
+   <tr><td>Open-Meteo Forecast</td><td>ECMWF IFS, NOAA GFS, DWD ICON daily rain</td><td>No</td></tr>
+   <tr><td>Open-Meteo Ensemble</td><td>ECMWF 51-member probabilities</td><td>No</td></tr>
+   <tr><td>Open-Meteo Flood (GloFAS)</td><td>Tana discharge at Garissa</td><td>No</td></tr>
+   <tr><td>NASA GIBS</td><td>MODIS true colour (yesterday) · IMERG rain</td><td>No</td></tr>
+   <tr><td>ESA WorldCover WMS (Terrascope)</td><td>10 m land cover 2021</td><td>No</td></tr>
+   <tr><td>ReliefWeb · GDACS</td><td>Humanitarian and disaster feeds</td><td>No</td></tr>
+   <tr><td>Google Gemini</td><td>Chat, translation, briefings, images</td><td>Yes (server-side .env)</td></tr>
+   <tr><td>Google Earth Engine</td><td>Sentinel-1, CHIRPS, NDVI (project <code>garissadrm</code>)</td><td>GEE account</td></tr></tbody></table></div></div>
+ </div>
+</div></section>
+
+<section class="section" id="catalogue"><div class="wrap">
+ <span class="eyebrow">Data catalogue</span><h2>Every dataset, where it comes from and how to reuse it</h2>
+ <div class="toolbar"><input class="input" id="q" placeholder="Search datasets…"></div>
+ <div class="table-wrap"><table class="data sortable" id="cat"><thead><tr><th>Layer</th><th>Source / producer</th><th>Date</th><th>Resolution / scale</th><th>Licence</th><th>Processing on this platform</th><th>File</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="section band" id="code"><div class="wrap">
+ <span class="eyebrow">Use it in your tools</span><h2>QGIS, Google Earth Engine & Colab</h2>
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card"><h3>🟢 QGIS: one-click project</h3><p class="small">In QGIS open <b>Plugins → Python Console → Show Editor</b>, open <code>qgis/garissa_nbsos_qgis.py</code> and click Run. It loads every NBSOS layer with the platform's colours, lagha classes, NBS symbols, labels and an A3 print layout with the county logo.</p><a class="btn line sm" href="qgis/garissa_nbsos_qgis.py" download>⬇ Download script</a></div>
+  <div class="card"><h3>🌍 Google Earth Engine app</h3><p class="small">Paste <code>gee/garissa_nbsos_gee.js</code> into code.earthengine.google.com. It maps Sentinel-1 flood water before and after (change detection), the CHIRPS rainfall anomaly against 1991–2020, JRC surface water, ESA WorldCover and the NDVI anomaly for land degradation, and exports to your <code>garissadrm</code> project.</p><a class="btn line sm" href="gee/garissa_nbsos_gee.js" download>⬇ Download script</a></div>
+  <div class="card"><h3>📓 Colab story notebook</h3><p class="small">A data story in 8 chapters: El Niño 2023 vs 2026, UNOSAT evidence, lagha hydrology, NBS sites and runoff, live ECMWF vs GFS, and an Earth Engine Sentinel-1 flood map using the geemap Python API.</p><a class="btn line sm" href="notebooks/Garissa_NBSOS_Story.ipynb" download>⬇ Download notebook</a></div>
+ </div>
+ <h3 style="margin-top:26px">Earth Engine: Sentinel-1 flood mapping (excerpt)</h3>
+ <div class="code">var aoi = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_NAME','Garissa'));
+var s1 = ee.ImageCollection('COPERNICUS/S1_GRD').filterBounds(aoi)
+  .filter(ee.Filter.eq('instrumentMode','IW')).filter(ee.Filter.listContains('transmitterReceiverPolarisation','VV')).select('VV');
+var before = s1.filterDate('2023-09-01','2023-10-15').median();
+var after  = s1.filterDate('2023-11-20','2023-12-05').min();
+var flood  = after.focal_median(30,'circle','meters').lt(-18)
+              .and(before.subtract(after).gt(3))                               // ≥3 dB drop = new water
+              .updateMask(ee.Image('JRC/GSW1_4/GlobalSurfaceWater').select('seasonality').lt(10)); // drop permanent water
+Map.addLayer(flood.selfMask().clip(aoi), {palette:['#00b4d8']}, 'Flood Nov 2023 (S1)');</div>
+ <h3 style="margin-top:20px">Python: lagha network with pysheds (excerpt of <code>pipeline/build_nbsos_layers.py</code>)</h3>
+ <div class="code">grid = Grid.from_raster('dem_garissa_120m.tif'); dem = grid.read_raster('dem_garissa_120m.tif')
+inflated = grid.resolve_flats(grid.fill_depressions(grid.fill_pits(dem)))
+fdir = grid.flowdir(inflated); acc = grid.accumulation(fdir)
+mask = acc > 15 / 0.0144                     # channels draining ≥ 15 km² (120 m cells)
+order = grid.stream_order(fdir, mask); net = grid.extract_river_network(fdir, mask)
+# classify: I ≥2000 km² · II 500–2000 · III 100–500 · IV 15–100 ; hazard = f(area, slope, exposure, 2023 flood)</div>
+</div></section>
+
+<section class="section"><div class="wrap grid g2">
+ <div><span class="eyebrow">Methods & limits</span><h2>Read this before using the numbers</h2>
+ <ul class="small">
+  <li><b>DEM:</b> SRTM 1-arc-second (Kenya mosaic) read from its 60 m overview, with hydrology at 120 m (county) and 60 m (Garissa Town). The Masinga catchment computed this way is ≈7,100 km², against ≈7,335 km² in published sources, which validates the flow routing.</li>
+  <li><b>Laghas:</b> channels draining at least 15 km², from D8 flow accumulation. Hazard index = 35% catchment (log) + 20% slope + 35% exposure (buildings, schools ×40, clinics ×60, towns ×200 within 2 km) + 10% flooded in Nov 2023. Classes are quantiles: 50%, 75%, 90%.</li>
+  <li><b>NBS siting:</b> 3,647 candidate points every 1.5 km along laghas, scored by catchment, relief, LUC2010 land cover, distance to settlements and existing pans, 2023 flooding, and assets within 700 m of the 25 km downstream flow path. Points are thinned by minimum spacing. Garissa Town sites come from a 60 m town model.</li>
+  <li><b>Diversions:</b> the lowest off-channel cell 0.6–2.5 km away (0.4–1.5 km in town) within +1.5 m head, directed away from settlements. These routes are indicative only.</li>
+  <li><b>Sub-county boundaries</b> come from the county GIS layer (7). School and health counts use the survey's own sub-county attribute where they differ.</li>
+  <li><b>Population:</b> WorldPop 2019 (u16) truncates low densities, so rural totals are too low. The county census total is 841,353 (KNBS 2019).</li>
+ </ul></div>
+ <div><span class="eyebrow">Contribute</span><h2>Help improve the data</h2>
+  <p>Found a wrong school location, a lagha name, a new water pan or a breach point? Send it to <b>gis@garissa.go.ke</b> or collect it with the County Survey123 forms on the <a href="https://gis.garissa.go.ke/portal/home/" target="_blank" rel="noopener">County GIS portal</a>. Re-run <code>pipeline/build_nbsos_layers.py</code> and every map updates.</p>
+  <div class="alert teal"><span>🔐</span><div class="small"><b>API keys:</b> keep Gemini, OpenWeather and GEE keys in <code>.env</code> only. Never put them in HTML or JS files, and never commit them to GitHub. The earlier prototype hard-coded a Gemini key in <code>chatbot.js</code>. That key should be <b>rotated</b> in Google AI Studio.</div></div></div>
+</div></section>
+<div id="site-footer"></div>
+<script src="js/common.js"></script>
+<script>
+const CAT=[
+['County boundary (KE007)','IEBC/OCHA COD-AB via county GIS','2019','1:250k','CC BY (HDX)','Simplified 0.0008°','county_boundary.geojson'],
+['Sub-counties (7)','County Government of Garissa GIS','2026','~1:100k','County open data','Stats joined: floods, laghas, facilities, elevation','subcounties.geojson'],
+['Flood extent Garissa Town 05-May-2024','UNOSAT/UNITAR (PlanetScope) FL20240426KEN','2024-05-05','3 m','CC BY-IGO (HDX)','Dissolved, <0.04 ha slivers dropped, 3 m simplify','flood_2024_town.geojson'],
+['Flood extent Tana 29-Apr-2024','UNOSAT (Sentinel-2)','2024-04-29','10 m','CC BY-IGO','Clipped to county +5 km','flood_2024_tana.geojson'],
+['Max flood 24–28 Apr 2024','UNOSAT (NOAA-20/SNPP VIIRS)','2024-04-28','375 m','CC BY-IGO','Clipped to county +5 km','flood_2024_viirs.geojson'],
+['Flood Garissa City 26-Nov-2023','UNOSAT (Sentinel-2) FL20231124KEN','2023-11-26','10 m','CC BY-IGO','Dissolved and simplified','flood_2023_town.geojson'],
+['Flood Dadaab 21–26 Nov 2023','UNOSAT (Landsat-8/Sentinel-2)','2023-11-26','10–30 m','CC BY-IGO','Dissolved and simplified','flood_2023_dadaab.geojson'],
+['Max flood 24–28 Nov 2023','UNOSAT (VIIRS)','2023-11-28','375 m','CC BY-IGO','Clipped; area inside county 198,410 ha','flood_2023_viirs.geojson'],
+['Affected structures 2024 (3,377)','UNOSAT PlanetScope analysis','2024-05-05','point','CC BY-IGO','As published','structures_affected_2024.geojson'],
+['Potentially affected structures 2023 (11,019)','UNOSAT S2 damage assessment (class 13)','2023-11-26','point','CC BY-IGO','Filtered from 218,495 analysed','structures_affected_2023.geojson'],
+['Laghas classified (1,540 segments)','Derived: SRTM + pysheds (this platform)','2026','120 m','CC BY 4.0','Class, hazard index, exposure','laghas_classified.geojson'],
+['Garissa Town laghas & catchments','Derived: SRTM 60 m (this platform)','2026','60 m','CC BY 4.0','Drainage ≥1 km², 8 interception catchments','garissa_town_laghas.geojson'],
+['Tana main stem & flow path','Derived: SRTM D8 (this platform)','2026','240 m','CC BY 4.0','Masinga → Garsen; ETA markers','tana_mainstem.geojson'],
+['Upper Tana catchments','Derived: SRTM (this platform)','2026','240 m','CC BY 4.0','Above Masinga and Kiambere','upper_tana_catchments.geojson'],
+['HydroSHEDS rivers','WWF / USGS HydroSHEDS','2008','15″','Free (HydroSHEDS licence)','Regime P/I, Strahler','rivers_hydrosheds.geojson'],
+['Contours 25 m','Derived from SRTM','2000/2026','60 m','Public domain (SRTM)','matplotlib contouring','contours_25m.geojson'],
+['Schools (267) with WASH attributes','County School WASH survey (Kobo)','2026','point','County open data','Exposure class, Tana & lagha distances','schools.geojson'],
+['Health facilities (87)','County HCF WASH survey','2026','point','County open data','Exposure class','health_facilities.geojson'],
+['Water pans (322)','County water-pan inventory','2026','point','County open data','Exposure','water_pans.geojson'],
+['Boreholes (190)','County borehole survey (2020–22)','2022','point','County open data','Contacts removed (privacy)','boreholes.geojson'],
+['Dadaab refugee camps','UNHCR / county','2019','polygon','Open','—','refugee_camps.geojson'],
+['NBS candidate sites (76)','Derived (this platform)','2026','point','CC BY 4.0','Rule-based siting, runoff, cost range','nbs_candidate_sites.geojson'],
+['Diversion channels & storage areas','Derived (this platform)','2026','line / polygon','CC BY 4.0','DEM routing','nbs_diversion_channels.geojson'],
+['Tana riparian priority','Derived (this platform)','2026','2 km reaches','CC BY 4.0','Flooded ha within 1.5 km','tana_riparian_priority.geojson'],
+['Seven Forks dams','KenGen (via The Star 2024); snapped to SRTM','2024','point','Facts, public','River km and ETA','seven_forks_dams.geojson'],
+['Elevation / hillshade / slope','NASA SRTM (Kenya 30 m mosaic)','2000','60 m','Public domain','Hypsometric tint + hillshade','../assets/overlays/elevation_hillshade.webp'],
+['Land cover 2010','RCMRD / KFS LUC2010 (SLEEK)','2010','30 m','Kenya open data','Mode-resampled','../assets/overlays/lulc_2010.webp'],
+['Population 2019','WorldPop (census-adjusted)','2019','100 m','CC BY 4.0','Density (log)','../assets/overlays/population_2019.webp'],
+['ESA WorldCover 2021 (live)','ESA / VITO Terrascope WMS','2021','10 m','CC BY 4.0','Streamed','—'],
+['ECMWF / GFS / ICON forecasts (live)','Open-Meteo API','live','9–25 km','CC BY 4.0','Daily totals, cumulative','—'],
+['GloFAS discharge (live)','Copernicus EMS via Open-Meteo','live','5 km','CC BY 4.0','Mean/max climatology','—']];
+const tb=document.querySelector('#cat tbody');function draw(){const q=document.getElementById('q').value.toLowerCase();tb.innerHTML=CAT.filter(r=>!q||r.join(' ').toLowerCase().includes(q)).map(r=>`<tr>${r.slice(0,6).map((c,i)=>`<td${i===0?' style="font-weight:700"':''}>${c}</td>`).join('')}<td>${r[6]==='—'?'—':`<a href="data/${r[6]}" download>⬇</a>`}</td></tr>`).join('');}
+document.getElementById('q').oninput=draw;draw();
+</script>
+</body></html>

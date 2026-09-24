@@ -1,0 +1,18 @@
+{
+"type": "FeatureCollection",
+"name": "forecast_points",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Mt Kenya (Chogoria)", "role": "Upper Tana water tower – ECMWF signals up to ~300 mm" }, "geometry": { "type": "Point", "coordinates": [ 37.55, -0.25 ] } },
+{ "type": "Feature", "properties": { "name": "Aberdares (Kinangop)", "role": "Sagana/Chania/Thika headwaters" }, "geometry": { "type": "Point", "coordinates": [ 36.7, -0.6 ] } },
+{ "type": "Feature", "properties": { "name": "Nyambene Hills", "role": "Northern Tana tributaries" }, "geometry": { "type": "Point", "coordinates": [ 37.95, 0.25 ] } },
+{ "type": "Feature", "properties": { "name": "Masinga Reservoir", "role": "Main cascade store" }, "geometry": { "type": "Point", "coordinates": [ 37.55, -0.85 ] } },
+{ "type": "Feature", "properties": { "name": "Garissa Town", "role": "Downstream impact point" }, "geometry": { "type": "Point", "coordinates": [ 39.646, -0.4536 ] } },
+{ "type": "Feature", "properties": { "name": "Dadaab", "role": "Refugee complex – pluvial flooding" }, "geometry": { "type": "Point", "coordinates": [ 40.31, 0.06 ] } },
+{ "type": "Feature", "properties": { "name": "Masalani (Ijara)", "role": "Southern Garissa – Tana-Ijara" }, "geometry": { "type": "Point", "coordinates": [ 40.12, -1.7 ] } },
+{ "type": "Feature", "properties": { "name": "Modogashe", "role": "Lagh Dera / Lagdera" }, "geometry": { "type": "Point", "coordinates": [ 39.66, 0.83 ] } },
+{ "type": "Feature", "properties": { "name": "Hulugho", "role": "Border sub-county" }, "geometry": { "type": "Point", "coordinates": [ 41.01, -1.15 ] } },
+{ "type": "Feature", "properties": { "name": "Bura (Fafi)", "role": "Fafi – Tana riverine" }, "geometry": { "type": "Point", "coordinates": [ 39.96, -1.1 ] } },
+{ "type": "Feature", "properties": { "name": "Balambala", "role": "Balambala – Tana riverine" }, "geometry": { "type": "Point", "coordinates": [ 39.35, 0.15 ] } }
+]
+}

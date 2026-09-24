@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "seven_forks_dams",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Masinga Dam", "commissioned": 1981, "capacity_MW": 40, "storage_MCM": 1560, "reservoir_km2": 120.0, "river_km_to_garissa": 399, "travel_time_h_fast": 74, "travel_time_h_slow": 139, "operator": "KenGen", "note": "Largest reservoir; main flood-regulating store of the cascade. Spills when level exceeds full supply level ≈1,056.5 m a.s.l." }, "geometry": { "type": "Point", "coordinates": [ 37.588611405400002, -0.8777782187 ] } },
+{ "type": "Feature", "properties": { "name": "Kamburu Dam", "commissioned": 1974, "capacity_MW": 94, "storage_MCM": 150, "reservoir_km2": null, "river_km_to_garissa": 383, "travel_time_h_fast": 71, "travel_time_h_slow": 133, "operator": "KenGen", "note": "Receives Masinga releases; small storage – spills quickly once Masinga spills." }, "geometry": { "type": "Point", "coordinates": [ 37.681944746200003, -0.8133337691 ] } },
+{ "type": "Feature", "properties": { "name": "Gitaru Dam", "commissioned": 1978, "capacity_MW": 225, "storage_MCM": 20, "reservoir_km2": null, "river_km_to_garissa": 370, "travel_time_h_fast": 69, "travel_time_h_slow": 128, "operator": "KenGen", "note": "Largest power output; very small storage – run-of-river behaviour during high flows." }, "geometry": { "type": "Point", "coordinates": [ 37.748611418199999, -0.7977782123 ] } },
+{ "type": "Feature", "properties": { "name": "Kindaruma Dam", "commissioned": 1968, "capacity_MW": 72, "storage_MCM": 12, "reservoir_km2": null, "river_km_to_garissa": 358, "travel_time_h_fast": 66, "travel_time_h_slow": 124, "operator": "KenGen", "note": "Oldest dam in cascade; minimal storage." }, "geometry": { "type": "Point", "coordinates": [ 37.815278090200003, -0.8133337691 ] } },
+{ "type": "Feature", "properties": { "name": "Kiambere Dam", "commissioned": 1988, "capacity_MW": 168, "storage_MCM": 585, "reservoir_km2": null, "river_km_to_garissa": 323, "travel_time_h_fast": 60, "travel_time_h_slow": 112, "operator": "KenGen", "note": "Last dam in cascade; spills directly to lower Tana (Garissa, Hola, Garsen)." }, "geometry": { "type": "Point", "coordinates": [ 37.915278098199998, -0.6355559771 ] } }
+]
+}

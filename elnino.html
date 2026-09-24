@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Niño Watch 2026 · Garissa NBSOS</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="css/style.css">
+<script src="vendor/chartjs/chart.umd.js"></script>
+<style>.q{border-left:5px solid var(--c);}.q .ans{font-family:Fraunces,serif;font-size:1.35rem;font-weight:700;margin:.2em 0}.gauge{height:18px;border-radius:999px;background:linear-gradient(90deg,#2a9d8f,#e9c46a,#e76f51,#b5172a);position:relative;margin:10px 0}.gauge i{position:absolute;top:-6px;width:6px;height:30px;background:#15212b;border-radius:3px;transition:left 1s}
+.feed{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow:auto}.feed .it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}.feed .it .s{font-size:.72rem;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.05em}
+.brief{white-space:pre-wrap;font-size:.95rem;line-height:1.55}</style>
+</head><body>
+<div id="site-header"></div>
+<section class="page-hero"><div class="bgimg" style="background-image:url(assets/img/ai_elnino_watch_infographic.jpg)" data-gen-key="hero_elnino"></div><img class="crest" src="assets/img/garissa_logo.png" alt="">
+ <div class="wrap"><span class="eyebrow" style="color:#e9c46a">Anticipated El Niño · October–December 2026 · live</span><h1>El Niño Watch Garissa 2026</h1>
+ <p class="lead">This page answers three questions: <b>when the rains will come</b>, <b>when the floods will come</b>, and <b>whether the Seven Forks dams will spill</b>. It uses live European (ECMWF) and American (GFS) model runs, the ECMWF 51-member ensemble, GloFAS river discharge and the official outlooks from KMD and NOAA. The page refreshes every time it is opened.</p>
+ <div class="chips"><span class="chip">🔴 NOAA: El Niño Advisory · Niño-3.4 ≈ +1.8 °C</span><span class="chip">📈 >90% chance of a very strong event (CPC, 10 Sep 2026)</span><span class="chip">🌊 KMD: above-average OND · onset 2nd–3rd week Oct</span><span class="chip">⚠️ Garissa = highest-risk county · ≈89,000 HH</span></div>
+ <div class="small" id="upd" style="color:#bfe3ea">Loading live model data…</div></div></section>
+
+<section class="section tight"><div class="wrap grid g3" id="qa">
+ <div class="card q" style="--c:#0e9aa7"><span class="eyebrow">Q1</span><h3>When are rains expected in Garissa?</h3><div class="ans" id="a1">…</div><p class="small" id="a1t"></p></div>
+ <div class="card q" style="--c:#e76f51"><span class="eyebrow">Q2</span><h3>When are floods expected?</h3><div class="ans" id="a2">…</div><p class="small" id="a2t"></p></div>
+ <div class="card q" style="--c:#7b2cbf"><span class="eyebrow">Q3</span><h3>Will the Seven Forks dams spill?</h3><div class="ans" id="a3">…</div><div class="gauge"><i id="g3" style="left:0"></i></div><p class="small" id="a3t"></p></div>
+</div></section>
+
+<section class="section tight band"><div class="wrap">
+ <div class="split" style="align-items:start">
+  <div><span class="eyebrow">Live · Garissa Town</span><h2>European vs American model: next 16 days</h2><p class="muted small">Daily rainfall (bars) and running total (lines). ECMWF IFS 0.25°, NOAA GFS and DWD ICON, via the Open-Meteo open API. The last 7 days are observed and analysed values.</p></div>
+  <div class="toolbar" style="justify-content:flex-end"><select class="input" id="loc"><option value="-0.4536,39.646">Garissa Town</option><option value="0.06,40.31">Dadaab</option><option value="-1.70,40.12">Masalani (Ijara)</option><option value="0.83,39.66">Modogashe (Lagdera)</option><option value="-1.155,41.01">Hulugho</option><option value="-1.10,39.96">Bura (Fafi)</option><option value="0.15,39.35">Balambala</option><option value="-0.25,37.55">Mt Kenya (catchment)</option><option value="-0.6,36.7">Aberdares (catchment)</option></select></div>
+ </div>
+ <div class="card"><canvas id="cFx" height="110"></canvas></div>
+ <div class="grid g3" style="margin-top:18px" id="modelcards"></div>
+</div></section>
+
+<section class="section tight"><div class="wrap grid g2">
+ <div class="card"><h3>🏔 Upper Tana catchment: 14-day rain by model</h3><p class="small muted">Mean of Mt Kenya, Aberdares, Nyambene and Masinga. This is the rain that fills the Seven Forks reservoirs.</p><canvas id="cCat" height="200"></canvas></div>
+ <div class="card"><h3>🎲 Chance of heavy rain (ECMWF 51-member ensemble)</h3><p class="small muted">Share of ensemble members forecasting more than the threshold over the next 7 days.</p><canvas id="cEns" height="200"></canvas></div>
+</div></section>
+
+<section class="section tight band"><div class="wrap split">
+ <div><span class="eyebrow">River Tana · GloFAS</span><h2>River discharge near Garissa</h2><p>Copernicus GloFAS river discharge (m³/s) for the Tana near Garissa: 60 days of analysis plus a 30-day forecast, shown against the long-term mean and maximum for each day. When the forecast goes above the daily maximum, the risk of riverine flooding rises sharply.</p><p class="small muted" id="gloNote"></p><a class="btn cool sm" href="map.html?focus=sevenforks">See the flood-wave route on the map →</a></div>
+ <div class="card"><canvas id="cGlo" height="230"></canvas></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+ <div class="center"><span class="eyebrow">Model discourse, Sept 2026</span><h2>Who is right: the bullish European or the cautious American model?</h2></div>
+ <div class="grid g2" style="margin-top:20px">
+  <div class="card accent" style="--c:#e9c46a"><h3>🇪🇺 ECMWF (European): aggressive and bullish</h3><p>ECMWF predicts up to <b>~300 mm</b> of El Niño flooding rain over <b>Mt Kenya, the Aberdares and coastal Kenya</b>. If it is right, the Seven Forks cascade fills fast and <b>spills toward Garissa 2.5–5 days later</b>.</p><div class="small" id="ecNow"></div></div>
+  <div class="card accent" style="--c:#0e9aa7"><h3>🇺🇸 GFS & US AI guidance: cautious</h3><p>GFS keeps El Niño rain mostly on <b>coastal Kenya and southern coastal Somalia</b>, with heavy rain only on <b>highlands above ~2,400 m</b>. If it is right, Garissa's main threat is <b>local lagha flash floods</b> rather than a dam-driven Tana flood.</p><div class="small" id="gfNow"></div></div>
+ </div>
+ <div class="alert amber" style="margin-top:16px"><span>🗓</span><div><b>MeteoKenya timing (Sept 2026):</b> El Niño rains have started. They will be heavy this week, take a break next week, and resume in October. KMD's OND outlook puts the Garissa onset in the <b>2nd–3rd week of October</b>, with the strongest wet signal in <b>October–November</b>. <a href="https://x.com/MeteoKenya/status/2102256059393978723" target="_blank" rel="noopener">MeteoKenya post ↗</a> · <a href="https://x.com/MeteoKenya/status/2092587225355542688" target="_blank" rel="noopener">KMD OND 2026 outlook ↗</a></div></div>
+ <p class="notice" style="margin-top:10px">How this page decides: we do not pick a winner. The two model cards above compare each model's live 16-day totals, and the ensemble chart shows the probability. Decisions follow <b>the more severe credible scenario</b> for life safety (no-regret actions) and <b>the ensemble mean</b> for investment timing.</p>
+</div></section>
+
+<section class="section band dark"><div class="wrap grid g2">
+ <div><span class="eyebrow" style="color:#e9c46a">Agentic AI briefing</span><h2 style="color:#fff">Today's early-warning briefing</h2><p style="color:#bcd0d8">Gemini reads the live ECMWF and GFS numbers for Garissa, Dadaab, Mt Kenya and the Aberdares and writes a plain-language briefing. The server caches it for 3 hours.</p>
+  <div class="btns"><button class="btn primary" data-b="en">English</button><button class="btn ghost" data-b="so">Af-Soomaali</button><button class="btn ghost" data-b="sw">Kiswahili</button></div>
+  <p class="small" style="color:#9fb5bf;margin-top:10px">Requires <code>server.py</code> running with a Gemini key. Your key never leaves your computer's server.</p></div>
+ <div class="card" style="background:#102a35"><div class="brief" id="brief">Choose a language to generate the briefing.</div></div>
+</div></section>
+
+<section class="section"><div class="wrap grid g2">
+ <div><span class="eyebrow">Auto-updating feed</span><h2>Alerts & updates timeline</h2><div class="feed" id="feed"></div></div>
+ <div><span class="eyebrow">Anticipatory action</span><h2>Lead-time action ladder</h2>
+  <div class="timeline">
+   <div class="ev" style="--c:#2a9d8f"><div class="date">Now → onset (Sept–mid Oct)</div><p>De-silt pans. Clear drains and lagha corridors in town. Vaccinate livestock against RVF. Pre-position at the 5 displacement sites. Map and brief households at the Tana breach points. Test SMS and radio alerts in Somali and Kiswahili.</p></div>
+   <div class="ev" style="--c:#e9c46a"><div class="date">T-7 days · ensemble >50% for >50 mm/7 d</div><p>County EOC on standby. Tell farmers along the Tana to harvest early. Move grain and inputs to high ground. Put KRCS volunteers on alert.</p></div>
+   <div class="ev" style="--c:#e76f51"><div class="date">T-72 h · Seven Forks spilling / catchment >100 mm</div><p>Issue a riverine warning: the flood wave takes 2.5–5 days from Kiambere to Garissa. Evacuate the riverbank (Iftin, Township, Balambala and Sankuri farms). Close risky crossings such as Kona Punda. Stop boats.</p></div>
+   <div class="ev" style="--c:#b5172a"><div class="date">T-24 h · >30 mm/day forecast locally</div><p>Issue a flash-flood warning on the Very High hazard laghas. Keep children away. Mark crossings with flags. Chlorinate water. Open the shelters.</p></div>
+   <div class="ev" style="--c:#7b2cbf"><div class="date">After the peak</div><p>Check water for cholera, and watch for dengue, malaria and RVF. Repair bunds and pans. Collect UNOSAT or Sentinel-2 flood maps, then update this platform.</p></div>
+  </div></div>
+</div></section>
+
+<section class="section band"><div class="wrap">
+ <div class="center"><span class="eyebrow">History</span><h2>Previous El Niño & flood seasons in Garissa, in numbers</h2></div>
+ <div class="grid g2" style="margin-top:20px"><div class="card"><canvas id="cHist" height="220"></canvas><p class="small muted">UNOSAT satellite-mapped flood water inside Garissa County and structures flagged in the Garissa and Dadaab analyses.</p></div>
+ <div class="table-wrap"><table class="data" id="hist"><thead><tr><th>Season</th><th>Event</th><th>Impact in Garissa</th><th>Source</th></tr></thead><tbody></tbody></table></div></div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+ <div><span class="eyebrow">Seven Forks cascade</span><h2>Five dams, one river, about 400 km to Garissa</h2><div class="table-wrap"><table class="data"><thead><tr><th>Dam</th><th>Year</th><th>MW</th><th>Storage (million m³)</th><th>River km to Garissa</th><th>Wave arrival</th></tr></thead><tbody id="dams"></tbody></table></div>
+ <p class="small muted" style="margin-top:8px">Dam facts from KenGen via The Star (2024). River distances and travel times come from this platform's SRTM flow path, at an assumed 0.8–1.5 m/s wave speed. Catchment above Masinga ≈7,100 km², above Kiambere ≈11,860 km².</p></div>
+ <figure class="figure"><img class="rounded-img zoom" src="assets/img/ai_seven_forks_cascade.jpg" alt="AI illustration of the Seven Forks dam cascade spilling" data-gen-key="seven_forks"><figcaption>AI illustration of the Seven Forks cascade (Masinga → Kamburu → Gitaru → Kindaruma → Kiambere).</figcaption></figure>
+</div></section>
+
+<div id="site-footer"></div>
+<script src="js/common.js"></script>
+<script src="js/elnino.js"></script>
+</body></html>

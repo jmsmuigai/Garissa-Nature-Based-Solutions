@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Manual | Garissa NBSOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#00ffcc', secondary: '#0066ff', darkbg: '#0f172a' } } } }
+    </script>
+    <style>
+        body { background-color: #0f172a; color: white; font-family: 'Inter', sans-serif; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navbar -->
+    <nav class="h-16 w-full z-50 glass-card relative flex items-center justify-between px-6 mb-8">
+        <div class="flex items-center gap-3">
+            <img src="../garissa_logo_neon.png" alt="Logo" class="h-8">
+            <span class="font-bold text-lg text-primary">Community Manual</span>
+        </div>
+        <div class="flex gap-4">
+            <a href="index.html" class="text-sm hover:text-primary">Back to Home</a>
+            <a href="map_dashboard.html" class="text-sm hover:text-primary">Live Map</a>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        
+        <div class="flex gap-2 mb-6">
+            <button onclick="setLang('en')" class="px-4 py-2 bg-primary text-black rounded-lg font-bold hover:bg-white focus:ring-2 ring-white">English</button>
+            <button onclick="setLang('so')" class="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 focus:ring-2 ring-white">Somali</button>
+            <button onclick="setLang('sw')" class="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 focus:ring-2 ring-white">Kiswahili</button>
+        </div>
+
+        <div id="manual-content" class="glass-card p-8 rounded-2xl prose prose-invert max-w-none">
+            <!-- Content loaded via JS -->
+            <p>Loading manual...</p>
+        </div>
+
+    </div>
+
+    <!-- AI Chatbot Script -->
+    <script src="chatbot.js"></script>
+
+    <script>
+        let manualData = {
+            "en": "# Garissa Nature-Based Solutions (NBSOS) Community Manual\n\n## 1. Introduction\nWelcome to the Garissa NBSOS system. This platform is designed to help our community manage compound hydroclimatic extremes, alternating between acute prolonged droughts and destructive pluvial and riverine flooding along the Tana River basin.\n\n## 2. Managing Laghas (Flash Floods)\nLaghas are seasonal rivers that can cause sudden, devastating flash floods. \n- **Action:** Divert flush floods before they reach farms and towns.\n- **Infrastructure:** Proposed dams and water pans are highlighted on the map in neon pink. These will harvest water for the dry season.\n\n## 3. Deforestation & Green Corridors\nSignificant vegetative degradation persists around peri-urban zones and the Dadaab corridor.\n- **Action:** Participate in community tree planting.\n- **Target:** Expand urban and peri-urban forestry to create green corridors.\n\n## 4. El Nino Early Warning\n- Watch the El Nino dashboard for live updates.\n- If the European model predicts > 250mm of rain in the Mt Kenya catchment, prepare for Seven Forks Dams spillway cascade.\n- Evacuate high-risk zones early.",
+            "so": "# Buugga Tilmaamaha Bulshada ee Xalalka Ku Salaysan Dabeecadda (NBSOS) Garissa\n\n## 1. Hordhac\nKu soo dhawow nidaamka Garissa NBSOS. Qalabkan waxaa loogu talagalay inuu ka caawiyo bulshadeena maaraynta isbedbedelka cimilada xun, isagoo isku bedbedelaya abaar ba'an iyo daadad burburiya oo ku teedsan webiga Tana.\n\n## 2. Maaraynta Laghooyinka (Daadadka Biyo Xoogga leh)\nLaghooyinku waa webiyo xilliyeed keeni kara daadad lama filaan ah oo ba'an.\n- **Tallaabo:** U weeci daadadka ka hor inta aysan gaarin beeraha iyo magaalooyinka.\n- **Kaabayaasha:** Biyo xireennada la soo jeediyay waxaa khariidadda loogu iftiimiyay casaan dhalaalaya. Kuwani waxay ururin doonaan biyo xilliga jiilaalka.\n\n## 3. Xaalufinta Kaymaha & Jidadka Cagaaran\nBurburinta dhirta ee joogtada ah ayaa ka jirta aagagga ku xeeran magaalooyinka iyo jidka Dadaab.\n- **Tallaabo:** Ka qayb qaado beerista dhirta ee bulshada.\n- **Hadaf:** Ballaari dhirta magaalooyinka iyo hareerahooda si aad u abuurto jidad cagaaran.\n\n## 4. Digniinta Hore ee El Nino\n- La soco macluumaadka cusub ee El Nino.\n- Haddii qaabka Yurub uu saadaaliyo in ka badan 250mm oo roob ah qaybta Mt Kenya, u diyaar garow daadadka Biyo xireennada Seven Forks.\n- Ka qax goobaha khatarta sare leh goor hore.",
+            "sw": "# Mwongozo wa Jamii wa Suluhisho Zinazotegemea Asili (NBSOS) Garissa\n\n## 1. Utangulizi\nKaribu kwenye mfumo wa Garissa NBSOS. Jukwaa hili limeundwa kusaidia jamii yetu kudhibiti mabadiliko makali ya hali ya hewa, yakipishana kati ya ukame mkali wa muda mrefu na mafuriko haribifu ya mvua na mito kando ya bonde la Mto Tana.\n\n## 2. Kudhibiti Laghas (Mafuriko ya Ghafla)\nLaghas ni mito ya msimu inayoweza kusababisha mafuriko ya ghafla na haribifu.\n- **Hatua:** Elekeza mafuriko kabla hayajafika mashambani na mijini.\n- **Miundombinu:** Mabwawa na visima vinavyopendekezwa vimeangaziwa kwenye ramani kwa rangi ya pinki inayong'aa. Hizi zitavuna maji kwa msimu wa kiangazi.\n\n## 3. Ukataji Miti & Njia za Kijani\nUharibifu mkubwa wa mimea unaendelea kuzunguka maeneo ya pembezoni mwa miji na ukanda wa Dadaab.\n- **Hatua:** Shiriki katika upandaji miti wa jamii.\n- **Lengo:** Panua misitu ya mijini na pembezoni mwa miji ili kuunda njia za kijani.\n\n## 4. Onyo la Mapema la El Nino\n- Fuatilia dashibodi ya El Nino kwa taarifa za moja kwa moja.\n- Ikiwa mtindo wa Ulaya utatabiri > 250mm ya mvua katika bonde la Mlima Kenya, jitayarishe kwa mafuriko ya Mabwawa ya Seven Forks.\n- Ondoka kwenye maeneo hatari mapema."
+        };
+
+        // Try to load from json if exists
+        fetch('manual_data.json')
+            .then(res => res.json())
+            .then(data => {
+                if(data.en && data.so) manualData = data;
+                setLang('en');
+            })
+            .catch(() => setLang('en'));
+
+        // Basic markdown parser
+        function parseMarkdown(md) {
+            let html = md.replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                .replace(/^## (.*$)/gim, '<h2 class="text-2xl font-bold mt-6 mb-3 text-primary">$1</h2>')
+                .replace(/^# (.*$)/gim, '<h1 class="text-3xl font-bold mb-6">$1</h1>')
+                .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
+                .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>')
+                .replace(/\*(.*)\*/gim, '<i>$1</i>')
+                .replace(/!\[(.*?)\]\((.*?)\)/gim, "<img alt='$1' src='$2' />")
+                .replace(/\[(.*?)\]\((.*?)\)/gim, "<a href='$2'>$1</a>")
+                .replace(/\n$/gim, '<br />')
+                .replace(/^- (.*$)/gim, '<li class="ml-4 list-disc">$1</li>');
+            return html;
+        }
+
+        function setLang(lang) {
+            document.getElementById('manual-content').innerHTML = parseMarkdown(manualData[lang] || manualData['en']);
+            
+            // Update button styles
+            const btns = document.querySelectorAll('button[onclick^="setLang"]');
+            btns.forEach(b => {
+                if(b.getAttribute('onclick') === `setLang('${lang}')`) {
+                    b.classList.remove('bg-slate-800', 'text-white');
+                    b.classList.add('bg-primary', 'text-black');
+                } else {
+                    b.classList.remove('bg-primary', 'text-black');
+                    b.classList.add('bg-slate-800', 'text-white');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

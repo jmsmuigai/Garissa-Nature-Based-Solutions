@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map Dashboard · Garissa NBSOS</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css"><link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+ body{overflow:hidden}
+ .mapshell{display:grid;grid-template-columns:360px 1fr;height:calc(100vh - var(--hdrh,100px))}
+ .side{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:14px 14px 90px}
+ #map{height:100%;background:#0b1f2a}
+ .side h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+ .side h3::after{content:"";flex:1;height:1px;background:var(--line)}
+ .lyr{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;font-size:.86rem;cursor:pointer}
+ .lyr:hover{background:color-mix(in srgb,var(--teal) 8%,transparent)}
+ .lyr input{accent-color:var(--teal);width:16px;height:16px}
+ .lyr .sw{width:18px;height:12px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.15)}
+ .lyr .sw.line{height:4px;border:0}
+ .lyr .n{margin-left:auto;font-size:.72rem;color:var(--muted);font-weight:700}
+ .lyr .dl{font-size:.72rem;opacity:.6}
+ .basemaps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+ .basemaps button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}
+ .basemaps button.on{background:var(--grad-cool);color:#fff;border-color:transparent}
+ .opac{width:100%;accent-color:var(--brand2)}
+ .maptop{position:absolute;z-index:800;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(11,31,42,.85);padding:6px;border-radius:14px;backdrop-filter:blur(6px)}
+ .maptop button{border:0;background:transparent;color:#dbe9ee;font:inherit;font-weight:700;font-size:.8rem;padding:7px 12px;border-radius:10px;cursor:pointer}
+ .maptop button.on{background:#e9c46a;color:#0b1f2a}
+ .mapwrap{position:relative}
+ .infobox{position:absolute;z-index:800;right:12px;top:64px;width:320px;max-height:calc(100% - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;display:none}
+ .infobox.show{display:block}
+ .infobox .x{float:right;border:0;background:transparent;font-size:1.2rem;cursor:pointer;color:var(--muted)}
+ .legendbox{position:absolute;z-index:800;left:12px;bottom:26px;max-width:300px;max-height:40%;overflow:auto;background:rgba(255,255,255,.94);color:#15212b;border-radius:14px;padding:10px 12px;font-size:.76rem;box-shadow:var(--shadow)}
+ :root[data-theme=dark] .legendbox{background:rgba(16,29,38,.94);color:#e6f0f3}
+ .legendbox.min>*:not(:first-child){display:none}
+ .legendbox>div:first-child{cursor:pointer}
+ .legendbox b{display:block;margin:6px 0 3px;font-size:.78rem}
+ .legendbox .row{display:flex;align-items:center;gap:6px;margin:2px 0}
+ .coords{position:absolute;z-index:800;right:12px;bottom:26px;background:rgba(11,31,42,.85);color:#dbe9ee;font-size:.72rem;padding:5px 9px;border-radius:8px;font-family:ui-monospace,monospace}
+ .leaflet-popup-content{font-size:.84rem;min-width:240px;max-width:320px}
+ .leaflet-popup-content h4{margin:0 0 6px;font-size:1rem}
+ .leaflet-popup-content table{width:100%;border-collapse:collapse}
+ .leaflet-popup-content td{padding:3px 4px;border-top:1px solid #eee;vertical-align:top}
+ .leaflet-popup-content td:first-child{color:#6b7884;white-space:nowrap}
+ .ico-pin{border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;color:#fff;font-size:13px}
+ .ico-nbs{border-radius:10px;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);display:grid;place-items:center;font-size:15px}
+ .lbl{background:transparent;border:0;box-shadow:none;color:#fff;font-weight:800;font-size:12px;text-shadow:0 0 4px #000,0 0 8px #000;white-space:nowrap}
+ .lbl.dam{color:#f0d9ff}
+ .flowanim{stroke-dasharray:10 14;animation:flow 1.2s linear infinite}
+ .flowanim.slow{animation-duration:2.4s}
+ @keyframes flow{to{stroke-dashoffset:-24}}
+ .glow{filter:drop-shadow(0 0 6px rgba(233,196,106,.9))}
+ .sim{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+ .sim label{font-size:.78rem;font-weight:700;display:flex;justify-content:space-between}
+ .sim input[type=range]{width:100%;accent-color:var(--brand2)}
+ .simout{font-size:.8rem;margin-top:8px}
+ .sidebtn{position:absolute;z-index:900;left:10px;top:12px;display:none}
+ @media(max-width:900px){.mapshell{grid-template-columns:1fr}.side{position:absolute;z-index:950;width:88vw;height:calc(100vh - var(--hdrh,100px));transform:translateX(-100%);transition:.3s}.side.open{transform:none}.sidebtn{display:block}.infobox{width:calc(100% - 24px)}}
+ .searchres{position:relative}
+ .searchres ul{position:absolute;z-index:5;left:0;right:0;top:2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;list-style:none;margin:0;padding:4px;max-height:240px;overflow:auto;box-shadow:var(--shadow)}
+ .searchres li{padding:6px 8px;border-radius:6px;cursor:pointer;font-size:.82rem}.searchres li:hover{background:color-mix(in srgb,var(--teal) 12%,transparent)}
+</style>
+</head>
+<body data-default-theme="light">
+<div id="site-header"></div>
+<div class="mapshell">
+  <aside class="side" id="side">
+    <input class="input" id="search" placeholder="🔎 Search school, health facility, town, NBS site…" style="width:100%">
+    <div class="searchres" id="searchres"></div>
+    <h3>Map type</h3>
+    <div class="basemaps" id="basemaps"></div>
+    <h3>Quick views</h3>
+    <div class="btns">
+      <button class="btn line sm" data-view="county">Whole county</button><button class="btn line sm" data-view="town">Garissa Town</button><button class="btn line sm" data-view="dadaab">Dadaab</button><button class="btn line sm" data-view="sevenforks">Seven Forks → Garissa</button>
+    </div>
+    <div id="layerlist"></div>
+    <h3>🌧 El Niño runoff simulator</h3>
+    <div class="sim">
+      <label>OND season rainfall <span id="rainv">350 mm</span></label><input type="range" id="rain" min="80" max="700" step="10" value="350">
+      <label>Runoff coefficient <span id="cv">0.08</span></label><input type="range" id="coef" min="0.02" max="0.3" step="0.01" value="0.08">
+      <label>Share captured by NBS <span id="capv">25%</span></label><input type="range" id="cap" min="5" max="60" step="5" value="25">
+      <div class="simout" id="simout">—</div>
+      <p class="notice" style="margin-top:8px">Scale: normal OND at Garissa is about 150 mm. The 2023 El Niño gave roughly 2–3× that in northern Garissa (FEWS NET). Volumes are indicative (catchment area × rain × coefficient). Where sites share a catchment the upstream totals overlap, so the stored volume is capped at each site's design size.</p>
+    </div>
+    <h3>Tools</h3>
+    <div class="btns"><button class="btn line sm" id="measure">📏 Measure</button><button class="btn line sm" id="locate">📍 My location</button><button class="btn line sm" id="print">🖨 Print / PDF</button><button class="btn line sm" id="share">🔗 Copy view link</button></div>
+    <p class="small muted" style="margin-top:14px">Data: UNOSAT/UNITAR (HDX), SRTM, HydroSHEDS, LUC2010 (RCMRD/KFS), WorldPop 2019, County GIS (schools & HCF WASH surveys, water pans, boreholes), KenGen dam facts. Hydrology and NBS siting come from this platform's open pipeline (see Open Science). Candidate sites are <b>indicative</b> and need field validation.</p>
+  </aside>
+  <div class="mapwrap">
+    <button class="iconbtn sidebtn" onclick="document.getElementById('side').classList.toggle('open')">☰ Layers</button>
+    <div class="maptop" id="maptop"></div>
+    <div id="map"></div>
+    <div class="infobox" id="infobox"><button class="x" onclick="this.parentNode.classList.remove('show')">×</button><div id="infocontent"></div></div>
+    <div class="legendbox" id="legend"></div>
+    <div class="coords" id="coords">—</div>
+  </div>
+</div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/markercluster/leaflet.markercluster.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/map.js"></script>
+</body>
+</html>
