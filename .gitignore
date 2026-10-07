@@ -4,3 +4,15 @@ __pycache__/
 *.bak
 *.pdf
 *.pdf
+
+# Secrets and local environment (added by docs refresh)
+.env.*
+!.env.example
+*.pem
+*.key
+serviceAccount*.json
+node_modules/
+*.pyc
+.DS_Store
+venv/
+.venv/

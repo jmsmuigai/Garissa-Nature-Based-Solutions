@@ -1,83 +1,147 @@
-# Garissa NBSOS — *From Laghas to Lifelines*
+![Garissa NBSOS](assets/tovutech-banner.svg)
 
-**County Government of Garissa · Directorate of ICT & E-Government · Nature-Based Solutions Opportunity Scan (NBSOS) 2026**
+<p align="center">
+  <a href="https://jmsmuigai.github.io/Garissa-Nature-Based-Solutions/"><img alt="Status: Live demo" src="https://img.shields.io/badge/status-live%20demo-22C55E?style=for-the-badge"></a>
+  <img alt="Open science" src="https://img.shields.io/badge/open-science-22D3EE?style=for-the-badge">
+  <img alt="Python" src="https://img.shields.io/badge/Python-pysheds%20·%20GeoPandas-8B5CF6?style=for-the-badge&logo=python&logoColor=white">
+  <img alt="Leaflet" src="https://img.shields.io/badge/Leaflet-Chart.js-EC4899?style=for-the-badge&logo=leaflet&logoColor=white">
+  <a href="https://www.tovutech.com/projects/nbsos/"><img alt="Case study" src="https://img.shields.io/badge/case%20study-tovutech.com-F97316?style=for-the-badge"></a>
+  <a href="https://jmsmuigai.github.io/Garissa-Nature-Based-Solutions/"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-GitHub%20Pages-0A0F2C?style=for-the-badge&logo=github"></a>
+</p>
 
-This is an open-science web platform built for the World Bank GFDRR / University of Turku / ESA **NBSOS Scale-Up** in Garissa (inception meeting: 24 September 2026). It covers:
+## What it is
 
-- lagha flash floods and Tana River floods
-- a simulated scenario for turning flood water into water security with **nature-based solutions**
-- El Niño 2026 early warning with live ECMWF and GFS feeds
-- a trilingual community manual (English, Af-Soomaali, Kiswahili) and a multilingual AI assistant
+**Garissa NBSOS — *From Laghas to Lifelines*** is an open-science web platform for Garissa County's **Nature-Based Solutions Opportunity Scan (NBSOS) 2026**, prepared for the World Bank GFDRR / University of Turku / ESA NBSOS Scale-Up inception in Garissa (24 September 2026).
 
----
+Garissa suffers both flash floods and drought. The platform maps where lagha (seasonal river) and Tana River floods hit, screens candidate sites where flood water could be captured with nature-based solutions (sand dams, hafirs, water pans, check dams, spreading bunds), and adds El Niño 2026 early-warning views and a trilingual community manual. It is meant for county planners, project partners and communities. **All candidate sites are indicative** and must be validated with communities, WRA, NEMA and County Water before design.
 
-## 1. Quick start (2 minutes)
+*County Government of Garissa · Directorate of ICT & E-Government.*
 
-1. **Add your Gemini key.** Copy `.env.example` to `.env` in this folder and paste a **new, rotated** key:
-   `GEMINI_API_KEY=...`
-   If there is no `.env` here, the server falls back to `GARISSADRM/.env` (`GOOGLE_API_KEY`).
-2. **Start the platform.** Double-click `Start_NBSOS.command` on macOS, or run:
-   ```bash
-   cd "~/Library/CloudStorage/GoogleDrive-jmsmuigai@gmail.com/My Drive/GARISSADRM/NBSOS"
-   python3 server.py
-   ```
-3. Your browser opens at **http://localhost:8000**. The server uses only the Python standard library, so nothing needs installing.
-
-> ⚠️ **Security:** the earlier prototype had a Gemini key written into `chatbot.js` and `build_nbsos_data.py`. Anyone who opened those files or the web page could read it. **Rotate that key in Google AI Studio.** In this version, keys live only in `.env` and every AI call goes through `server.py`.
-
-## 2. Pages
+## Highlights
 
 | Page | What it does |
 |---|---|
-| `index.html` | Introduction, the Garissa paradox (floods vs drought), how it works, live ECMWF vs GFS chart, NBS families, benefits, partners, inception countdown |
-| `map.html` | **Map dashboard**: 8 basemaps (Hybrid, Google Hybrid, Terrain, Dark, Light, Sentinel-2, NASA "yesterday", OSM) and 35+ layers. Toggle the county boundary (glowing multi-colour), sub-counties (colour-coded, click for statistics), schools and health facilities (all survey attributes, coloured by flood exposure), UNOSAT flood extents 2023/2024, affected buildings, classified laghas (by class or by hazard), Garissa Town drainage and catchments, NBS sites, animated diversion channels, Seven Forks dams and flood-wave route, elevation, slope, LULC, population, ESA WorldCover and NASA IMERG rain. Also: El Niño runoff simulator, search, measure, share-a-view link, print. |
-| `nbs-plan.html` | Diversion concept diagram, portfolio charts, sortable register of the 76 sites (CSV/GeoJSON download), NBS families table, land degradation actions, roadmap, financing, safeguards |
-| `elnino.html` | Live answers to **when rains, when floods, will Seven Forks spill**. ECMWF / GFS / ICON 16-day forecasts for 9 locations, upper-Tana catchment totals, ECMWF 51-member ensemble probabilities, GloFAS Tana discharge, model discourse, auto-updating alert feed (curated + ReliefWeb/GDACS), Gemini briefing in EN/SO/SW, action ladder, history, dam table |
-| `floods.html` | UNOSAT statistics, exposure charts, sub-county profile, list of High / Very High exposure schools and clinics, field photos |
-| `impact.html` | Objectives, a 12-indicator KPI framework with baselines, gaps, theory of change, community benefits, risks |
-| `community.html` | Community manual in English, Af-Soomaali and Kiswahili, with a Gemini re-translate button, print-all and download |
-| `open-science.html` | Workflow and folder structure, live APIs, data catalogue (31 datasets with licences), QGIS / GEE / Colab code, methods and limits |
-| `gallery.html` | 12 new publication maps, the earlier 40-map atlas, field photos, AI illustrations, and an **AI image studio** |
-| `about.html` | NBSOS method, process timeline (from the partner emails), partners, suggested AOI and NBS families |
+| 🏠 `index.html` | Introduction, the floods-vs-drought paradox, live ECMWF vs GFS chart, NBS families, inception countdown |
+| 🗺️ `map.html` | Map dashboard: 8 basemaps and 35+ layers — county and sub-county boundaries, schools and health facilities coloured by flood exposure, UNOSAT flood extents 2023/2024, affected buildings, classified laghas, Garissa Town drainage, NBS sites, diversion channels, Seven Forks dams and flood-wave route, elevation, slope, land cover, population, NASA IMERG rain; El Niño runoff simulator, search, measure, share-a-view, print |
+| 🌱 `nbs-plan.html` | Diversion concept, portfolio charts, sortable register of the 76 candidate sites (CSV/GeoJSON download), roadmap, financing, safeguards |
+| 🌧️ `elnino.html` | ECMWF / GFS / ICON 16-day forecasts for 9 locations, upper-Tana catchment totals, ECMWF ensemble probabilities, GloFAS Tana discharge, ReliefWeb/GDACS alert feed, optional Gemini briefing in EN/SO/SW |
+| 🌊 `floods.html` | UNOSAT statistics, exposure charts, High / Very High exposure schools and clinics |
+| 🎯 `impact.html` | 12-indicator KPI framework with baselines, theory of change, risks |
+| 🗣️ `community.html` | Community manual in English, Af-Soomaali and Kiswahili |
+| 🔬 `open-science.html` | Workflow, live APIs, data catalogue with licences, QGIS / GEE / Colab code, methods and limits |
+| 🖼️ `gallery.html` · ℹ️ `about.html` | Publication maps, map atlas, field photos, AI image studio; NBSOS method, timeline and partners |
+| 🤖 AI assistant | Floating chat on every page (EN / SO / SW) grounded in `data/knowledge_base.md`; falls back to an offline FAQ when the local server or key is unavailable |
 
-A floating **AI assistant** (county crest button, bottom right) appears on every page. It answers in English, Somali or Kiswahili, uses the platform's own statistics and knowledge base (`data/knowledge_base.md`), and falls back to an offline FAQ.
+### Pipeline results (from `data/stats.json`)
 
-## 3. Key results (computed by the pipeline)
+- **Floods (UNOSAT):** ~198,410 ha of flood water inside the county on 24–28 Nov 2023; 6,480 potentially affected buildings in Garissa City and 4,539 in Dadaab (Nov 2023); 3,377 flood-affected buildings in Garissa Town on 5 May 2024.
+- **Laghas:** 13,923 km of SRTM-derived channels (catchment ≥ 15 km²) in four classes; 1,865 km rated Very High and 2,501 km High flash-flood hazard.
+- **Exposure:** 84 of 267 surveyed schools and 28 of 87 health facilities at High or Very High flood exposure.
+- **NBS screening:** 76 candidate sites (14 hafirs, 8 Garissa Town interception sites, 16 sand dams, 16 diversion-fed water pans, 12 check-dam / regreening, 10 spreading-bund sites) plus 48 indicative diversion channels (~64 km).
+- **Seven Forks:** ~7,100 km² SRTM catchment above Masinga and 11,860 km² above Kiambere; ~323 km river distance Kiambere → Garissa (spill wave ~60–110 h).
 
-- **Floods (UNOSAT):** about 198,410 ha of flood water inside the county on 24–28 Nov 2023. 6,480 potentially affected buildings in Garissa City and 4,539 in Dadaab (Nov 2023). 3,377 flood-affected buildings in Garissa Town on 5 May 2024, which is the latest UNOSAT mapping of the town.
-- **Laghas:** 13,923 km of SRTM-derived channels (catchment ≥ 15 km²) in four classes: I Major (≥2,000 km²) 1,718 km; II Large 2,346 km; III Medium 4,588 km; IV Minor 5,271 km. Flash-flood hazard: Very High 1,865 km, High 2,501 km.
-- **Exposure:** 84 of 267 surveyed schools and 28 of 87 health facilities are at High or Very High flood exposure.
-- **NBS:** 76 candidate sites: 14 detention basins (hafirs), 8 Garissa Town interception sites, 16 sand dams, 16 diversion-fed water pans, 12 check-dam / regreening sites and 10 spreading-bund sites. There are also 48 indicative diversion channels (about 64 km) and Tana riparian priority reaches.
-- **Seven Forks:** SRTM catchment of about 7,100 km² above Masinga (published figure about 7,335 km²) and 11,860 km² above Kiambere. The river distance from Kiambere to Garissa is about 323 km, so a spill wave takes 60–110 h to arrive.
+These are screening-level GIS estimates derived from SRTM 30 m and UNOSAT data, not engineering studies.
 
-All candidate sites are **indicative**. They must be validated with communities, WRA, NEMA and County Water before design.
+## How it works
 
-## 4. Folder structure
-
-```
-NBSOS/
-├── *.html (10 pages) · server.py · Start_NBSOS.command · .env.example · README.md
-├── css/style.css · js/(common, map, elnino, chatbot).js · vendor/(leaflet, markercluster, chartjs)
-├── data/        30+ GeoJSON layers, stats.json, knowledge_base.md, image_prompts.json, nbs_candidate_sites.csv
-├── assets/img   logo, field photos, AI illustrations · assets/overlays (webp rasters) · assets/maps (atlas) · assets/generated (Gemini images)
-├── pipeline/    reproducible analysis (01…13 + run_pipeline.sh + requirements.txt)
-├── qgis/garissa_nbsos_qgis.py   one-click styled QGIS project + A3 layout
-├── gee/garissa_nbsos_gee.js     Earth Engine app (Sentinel-1 floods, CHIRPS anomaly, NDVI, suitability)
-├── notebooks/Garissa_NBSOS_Story.ipynb   Colab story notebook (reads data from Google Drive)
-├── tools/generate_images.py · tools/translate_manual.py
-└── _archive_gemini_v1/          the previous Gemini-built pages, kept for reference
+```mermaid
+flowchart LR
+    A[SRTM 30 m DEM] --> B[pipeline 01–05<br/>pysheds flow routing<br/>lagha + Tana channels]
+    U[UNOSAT flood extents<br/>2023 · 2024] --> C[pipeline 06–08<br/>layers + exposure]
+    R[County registers<br/>schools · health · water] --> C
+    B --> C
+    C --> D[pipeline 09–12<br/>NBS site screening<br/>Garissa Town · Seven Forks]
+    D --> E[(data/*.geojson<br/>stats.json)]
+    E --> F[Static web pages<br/>Leaflet + Chart.js]
+    M[Open-Meteo · GloFAS<br/>ReliefWeb · GDACS] --> F
+    F <--> S[server.py<br/>optional Gemini gateway]
+    E --> Q[QGIS project + GEE app]
 ```
 
-## 5. Updating & automation
+## Tech stack
 
-- **Live feeds:** forecasts, ensemble, GloFAS and the ReliefWeb/GDACS feed refresh every time a page opens. The AI briefing is cached for 3 hours.
-- **Images:** press *Generate* in the Gallery → AI image studio, or run `python3 tools/generate_images.py --all`. Schedule it weekly with cron or launchd for auto-updates. Pages pick up new images automatically.
-- **Translations:** press *Re-translate* on the Community page, or run `python3 tools/translate_manual.py`.
-- **New flood maps (e.g. OND 2026):** add the UNOSAT zip to `OUTPUT/hdx_data/`, or export Sentinel-1 floods from the GEE app, then run `pipeline/run_pipeline.sh`.
-- **QGIS:** Plugins → Python Console → Show Editor → open `qgis/garissa_nbsos_qgis.py` → Run.
+| Area | Tools |
+|---|---|
+| Analysis pipeline | Python, GeoPandas, Rasterio, pysheds, Shapely, pyproj, pandas, matplotlib, Pillow |
+| Web | HTML/CSS/JavaScript, Leaflet + MarkerCluster, Chart.js (vendored in `vendor/`) |
+| Server (optional) | `server.py` — Python standard library only; serves the site and proxies Gemini calls |
+| Desktop / cloud GIS | QGIS (`qgis/garissa_nbsos_qgis.py`), Google Earth Engine (`gee/garissa_nbsos_gee.js`), Colab notebook |
+| Live data | Open-Meteo (ECMWF IFS, GFS, ICON, ensemble, GloFAS), NASA GIBS, ReliefWeb, GDACS |
 
-## 6. Data sources & licences
+## Getting started
+
+**Browse:** https://jmsmuigai.github.io/Garissa-Nature-Based-Solutions/ (static mode — maps, charts and live forecasts work; AI assistant runs in offline-FAQ mode).
+
+**Run locally with the AI features:**
+
+```bash
+git clone https://github.com/jmsmuigai/Garissa-Nature-Based-Solutions.git
+cd Garissa-Nature-Based-Solutions
+cp .env.example .env          # then set GEMINI_API_KEY=... (optional)
+python3 server.py             # opens http://localhost:8000
+```
+
+On macOS you can double-click `Start_NBSOS.command`. The server needs no installs.
+
+Server endpoints: `GET /api/status`, `POST /api/chat`, `POST /api/translate`, `GET /api/briefing?lang=en|so|sw` (cached 3 h), `POST /api/generate-image`, `GET /api/feeds` (cached 1 h).
+
+**Rebuild the layers:**
+
+```bash
+pip install -r pipeline/requirements.txt
+bash pipeline/run_pipeline.sh
+```
+
+The pipeline expects the raw GARISSADRM source files (SRTM tiles, UNOSAT zips, county registers, LUC2010, WorldPop) in the parent folder; they are not included in this repository.
+
+**Other tools**
+
+- Images: Gallery → AI image studio, or `python3 tools/generate_images.py --all`.
+- Translations: `python3 tools/translate_manual.py`.
+- QGIS: *Plugins → Python Console → Show Editor* → open `qgis/garissa_nbsos_qgis.py` → Run.
+- New flood maps: add the UNOSAT zip to `OUTPUT/hdx_data/` (or export Sentinel-1 floods from the GEE app) and rerun the pipeline.
+
+### Folder structure
+
+```
+├── *.html (10 pages) · server.py · Start_NBSOS.command · .env.example
+├── css/ · js/ (common, map, elnino, chatbot) · vendor/ (leaflet, markercluster, chartjs)
+├── data/        GeoJSON layers, stats.json, knowledge_base.md, nbs_candidate_sites.csv
+├── assets/      logo, field photos, overlays, map atlas, generated images
+├── pipeline/    reproducible analysis 01…13 + run_pipeline.sh + requirements.txt
+├── qgis/ · gee/ · notebooks/Garissa_NBSOS_Story.ipynb · tools/
+└── _archive_gemini_v1/   earlier prototype pages, kept for reference
+```
+
+## Data & privacy
 
 UNOSAT/UNITAR flood analyses FL20231124KEN and FL20240426KEN (HDX, CC BY-IGO) · NASA SRTM (public domain) · HydroSHEDS · RCMRD/KFS LUC2010 · WorldPop 2019 (CC BY 4.0) · ESA WorldCover (CC BY 4.0) · Open-Meteo: ECMWF IFS, NOAA GFS, DWD ICON, GloFAS (CC BY 4.0) · NASA GIBS · OpenStreetMap / CARTO / Esri / OpenTopoMap basemaps · County Government of Garissa GIS (schools and HCF WASH surveys, water pans, boreholes, sub-counties) · KMD, NDMA, NOAA CPC, FEWS NET, Kenya Red Cross, KenGen (via press) for context statistics.
 
-Code: MIT. © 2026 County Government of Garissa.
+- Facility layers hold facility-level attributes; personal data is not committed to this repository.
+- With the local server running, chat and translation text is sent to Google's Gemini API.
+
+## Status & roadmap
+
+**Status:** live demo on GitHub Pages, built as a screening and engagement tool for the NBSOS inception. Site candidates and statistics are indicative.
+
+Possible next steps:
+- Field validation of candidate sites with communities and technical agencies.
+- Add OND 2026 flood extents (UNOSAT / Sentinel-1) and rerun exposure.
+- Make the pipeline self-contained (download inputs instead of relying on a parent folder).
+- Add a `LICENSE` file matching the stated MIT licence.
+
+## Security
+
+See [SECURITY.md](SECURITY.md). Keys live only in `.env`, and every AI call goes through `server.py`. A key hard-coded in an earlier prototype has been removed and should be rotated.
+
+## Licence
+
+Code: MIT (as stated by the project; a `LICENSE` file is still to be added). © 2026 County Government of Garissa. Data remain under their original licences listed above.
+
+---
+
+<p align="center">
+  <b>Built by James M. Mburu · TovuTech Limited</b><br>
+  <a href="https://www.tovutech.com">https://www.tovutech.com</a> · <a href="mailto:intelligence@tovutech.com">intelligence@tovutech.com</a><br>
+  📖 Case study: <a href="https://www.tovutech.com/projects/nbsos/">tovutech.com/projects/nbsos</a>
+</p>
