@@ -5,12 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch{}</script>
-  <title>Open Science, QGIS, GEE &amp; Colab — County Government of Garissa</title>
+  <title>QGIS Workspace Preview &amp; Access — County Government of Garissa</title>
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .qgis-tree {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      font-size: 0.86rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+    .qgis-tree strong { color: var(--brand); }
+    .qgis-tree ul { margin: 0.25rem 0 0.4rem 1.1rem; padding: 0; color: var(--muted); }
+  </style>
 </head>
 <body class="lang-bi">
   <div id="site-header"></div>
@@ -18,48 +31,85 @@
   <main>
     <section class="hero" style="padding-block:2.4rem;">
       <div class="container">
-        <span class="eyebrow">🔬 Open Geospatial Science &amp; Reproducible Pipelines</span>
-        <h1>QGIS Console, Google Earth Engine, Colab &amp; MCP</h1>
-        <span class="so-text" style="font-size:1.05rem;">Qalabka Furan ee QGIS, Google Earth Engine iyo Colab</span>
+        <span class="eyebrow">🖥️ County GIS Desktop Package • Preview Only</span>
+        <h1>Garissa NBSOS QGIS Workspace Preview</h1>
+        <span class="so-text" style="font-size:1.05rem;">Hor-u-eegidda Mashruuca QGIS ee Gobolka Garissa</span>
         <p class="hero-lead">
-          Full reproducible codebase maintained by the Directorate of ICT and GIS, County Government of Garissa — designed so county GIS officers, researchers, and students can inspect every pixel and rerun every algorithm.
+          Preview the organized QGIS spatial layers, symbology, and cartographic outputs prepared for the County Government of Garissa. Direct download of the QGIS project package is managed by the Directorate of ICT and GIS.
         </p>
       </div>
     </section>
 
     <section class="section">
-      <div class="container grid-2">
+      <div class="container grid-2" style="align-items:start;">
         <article class="card card-accent-green">
-          <h3>🖥️ 1. One-Click QGIS Python Console Script</h3>
-          <p style="font-size:0.88rem;color:var(--muted);"><code>qgis/garissa_nbsos_qgis.py</code> automatically loads all Final Urban (51 rasters + repaired EPSG:32737 Buildings &amp; Waterways), Catchment layers with their official <code>.qml</code> styles, County infrastructure (Schools, Health, Boreholes, Water Pans), and our Top 12 Tree-Planting Zones into organized QGIS layer groups.</p>
-          <div class="btn-row"><a class="btn btn-green" href="qgis/garissa_nbsos_qgis.py" download>⬇️ Download QGIS Script (.py)</a></div>
-        </article>
+          <h2>🗂️ QGIS Layer Tree Preview</h2>
+          <p style="font-size:0.86rem;color:var(--muted);">The official desktop QGIS package organizes all Urban (91.6 km²) and Catchment (9,822.1 km²) layers with standardized color symbology:</p>
+          <div class="qgis-tree">
+            <div><strong>📂 1. Tree-Planting &amp; Ground-Truthing</strong>
+              <ul><li>Top 12 Priority Tree-Planting Zones (90.9 ha, 27,279 seedlings)</li><li>Enriched Urban Schools, Clinics &amp; Boreholes</li></ul>
+            </div>
+            <div><strong>📂 2. County Infrastructure Layers</strong>
+              <ul><li>Schools (267), Health Facilities (87), Boreholes (190), Water Pans (322), Towns, Sub-Counties</li></ul>
+            </div>
+            <div><strong>📂 3. Repaired Urban Vectors &amp; Floodplain</strong>
+              <ul><li>Garissa Urban AOI, 1,500-yr Fluvial Flood Extent, Waterways (31), Urban Buildings (6,769)</li></ul>
+            </div>
+            <div><strong>📂 4. Final Urban MCA Scenarios (10m)</strong>
+              <ul><li>Equal-Weight, Pluvial Flood-Heavy, Urban Heat-Heavy, Biodiversity, Erosion &amp; Health/Recreation</li></ul>
+            </div>
+            <div><strong>📂 5. Hazard Priorities, Protection &amp; Catchment Scale</strong>
+              <ul><li>All 5 Hazard Priorities, Floodplain Protection (979.7 ha), Land Cover &amp; Catchment River Renaturation (17,772 ha)</li></ul>
+            </div>
+          </div>
 
-        <article class="card card-accent-rust">
-          <h3>📓 2. Modern Google Colab Story Notebook</h3>
-          <p style="font-size:0.88rem;color:var(--muted);"><code>notebooks/Garissa_NBSOS_Story.ipynb</code> tells the complete visual data story of Garissa's Final NBSOS with interactive Plotly charts, Folium maps, Prosopis ground-truthing analysis, and live GitHub data loading.</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="https://colab.research.google.com/github/jmsmuigai/Garissa-Nature-Based-Solutions/blob/main/notebooks/Garissa_NBSOS_Story.ipynb" target="_blank" rel="noopener">🚀 Open in Google Colab</a>
-            <a class="btn btn-outline" href="notebooks/Garissa_NBSOS_Story.ipynb" download>⬇️ Download .ipynb</a>
+          <div class="btn-row" style="margin-block-start:1.15rem;">
+            <button id="qgis-download-btn" class="btn btn-primary" type="button">🔒 Download QGIS Project Package</button>
+            <a class="btn btn-outline" href="map.html">🗺️ Explore All Layers Online</a>
           </div>
         </article>
 
-        <article class="card card-accent-water">
-          <h3>🛰️ 3. Google Earth Engine (`garissadrm`)</h3>
-          <p style="font-size:0.88rem;color:var(--muted);"><code>gee/garissa_nbsos_gee.js</code> runs Sentinel-2 10m NDVI, Prosopis riparian verification proxy, Landsat-9 Urban Heat Island (LST), and CHIRPS 30-day rainfall accumulation over Garissa's Urban &amp; Catchment AOIs.</p>
-          <div class="btn-row"><a class="btn btn-outline" href="gee/garissa_nbsos_gee.js" download>⬇️ Download GEE Script (.js)</a></div>
-        </article>
-
         <article class="card card-accent-gold">
-          <h3>🔌 4. Optional FastMCP Server for AI Clients</h3>
-          <p style="font-size:0.88rem;color:var(--muted);">The web portal runs directly on FastAPI (<code>server.py</code>) for lowest latency. For AI desktop tools (Antigravity, Claude Desktop), <code>mcp_server/garissa_nbsos_mcp.py</code> exposes Garissa's MCA scenarios, tree-planting zones, and ground-truthing audit via MCP.</p>
-          <div class="btn-row"><a class="btn btn-outline" href="mcp_server/garissa_nbsos_mcp.py" download>⬇️ Download MCP Server (.py)</a></div>
+          <h2>🖼️ Visual Map Preview</h2>
+          <p style="font-size:0.86rem;color:var(--muted);">Preview of the Garissa Town priority greening &amp; hydrological overlay included in the QGIS workspace:</p>
+          <img src="assets/maps/10_nbs_candidate_sites.jpg" alt="Garissa NBSOS Cartographic Preview" style="border-radius:10px;border:1px solid var(--line);margin-block-end:0.8rem;">
+          <div class="callout" style="font-size:0.85rem;">
+            <strong>Need Desktop GIS Access?</strong> Public users can view every layer interactively in our <a href="map.html">Web GIS Atlas</a> or download our print-ready <a href="assets/reports/Garissa_NBSOS_Final_Data_Analysis_Report.pdf" download>PDF Reports</a>. For full QGIS files, request authorization via email.
+            <span class="so-text">Si laguu furo soo degsashada faylka QGIS, fadlan emayl u dir james.mukoma@garissa.go.ke.</span>
+          </div>
         </article>
       </div>
     </section>
   </main>
 
+  <!-- Native Modal Dialog for Gated QGIS Download (Modern Web Guidance) -->
+  <dialog id="qgis-request-dialog" class="portal-dialog" closedby="any" aria-labelledby="qgis-dlg-title">
+    <h1 id="qgis-dlg-title" style="font-size:1.35rem;color:var(--brand);margin-block-end:0.5rem;">🔒 QGIS Package Download Restricted</h1>
+    <p style="font-size:0.94rem;">
+      Direct download of the County Government of Garissa QGIS project file is disabled on the public portal to protect spatial data governance.
+    </p>
+    <div class="callout callout-green" style="margin-block:0.9rem;font-size:0.92rem;">
+      <strong>Please email <a href="mailto:james.mukoma@garissa.go.ke?subject=Request%20for%20Garissa%20NBSOS%20QGIS%20Download%20Access">james.mukoma@garissa.go.ke</a> for the QGIS download to be enabled.</strong>
+      <span class="so-text">Fadlan emayl u dir james.mukoma@garissa.go.ke si laguu furo soo degsashada faylka QGIS ee Dawladda Hoose ee Garissa.</span>
+    </div>
+    <p style="font-size:0.84rem;color:var(--muted);">In your email, kindly include your organization/department and intended use. Meanwhile, you can explore all layers interactively on the <a href="map.html">GIS Atlas</a>.</p>
+    <form method="dialog" style="display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:flex-end;margin-block-start:1rem;">
+      <a class="btn btn-green" href="mailto:james.mukoma@garissa.go.ke?subject=Request%20for%20Garissa%20NBSOS%20QGIS%20Download%20Access">✉️ Email james.mukoma@garissa.go.ke</a>
+      <button class="btn btn-outline" value="close" autofocus>Close</button>
+    </form>
+  </dialog>
+
   <div id="site-footer"></div>
   <script src="js/common.js"></script>
+  <script>
+    const dlg = document.getElementById("qgis-request-dialog");
+    document.getElementById("qgis-download-btn").addEventListener("click", () => dlg.showModal());
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      dlg.addEventListener("click", (e) => {
+        const r = dlg.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+      });
+    }
+  </script>
 </body>
 </html>

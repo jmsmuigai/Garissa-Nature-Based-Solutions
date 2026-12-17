@@ -421,7 +421,21 @@ def api_report(kind: str):
     return FileResponse(path=str(p), media_type="application/pdf", filename=p.name)
 
 
-# Mount static files at root (must be last so /api/* routes take priority)
+@app.get("/qgis/{rest:path}")
+@app.get("/mcp_server/{rest:path}")
+@app.get("/pipeline/{rest:path}")
+def restricted_gis_download(rest: str):
+    return JSONResponse(
+        status_code=403,
+        content={
+            "restricted": True,
+            "message": "Direct download of the County Government of Garissa QGIS project and internal GIS files is disabled on the public portal. Please email james.mukoma@garissa.go.ke for download access to be enabled.",
+            "contact": "james.mukoma@garissa.go.ke",
+        },
+    )
+
+
+# Mount static files at root (must be last so /api/* and restricted routes take priority)
 app.mount("/", StaticFiles(directory=str(ROOT), html=True), name="static")
 
 if __name__ == "__main__":

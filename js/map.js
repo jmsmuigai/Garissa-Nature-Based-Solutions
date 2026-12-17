@@ -12,14 +12,27 @@
   L.control.zoom({ position: "topright" }).addTo(map);
   L.control.scale({ imperial: false, position: "bottomright" }).addTo(map);
 
-  // Basemaps
+  // Basemaps (Hybrid = Esri Imagery + Esri Reference/Place Labels, plus OpenStreetMap & more)
   const basemaps = {
-    esri: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-      attribution: "Esri World Imagery | County Government of Garissa",
+    hybrid: L.layerGroup([
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Esri World Imagery & Labels | County Government of Garissa",
+        maxZoom: 19,
+      }),
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19,
+      }),
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19,
+        opacity: 0.75,
+      }),
+    ]),
+    osm: L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "© OpenStreetMap contributors | County Government of Garissa",
       maxZoom: 19,
     }),
-    osm: L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "© OpenStreetMap contributors",
+    esri: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Esri World Imagery | County Government of Garissa",
       maxZoom: 19,
     }),
     carto_light: L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
@@ -35,12 +48,18 @@
       maxZoom: 17,
     }),
   };
-  let activeBasemap = basemaps.esri.addTo(map);
-  document.getElementById("basemap-select").addEventListener("change", (e) => {
+  let activeBasemap = basemaps.hybrid.addTo(map);
+  const bmSelect = document.getElementById("basemap-select");
+  function setBasemap(key) {
+    if (!basemaps[key]) return;
     map.removeLayer(activeBasemap);
-    activeBasemap = basemaps[e.target.value].addTo(map);
-    activeBasemap.bringToBack();
-  });
+    activeBasemap = basemaps[key].addTo(map);
+    if (activeBasemap.bringToBack) activeBasemap.bringToBack();
+    bmSelect.value = key;
+    document.querySelectorAll(".bm-quick").forEach((b) => b.classList.toggle("active", b.dataset.bm === key));
+  }
+  bmSelect.addEventListener("change", (e) => setBasemap(e.target.value));
+  document.querySelectorAll(".bm-quick").forEach((b) => b.addEventListener("click", () => setBasemap(b.dataset.bm)));
 
   // Mobile sidebar drawer
   const sidebar = document.getElementById("gis-sidebar");
@@ -250,6 +269,10 @@
     flood_2024_town: {
       url: "data/flood_2024_town.geojson",
       build: (gj) => L.geoJSON(gj, { style: { color: "#e63946", weight: 1.2, fillColor: "#e63946", fillOpacity: 0.3 } }),
+    },
+    flood_2023_town: {
+      url: "data/flood_2023_town.geojson",
+      build: (gj) => L.geoJSON(gj, { style: { color: "#991b1b", weight: 1.2, fillColor: "#991b1b", fillOpacity: 0.28 } }),
     },
   };
 

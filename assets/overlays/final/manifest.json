@@ -717,5 +717,370 @@
       }
     ],
     "size_kb": 17.7
+  },
+  "create_open_green": {
+    "file": "assets/overlays/final/create_open_green.webp",
+    "bounds": [
+      [
+        -0.497622,
+        39.627301
+      ],
+      [
+        -0.38028,
+        39.706661
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Creation Opportunities",
+        "color": "#3c42e3"
+      }
+    ],
+    "size_kb": 48.3
+  },
+  "create_bioretention": {
+    "file": "assets/overlays/final/create_bioretention.webp",
+    "bounds": [
+      [
+        -0.497622,
+        39.627301
+      ],
+      [
+        -0.38028,
+        39.706661
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Creation Opportunities",
+        "color": "#d044cb"
+      }
+    ],
+    "size_kb": 48.9
+  },
+  "create_green_corridors": {
+    "file": "assets/overlays/final/create_green_corridors.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Creation Opportunities",
+        "color": "#eb07fa"
+      }
+    ],
+    "size_kb": 6.9
+  },
+  "create_river_renat": {
+    "file": "assets/overlays/final/create_river_renat.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Creation Opportunities",
+        "color": "#e7770a"
+      }
+    ],
+    "size_kb": 8.6
+  },
+  "create_urban_farming": {
+    "file": "assets/overlays/final/create_urban_farming.webp",
+    "bounds": [
+      [
+        -0.497622,
+        39.627301
+      ],
+      [
+        -0.38028,
+        39.706661
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Creation Opportunities",
+        "color": "#ae2806"
+      }
+    ],
+    "size_kb": 49.6
+  },
+  "protect_flood": {
+    "file": "assets/overlays/final/protect_flood.webp",
+    "bounds": [
+      [
+        -0.497622,
+        39.627301
+      ],
+      [
+        -0.38028,
+        39.706661
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Low",
+        "color": "#84abe7"
+      },
+      {
+        "value": 3,
+        "label": "High",
+        "color": "#0c0896"
+      }
+    ],
+    "size_kb": 24.6
+  },
+  "protect_heat": {
+    "file": "assets/overlays/final/protect_heat.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Low",
+        "color": "#e9aa41"
+      },
+      {
+        "value": 2,
+        "label": "Medium",
+        "color": "#e46409"
+      },
+      {
+        "value": 3,
+        "label": "High",
+        "color": "#922c0a"
+      }
+    ],
+    "size_kb": 62.8
+  },
+  "protect_biodiversity": {
+    "file": "assets/overlays/final/protect_biodiversity.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Medium",
+        "color": "#39b92d"
+      },
+      {
+        "value": 2,
+        "label": "High",
+        "color": "#156025"
+      }
+    ],
+    "size_kb": 51.2
+  },
+  "protect_health": {
+    "file": "assets/overlays/final/protect_health.webp",
+    "bounds": [
+      [
+        -0.497622,
+        39.627301
+      ],
+      [
+        -0.38028,
+        39.706661
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Low",
+        "color": "#dfd4ee"
+      },
+      {
+        "value": 2,
+        "label": "Medium",
+        "color": "#865dc7"
+      },
+      {
+        "value": 3,
+        "label": "High",
+        "color": "#53147a"
+      }
+    ],
+    "size_kb": 27.6
+  },
+  "protect_erosion": {
+    "file": "assets/overlays/final/protect_erosion.webp",
+    "bounds": [
+      [
+        -0.497622,
+        39.627301
+      ],
+      [
+        -0.38028,
+        39.706661
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Low",
+        "color": "#e9745b"
+      },
+      {
+        "value": 2,
+        "label": "Medium",
+        "color": "#f44316"
+      },
+      {
+        "value": 3,
+        "label": "High",
+        "color": "#d21300"
+      }
+    ],
+    "size_kb": 76.1
+  },
+  "catchment_open_green": {
+    "file": "assets/overlays/final/catchment_open_green.webp",
+    "bounds": [
+      [
+        -0.922735,
+        38.236051
+      ],
+      [
+        0.384692,
+        39.947192
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Creation Opportunities",
+        "color": "#3c42e3"
+      }
+    ],
+    "size_kb": 5.6
+  },
+  "catchment_bioretention": {
+    "file": "assets/overlays/final/catchment_bioretention.webp",
+    "bounds": [
+      [
+        -0.922735,
+        38.236051
+      ],
+      [
+        0.384692,
+        39.947192
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Creation Opportunities",
+        "color": "#d044cb"
+      }
+    ],
+    "size_kb": 4.5
+  },
+  "catchment_green_corridors": {
+    "file": "assets/overlays/final/catchment_green_corridors.webp",
+    "bounds": [
+      [
+        -0.922735,
+        38.236051
+      ],
+      [
+        0.384692,
+        39.947192
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Creation Opportunities",
+        "color": "#abc032"
+      }
+    ],
+    "size_kb": 3.6
+  },
+  "catchment_urban_farming": {
+    "file": "assets/overlays/final/catchment_urban_farming.webp",
+    "bounds": [
+      [
+        -0.922735,
+        38.236051
+      ],
+      [
+        0.384692,
+        39.947192
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Creation Opportunities",
+        "color": "#3c42e3"
+      }
+    ],
+    "size_kb": 3.3
+  },
+  "catchment_protect_flood": {
+    "file": "assets/overlays/final/catchment_protect_flood.webp",
+    "bounds": [
+      [
+        -0.922735,
+        38.236051
+      ],
+      [
+        0.384692,
+        39.947192
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Low",
+        "color": "#84abe7"
+      },
+      {
+        "value": 2,
+        "label": "Medium",
+        "color": "#3251df"
+      },
+      {
+        "value": 3,
+        "label": "High",
+        "color": "#0c0896"
+      }
+    ],
+    "size_kb": 42.3
   }
 }

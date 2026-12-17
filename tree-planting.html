@@ -109,9 +109,13 @@
   <script>
     (async function () {
       const map = L.map("tree-map").setView([-0.445, 39.658], 13);
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-        attribution: "Esri | County Government of Garissa",
-      }).addTo(map);
+      const hybrid = L.layerGroup([
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "Esri | County Government of Garissa" }),
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"),
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { opacity: 0.75 }),
+      ]).addTo(map);
+      const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap | County Government of Garissa" });
+      L.control.layers({ "🛰️ Satellite Hybrid": hybrid, "🗺️ OpenStreetMap": osm }, null, { position: "topright" }).addTo(map);
 
       const [tzGj, zones, urb] = await Promise.all([
         fetch("data/tree_planting_zones.geojson").then(r => r.json()),

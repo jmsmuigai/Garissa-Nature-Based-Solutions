@@ -199,7 +199,7 @@
 
       <!-- 3. Final Hazard Priorities & Protection/Creation -->
       <details class="layer-group">
-        <summary>🔥 Hazard Priorities &amp; Floodplain</summary>
+        <summary>🔥 Hazard Priorities &amp; Floodplain (10)</summary>
         <div class="layer-list">
           <label class="layer-item"><input type="checkbox" data-raster="heat_priority"><span class="swatch" style="background:#9c4122;"></span>Urban Heat Stress Priority</label>
           <label class="layer-item"><input type="checkbox" data-raster="flood_priority"><span class="swatch" style="background:#101e7a;"></span>Urban Pluvial Flood Priority</label>
@@ -214,9 +214,26 @@
         </div>
       </details>
 
+      <!-- 3B. Urban NbS Creation & Protection Families -->
+      <details class="layer-group">
+        <summary>🌿 Urban NbS Family Suitability (10)</summary>
+        <div class="layer-list">
+          <label class="layer-item"><input type="checkbox" data-raster="create_open_green"><span class="swatch" style="background:#20d754;"></span>Create: Open Green Spaces (839 ha)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="create_bioretention"><span class="swatch" style="background:#d751dd;"></span>Create: Bioretention Areas (818 ha)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="create_green_corridors"><span class="swatch" style="background:#093a0f;"></span>Create: Green Corridors (50 ha)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="create_river_renat"><span class="swatch" style="background:#f4900f;"></span>Create: River Renaturation (128 ha)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="create_urban_farming"><span class="swatch" style="background:#c34c12;"></span>Create: Urban Farming (818 ha)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="protect_flood"><span class="swatch" style="background:#1d4ed8;"></span>Protect Benefit: Flood Reduction</label>
+          <label class="layer-item"><input type="checkbox" data-raster="protect_heat"><span class="swatch" style="background:#dc2626;"></span>Protect Benefit: Heat Mitigation</label>
+          <label class="layer-item"><input type="checkbox" data-raster="protect_biodiversity"><span class="swatch" style="background:#15803d;"></span>Protect Benefit: Biodiversity</label>
+          <label class="layer-item"><input type="checkbox" data-raster="protect_health"><span class="swatch" style="background:#0f766e;"></span>Protect Benefit: Health &amp; Rec</label>
+          <label class="layer-item"><input type="checkbox" data-raster="protect_erosion"><span class="swatch" style="background:#b45309;"></span>Protect Benefit: Soil Erosion</label>
+        </div>
+      </details>
+
       <!-- 4. Hydrology, Boundaries & Catchment Scale -->
       <details class="layer-group">
-        <summary>🌊 Hydrology, Laghas &amp; Catchment</summary>
+        <summary>🌊 Hydrology, Laghas &amp; Catchment (18)</summary>
         <div class="layer-list">
           <label class="layer-item"><input type="checkbox" data-vec="urban_boundary" checked><span class="swatch" style="background:transparent;border:2px solid #8C2D0D;"></span>Garissa Urban AOI (91.6 km²)</label>
           <label class="layer-item"><input type="checkbox" data-vec="flood_1500yr" checked><span class="swatch" style="background:#62a6fb;"></span>1,500-yr Fluvial Flood Extent</label>
@@ -226,8 +243,16 @@
           <label class="layer-item"><input type="checkbox" data-vec="catchment_boundary"><span class="swatch" style="background:transparent;border:2px solid #1E5631;"></span>Catchment AOI (9,822 km²)</label>
           <label class="layer-item"><input type="checkbox" data-vec="seven_forks"><span class="swatch" style="background:#7b2cbf;"></span>Seven Forks Dams (Upstream)</label>
           <label class="layer-item"><input type="checkbox" data-vec="flood_2024_town"><span class="swatch" style="background:#e63946;"></span>Historical 2024 Town Floods</label>
+          <label class="layer-item"><input type="checkbox" data-vec="flood_2023_town"><span class="swatch" style="background:#991b1b;"></span>Historical 2023 Town Floods</label>
+          <label class="layer-item"><input type="checkbox" data-raster="catchment_flood_exposure"><span class="swatch" style="background:#375fbe;"></span>Catchment Flood Exposure</label>
           <label class="layer-item"><input type="checkbox" data-raster="catchment_flood_priority"><span class="swatch" style="background:#1d4ed8;"></span>Catchment Flood Priority</label>
+          <label class="layer-item"><input type="checkbox" data-raster="catchment_protection"><span class="swatch" style="background:#0a793e;"></span>Catchment Protection (7,203 ha)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="catchment_creation"><span class="swatch" style="background:#f78f1f;"></span>Catchment Creation (22,486 ha)</label>
           <label class="layer-item"><input type="checkbox" data-raster="catchment_river_renat"><span class="swatch" style="background:#f4900f;"></span>Catchment River Renaturation</label>
+          <label class="layer-item"><input type="checkbox" data-raster="catchment_open_green"><span class="swatch" style="background:#20d754;"></span>Catchment Open Green Spaces</label>
+          <label class="layer-item"><input type="checkbox" data-raster="catchment_bioretention"><span class="swatch" style="background:#d751dd;"></span>Catchment Bioretention Areas</label>
+          <label class="layer-item"><input type="checkbox" data-raster="catchment_green_corridors"><span class="swatch" style="background:#093a0f;"></span>Catchment Green Corridors</label>
+          <label class="layer-item"><input type="checkbox" data-raster="catchment_protect_flood"><span class="swatch" style="background:#1e3a8a;"></span>Catchment Flood Protection</label>
         </div>
       </details>
 
@@ -239,12 +264,15 @@
     <section class="gis-map-wrap" aria-label="Interactive Map Canvas">
       <div class="gis-toolbar">
         <button id="open-sidebar-btn" class="map-pill mobile-layer-btn" type="button">🗂️ Layers / Lakabyada</button>
-        <select id="basemap-select" class="map-pill" aria-label="Select basemap">
-          <option value="esri">🛰️ Satellite Imagery</option>
+        <button class="map-pill bm-quick active" data-bm="hybrid" type="button">🛰️ Hybrid</button>
+        <button class="map-pill bm-quick" data-bm="osm" type="button">🗺️ OpenStreetMap</button>
+        <select id="basemap-select" class="map-pill" aria-label="More basemaps">
+          <option value="hybrid">🛰️ Satellite Hybrid (Labels)</option>
           <option value="osm">🗺️ OpenStreetMap</option>
-          <option value="carto_light">☀️ Light Carto</option>
-          <option value="carto_dark">🌙 Dark Carto</option>
-          <option value="topo">⛰️ Topographic</option>
+          <option value="esri">🌍 Satellite Imagery Only</option>
+          <option value="topo">⛰️ Topographic Terrain</option>
+          <option value="carto_light">☀️ Light Street Map</option>
+          <option value="carto_dark">🌙 Dark Night Map</option>
         </select>
         <button id="measure-btn" class="map-pill" type="button">📏 Measure Distance</button>
         <button id="locate-btn" class="map-pill" type="button">📍 Near Me</button>

@@ -12,13 +12,13 @@
     { href: "elnino.html", en: "Early Warning", so: "Digniinta Hore" },
     { href: "nbs-plan.html", en: "NbS Roadmap", so: "Qorshaha NbS" },
     { href: "community.html", en: "Community", so: "Bulshada" },
-    { href: "floods.html", en: "Floods", so: "Daadadka" },
-    { href: "about.html", en: "About & Credits", so: "Ku Saabsan" },
+    { href: "gallery.html", en: "Map Atlas", so: "Khariidadaha" },
+    { href: "open-science.html", en: "QGIS Preview", so: "Hor-u-eegid QGIS" },
+    { href: "about.html", en: "About", so: "Ku Saabsan" },
   ];
 
   const currentPage = (location.pathname.split("/").pop() || "index.html").toLowerCase();
 
-  // ---------------- THEME MANAGEMENT (Modern Web Guidance) ----------------
   function getStoredTheme() {
     try { return localStorage.getItem("color-scheme"); } catch { return null; }
   }
@@ -60,7 +60,6 @@
     }
   }
 
-  // ---------------- BILINGUAL ENGINE (EN+SO / EN / SO) ----------------
   function getLangMode() {
     try { return localStorage.getItem("garissa-lang-mode") || "bi"; } catch { return "bi"; }
   }
@@ -70,15 +69,12 @@
     try { localStorage.setItem("garissa-lang-mode", mode); } catch {}
     const sel = document.getElementById("lang-mode-select");
     if (sel) sel.value = mode;
-    // Update nav labels cleanly
     document.querySelectorAll(".nav-links a[data-en]").forEach((a) => {
-      if (mode === "so") a.textContent = a.dataset.so;
-      else a.textContent = a.dataset.en;
+      a.textContent = mode === "so" ? a.dataset.so : a.dataset.en;
     });
     window.dispatchEvent(new CustomEvent("garissa:langchange", { detail: { mode } }));
   }
 
-  // ---------------- SHARED HEADER & FOOTER INJECTION ----------------
   function mountShell() {
     const headerHost = document.getElementById("site-header");
     if (headerHost) {
@@ -150,21 +146,21 @@
               <div>
                 <h4 style="margin-block-end:0.6rem;font-size:0.95rem;">Explore Portal / Sahami</h4>
                 <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.35rem;font-size:0.86rem;">
-                  <li><a href="map.html">Interactive GIS Atlas (Checkbox Layers)</a></li>
+                  <li><a href="map.html">Interactive GIS Atlas (OSM &amp; Hybrid)</a></li>
                   <li><a href="analytics.html">Final Data Analysis &amp; Ground-Truthing</a></li>
                   <li><a href="tree-planting.html">Where to Plant Trees in Garissa Town</a></li>
-                  <li><a href="elnino.html">Early Warning &amp; Seven Forks Watch</a></li>
+                  <li><a href="elnino.html">Early Warning &amp; River Tana Watch</a></li>
                   <li><a href="community.html">Community Handbook (EN + Af-Soomaali)</a></li>
                 </ul>
               </div>
               <div>
-                <h4 style="margin-block-end:0.6rem;font-size:0.95rem;">Reports &amp; Open Science</h4>
+                <h4 style="margin-block-end:0.6rem;font-size:0.95rem;">Reports &amp; Maps</h4>
                 <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.35rem;font-size:0.86rem;">
                   <li><a href="assets/reports/Garissa_NBSOS_Final_Data_Analysis_Report.pdf" download>📄 Final Data Analysis Report (PDF)</a></li>
                   <li><a href="assets/reports/Garissa_Town_Tree_Planting_Action_Plan.pdf" download>🌳 Tree-Planting Action Plan (PDF)</a></li>
-                  <li><a href="open-science.html">QGIS Console, GEE &amp; Colab Notebook</a></li>
-                  <li><a href="gallery.html">Field Photo &amp; Map Gallery</a></li>
-                  <li><a href="about.html#acknowledgements">Technical Acknowledgements</a></li>
+                  <li><a href="gallery.html">County Cartographic Atlas &amp; Photos</a></li>
+                  <li><a href="open-science.html">QGIS Workspace Preview &amp; Access</a></li>
+                  <li><a href="about.html#acknowledgements">Acknowledgements</a></li>
                 </ul>
               </div>
             </div>
@@ -173,7 +169,7 @@
                 This system and data analysis has been done by the Directorate of ICT and GIS, County Government of Garissa.
                 Any feedback to be sent to <a href="mailto:james.mukoma@garissa.go.ke">james.mukoma@garissa.go.ke</a>.
               </div>
-              <div>© 2026 County Government of Garissa • Owned &amp; Operated by Garissa County</div>
+              <div>© 2026 County Government of Garissa • All Rights Reserved</div>
             </div>
           </div>
         </footer>`;
@@ -182,7 +178,6 @@
     applyTheme(getStoredTheme());
     applyLangMode(getLangMode());
 
-    // Inject Agentic Gemini Assistant script once
     if (!document.querySelector('script[src*="chatbot.js"]')) {
       const sc = document.createElement("script");
       sc.src = "js/chatbot.js";

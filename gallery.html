@@ -5,36 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch{}</script>
-  <title>Field Photo &amp; Spatial Map Gallery — County Government of Garissa</title>
+  <title>County Cartographic Atlas &amp; Field Gallery — County Government of Garissa</title>
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .map-thumb { cursor: zoom-in; border-radius: 8px; border: 1px solid var(--line); transition: transform 0.16s; }
+    .map-thumb:hover { transform: scale(1.015); }
+    dialog.lightbox { max-inline-size: min(94dvw, 1080px); padding: 1rem; border: 2px solid var(--gold); border-radius: 14px; background: var(--panel); color: var(--ink); }
+    dialog.lightbox::backdrop { background: rgba(10,19,16,0.78); backdrop-filter: blur(4px); }
+  </style>
 </head>
 <body class="lang-bi">
   <div id="site-header"></div>
   <main>
     <section class="hero" style="padding-block:2.4rem;">
       <div class="container">
-        <span class="eyebrow">📸 Ground Evidence &amp; Cartography</span>
-        <h1>Garissa Field Photography &amp; Map Gallery</h1>
-        <span class="so-text" style="font-size:1.05rem;">Sawirrada Dhulka iyo Khariidadaha Gobolka Garissa</span>
-        <p class="hero-lead">Real field photographs from Garissa Town and River Tana floodplains alongside final spatial cartography.</p>
+        <span class="eyebrow">🗺️ Official County Cartography &amp; Ground Photography</span>
+        <h1>Garissa County Map Atlas &amp; Field Gallery</h1>
+        <span class="so-text" style="font-size:1.05rem;">Khariidadaha Rasmiga ah iyo Sawirrada Dhulka ee Gobolka Garissa</span>
+        <p class="hero-lead">Click any cartographic plate or field photograph to inspect in full screen. Every spatial layer is also interactive in the <a href="map.html">Live GIS Atlas</a>.</p>
       </div>
     </section>
+
     <section class="section">
-      <div class="container grid-3">
-        <figure class="card" style="margin:0;"><img src="assets/img/field_tana_bridge_1.jpg" alt="River Tana Bridge Garissa" loading="lazy" style="border-radius:8px;"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>River Tana Bridge, Garissa</strong> — Fluvial flood corridor &amp; riparian vegetation.</figcaption></figure>
-        <figure class="card" style="margin:0;"><img src="assets/img/field_river_gauge.jpg" alt="Garissa River Gauge" loading="lazy" style="border-radius:8px;"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>Tana River Staff Gauge</strong> — Community early-warning flood threshold monitoring.</figcaption></figure>
-        <figure class="card" style="margin:0;"><img src="assets/img/field_banana_farm_recovery.jpg" alt="Riverine Banana Farm Recovery" loading="lazy" style="border-radius:8px;"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>Peri-Urban Farm Recovery</strong> — Integrating riparian agroforestry &amp; NbS.</figcaption></figure>
-        <figure class="card" style="margin:0;"><img src="assets/img/field_flooded_bananas.jpg" alt="Flooded Riverine Crops" loading="lazy" style="border-radius:8px;"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>Floodplain Crop Exposure</strong> — Why protecting 979.7 ha of natural floodplain buffers matters.</figcaption></figure>
-        <figure class="card" style="margin:0;"><img src="assets/img/field_damaged_road_1.jpg" alt="Lagha Flash Flood Road Damage" loading="lazy" style="border-radius:8px;"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>Seasonal Lagha Washout</strong> — Highlighting the need for 124 ha urban &amp; 17,772 ha catchment renaturation.</figcaption></figure>
-        <figure class="card" style="margin:0;"><img src="assets/img/field_bridge_aerial.jpg" alt="Garissa Aerial River Corridor" loading="lazy" style="border-radius:8px;"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>Aerial View of Garissa Corridor</strong> — Urban heat islands meeting the Tana green belt.</figcaption></figure>
+      <div class="container">
+        <h2>Official County Cartographic Atlas (12 Maps)</h2>
+        <span class="so-text" style="margin-block-end:1.1rem;">12-ka Khariidadood ee Rasmiga ah ee Gobolka Garissa</span>
+        <div class="grid-3" id="atlas-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Field Evidence &amp; River Tana Photography</h2>
+        <span class="so-text" style="margin-block-end:1.1rem;">Sawirrada Xaqiiqada Dhulka ee Magaalada Garissa iyo Webiga Tana</span>
+        <div class="grid-3">
+          <figure class="card" style="margin:0;"><img class="map-thumb" src="assets/img/field_tana_bridge_1.jpg" alt="River Tana Bridge Garissa" loading="lazy"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>River Tana Bridge, Garissa</strong> — Fluvial flood corridor &amp; riparian vegetation.</figcaption></figure>
+          <figure class="card" style="margin:0;"><img class="map-thumb" src="assets/img/field_river_gauge.jpg" alt="Garissa River Gauge" loading="lazy"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>Tana River Staff Gauge</strong> — Community early-warning flood threshold monitoring.</figcaption></figure>
+          <figure class="card" style="margin:0;"><img class="map-thumb" src="assets/img/field_banana_farm_recovery.jpg" alt="Riverine Banana Farm Recovery" loading="lazy"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>Peri-Urban Farm Recovery</strong> — Integrating riparian agroforestry &amp; NbS.</figcaption></figure>
+          <figure class="card" style="margin:0;"><img class="map-thumb" src="assets/img/field_flooded_bananas.jpg" alt="Flooded Riverine Crops" loading="lazy"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>Floodplain Crop Exposure</strong> — Why protecting 979.7 ha of natural floodplain buffers matters.</figcaption></figure>
+          <figure class="card" style="margin:0;"><img class="map-thumb" src="assets/img/field_damaged_road_1.jpg" alt="Lagha Flash Flood Road Damage" loading="lazy"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>Seasonal Lagha Washout</strong> — Highlighting the need for 124 ha urban &amp; 17,772 ha catchment renaturation.</figcaption></figure>
+          <figure class="card" style="margin:0;"><img class="map-thumb" src="assets/img/field_bridge_aerial.jpg" alt="Garissa Aerial River Corridor" loading="lazy"><figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>Aerial View of Garissa Corridor</strong> — Urban heat islands meeting the Tana green belt.</figcaption></figure>
+        </div>
       </div>
     </section>
   </main>
+
+  <dialog id="img-lightbox" class="lightbox" closedby="any" aria-label="Full Screen Map Preview">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:0.6rem;">
+      <strong id="lb-title" style="color:var(--brand);">Map Preview</strong>
+      <form method="dialog"><button class="btn btn-outline" style="padding:0.35rem 0.7rem;">✕ Close</button></form>
+    </div>
+    <img id="lb-img" src="" alt="" style="max-block-size:78dvh;margin-inline:auto;display:block;border-radius:8px;">
+  </dialog>
+
   <div id="site-footer"></div>
   <script src="js/common.js"></script>
+  <script>
+    const MAPS = [
+      ["assets/maps/01_admin_overview.jpg", "01. Garissa County Administrative Overview"],
+      ["assets/maps/02_elevation.jpg", "02. County Digital Elevation & Terrain"],
+      ["assets/maps/03_land_cover.jpg", "03. Land Use & Land Cover"],
+      ["assets/maps/04_laghas_by_class.jpg", "04. Seasonal Watercourses (Laghas) by Class"],
+      ["assets/maps/05_lagha_flash_flood_hazard.jpg", "05. Lagha Flash-Flood Hazard Index"],
+      ["assets/maps/06_unosat_floods_2023_2024.jpg", "06. Historical 2023 & 2024 Flood Extents"],
+      ["assets/maps/07_garissa_town_flash_floods.jpg", "07. Garissa Town Flash-Flood Hotspots"],
+      ["assets/maps/08_schools_health_exposure.jpg", "08. Schools & Health Facilities Exposure"],
+      ["assets/maps/09_water_points.jpg", "09. Boreholes & Water Pans Distribution"],
+      ["assets/maps/10_nbs_candidate_sites.jpg", "10. Priority Nature-Based Solutions Sites"],
+      ["assets/maps/11_seven_forks_to_garissa.jpg", "11. Seven Forks Upstream Dams to Garissa"],
+      ["assets/maps/12_dadaab_2023_flooding.jpg", "12. Dadaab Corridor Flood Assessment"],
+    ];
+    document.getElementById("atlas-grid").innerHTML = MAPS.map(([src, title]) => `
+      <figure class="card" style="margin:0;">
+        <img class="map-thumb" src="${src}" alt="${title}" loading="lazy">
+        <figcaption style="font-size:0.84rem;margin-block-start:0.5rem;"><strong>${title}</strong></figcaption>
+      </figure>`).join("");
+
+    const lb = document.getElementById("img-lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbTitle = document.getElementById("lb-title");
+    document.querySelectorAll(".map-thumb").forEach(img => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbTitle.textContent = img.alt;
+        lb.showModal();
+      });
+    });
+  </script>
 </body>
 </html>
