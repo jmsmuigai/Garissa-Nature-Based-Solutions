@@ -1,32 +1,10 @@
 # Security Policy
 
-## Supported versions
+## Ownership & Reporting
+This portal is owned by the **County Government of Garissa** and maintained by the **Directorate of ICT and GIS**.
+To report a security issue, broken link, or data discrepancy, please email **james.mukoma@garissa.go.ke**.
 
-Only the `main` branch of **Garissa NBSOS** is maintained. Security fixes are applied to `main`; older commits, forks and copies are not supported.
-
-## Reporting a vulnerability
-
-Please **do not open a public GitHub issue** for security problems.
-
-Email **intelligence@tovutech.com** with:
-
-- a description of the issue and where it is (file, URL or page),
-- steps to reproduce it, and
-- the impact you think it has.
-
-We aim to acknowledge reports within a few working days and will tell you when a fix is published. Please give us reasonable time to fix the issue before disclosing it publicly.
-
-## Secrets and personal data
-
-- **Never commit secrets** (API keys, passwords, tokens, private keys, service-account files) to this repository.
-- Keys belong in environment variables, a local `.env` file (ignored by git; copy from `.env.example` where one exists) or your hosting platform's secret store.
-- Keys that must run in a browser (for example a public web API key) must be restricted in the provider's console to the site's domain and to the APIs it needs.
-- Personal data (names, phone numbers, ID numbers, applicant or staff records) must not be committed. Use synthetic or anonymised samples for demos and tests.
-- All AI calls go through `server.py`; the Gemini key is read from `.env` (`GEMINI_API_KEY`) and never sent to the browser. Do not put keys in HTML or JavaScript.
-- A Gemini key that was hard-coded in an earlier prototype has been removed from the code; it must be treated as compromised and rotated.
-
-If you find a secret or personal data in this repository or its history, report it to the address above so it can be removed and the credential rotated.
-
----
-
-Maintained by TovuTech Limited · https://www.tovutech.com
+## Secrets & API Key Hygiene
+- Never commit `.env`, API keys (`GOOGLE_API_KEY` / `GEMINI_API_KEY`), or service-account JSON files into Git.
+- All Gemini API calls are proxied server-side through `server.py` (FastAPI) so keys are never exposed in client-side JavaScript.
+- Local air-gapped Ollama inference (`http://127.0.0.1:11434`) is supported as an automatic privacy-preserving fallback.

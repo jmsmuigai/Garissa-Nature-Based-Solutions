@@ -1,0 +1,721 @@
+{
+  "flood_heavy": {
+    "file": "assets/overlays/final/flood_heavy.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 10,
+        "label": "Bioretention areas",
+        "color": "#d751dd"
+      },
+      {
+        "value": 11,
+        "label": "Green corridors",
+        "color": "#093a0f"
+      },
+      {
+        "value": 13,
+        "label": "Open Green Spaces",
+        "color": "#20d754"
+      },
+      {
+        "value": 14,
+        "label": "River and sream renaturation",
+        "color": "#f4900f"
+      },
+      {
+        "value": 16,
+        "label": "Urban Farming",
+        "color": "#c34c12"
+      }
+    ],
+    "size_kb": 47.1
+  },
+  "heat_heavy": {
+    "file": "assets/overlays/final/heat_heavy.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 10,
+        "label": "Bioretention Areas",
+        "color": "#d751dd"
+      },
+      {
+        "value": 11,
+        "label": "Green Corridors",
+        "color": "#093a0f"
+      },
+      {
+        "value": 13,
+        "label": "Open Green Spaces",
+        "color": "#20d754"
+      },
+      {
+        "value": 14,
+        "label": "River and Sream Renaturation",
+        "color": "#f4900f"
+      },
+      {
+        "value": 16,
+        "label": "Urban Farming",
+        "color": "#c34c12"
+      }
+    ],
+    "size_kb": 46.7
+  },
+  "equal_weight": {
+    "file": "assets/overlays/final/equal_weight.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 10,
+        "label": "Bioretention Areas",
+        "color": "#d751dd"
+      },
+      {
+        "value": 11,
+        "label": "Green Corridors",
+        "color": "#093a0f"
+      },
+      {
+        "value": 13,
+        "label": "Open Green Spaces",
+        "color": "#20d754"
+      },
+      {
+        "value": 14,
+        "label": "River and Sream Renaturation",
+        "color": "#f4900f"
+      },
+      {
+        "value": 16,
+        "label": "Urban Farming",
+        "color": "#c34c12"
+      }
+    ],
+    "size_kb": 46.8
+  },
+  "biodiversity_heavy": {
+    "file": "assets/overlays/final/biodiversity_heavy.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 10,
+        "label": "Bioretention areas",
+        "color": "#d751dd"
+      },
+      {
+        "value": 11,
+        "label": "Green corridors",
+        "color": "#093a0f"
+      },
+      {
+        "value": 13,
+        "label": "Open Green Spaces",
+        "color": "#20d754"
+      },
+      {
+        "value": 14,
+        "label": "River and sream renaturation",
+        "color": "#f4900f"
+      },
+      {
+        "value": 16,
+        "label": "Urban Farming",
+        "color": "#c34c12"
+      }
+    ],
+    "size_kb": 46.4
+  },
+  "erosion_heavy": {
+    "file": "assets/overlays/final/erosion_heavy.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 10,
+        "label": "Bioretention Areas",
+        "color": "#d751dd"
+      },
+      {
+        "value": 11,
+        "label": "Green Corridors",
+        "color": "#093a0f"
+      },
+      {
+        "value": 13,
+        "label": "Open Green Spaces",
+        "color": "#20d754"
+      },
+      {
+        "value": 14,
+        "label": "River and Sream Renaturation",
+        "color": "#f4900f"
+      },
+      {
+        "value": 16,
+        "label": "Urban Farming",
+        "color": "#c34c12"
+      }
+    ],
+    "size_kb": 47.0
+  },
+  "health_rec_heavy": {
+    "file": "assets/overlays/final/health_rec_heavy.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 10,
+        "label": "Bioretention Areas",
+        "color": "#d751dd"
+      },
+      {
+        "value": 11,
+        "label": "Green Corridors",
+        "color": "#093a0f"
+      },
+      {
+        "value": 13,
+        "label": "Open Green Spaces",
+        "color": "#20d754"
+      },
+      {
+        "value": 14,
+        "label": "River and Sream Renaturation",
+        "color": "#f4900f"
+      },
+      {
+        "value": 16,
+        "label": "Urban Farming",
+        "color": "#c34c12"
+      }
+    ],
+    "size_kb": 48.3
+  },
+  "flood_exposure": {
+    "file": "assets/overlays/final/flood_exposure.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Very low",
+        "color": "#d7d8f2"
+      },
+      {
+        "value": 2,
+        "label": "Low",
+        "color": "#719fe5"
+      },
+      {
+        "value": 3,
+        "label": "Medium",
+        "color": "#2957c5"
+      },
+      {
+        "value": 4,
+        "label": "High",
+        "color": "#1523af"
+      },
+      {
+        "value": 5,
+        "label": "Very high",
+        "color": "#1b2b92"
+      }
+    ],
+    "size_kb": 6.0
+  },
+  "flood_priority": {
+    "file": "assets/overlays/final/flood_priority.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 2,
+        "label": "Low",
+        "color": "#62a6fb"
+      },
+      {
+        "value": 3,
+        "label": "Medium",
+        "color": "#375fbe"
+      },
+      {
+        "value": 4,
+        "label": "High",
+        "color": "#0c2bac"
+      },
+      {
+        "value": 5,
+        "label": "Very High",
+        "color": "#101e7a"
+      }
+    ],
+    "size_kb": 11.1
+  },
+  "heat_priority": {
+    "file": "assets/overlays/final/heat_priority.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Very low",
+        "color": "#f2ccbb"
+      },
+      {
+        "value": 2,
+        "label": "Low",
+        "color": "#f9cf67"
+      },
+      {
+        "value": 3,
+        "label": "Medium",
+        "color": "#f0a040"
+      },
+      {
+        "value": 4,
+        "label": "High",
+        "color": "#f26e2b"
+      },
+      {
+        "value": 5,
+        "label": "Very High",
+        "color": "#9c4122"
+      }
+    ],
+    "size_kb": 13.8
+  },
+  "health_rec_priority": {
+    "file": "assets/overlays/final/health_rec_priority.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Very low",
+        "color": "#dcc9eb"
+      },
+      {
+        "value": 2,
+        "label": "Low",
+        "color": "#cc9eed"
+      },
+      {
+        "value": 3,
+        "label": "Medium",
+        "color": "#794bb5"
+      },
+      {
+        "value": 4,
+        "label": "High",
+        "color": "#59318e"
+      },
+      {
+        "value": 5,
+        "label": "Very high",
+        "color": "#300d49"
+      }
+    ],
+    "size_kb": 14.3
+  },
+  "erosion_priority": {
+    "file": "assets/overlays/final/erosion_priority.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Very low",
+        "color": "#f29c8a"
+      },
+      {
+        "value": 2,
+        "label": "Low",
+        "color": "#f66f60"
+      },
+      {
+        "value": 3,
+        "label": "Medium",
+        "color": "#f04a36"
+      },
+      {
+        "value": 4,
+        "label": "High",
+        "color": "#d01307"
+      },
+      {
+        "value": 5,
+        "label": "Very high",
+        "color": "#a71603"
+      }
+    ],
+    "size_kb": 12.8
+  },
+  "urban_protection": {
+    "file": "assets/overlays/final/urban_protection.webp",
+    "bounds": [
+      [
+        -0.497622,
+        39.627301
+      ],
+      [
+        -0.38028,
+        39.706661
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Protection Opportunities",
+        "color": "#0a793e"
+      }
+    ],
+    "size_kb": 18.4
+  },
+  "urban_creation": {
+    "file": "assets/overlays/final/urban_creation.webp",
+    "bounds": [
+      [
+        -0.497532,
+        39.627301
+      ],
+      [
+        -0.38037,
+        39.706661
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Creation Opportunities",
+        "color": "#f78f1f"
+      }
+    ],
+    "size_kb": 62.6
+  },
+  "floodplain_protection": {
+    "file": "assets/overlays/final/floodplain_protection.webp",
+    "bounds": [
+      [
+        -0.497532,
+        39.627301
+      ],
+      [
+        -0.38037,
+        39.706661
+      ]
+    ],
+    "legend": [],
+    "size_kb": 1.6
+  },
+  "floodplain_creation": {
+    "file": "assets/overlays/final/floodplain_creation.webp",
+    "bounds": [
+      [
+        -0.497532,
+        39.627301
+      ],
+      [
+        -0.382723,
+        39.697495
+      ]
+    ],
+    "legend": [],
+    "size_kb": 1.4
+  },
+  "land_cover": {
+    "file": "assets/overlays/final/land_cover.webp",
+    "bounds": [
+      [
+        -0.515537,
+        39.609237
+      ],
+      [
+        -0.362456,
+        39.724636
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Urban",
+        "color": "#e2352b"
+      },
+      {
+        "value": 2,
+        "label": "Cropland",
+        "color": "#e0c031"
+      },
+      {
+        "value": 3,
+        "label": "Forest",
+        "color": "#157909"
+      },
+      {
+        "value": 4,
+        "label": "Shrubs",
+        "color": "#928929"
+      },
+      {
+        "value": 5,
+        "label": "Grassland",
+        "color": "#78e735"
+      },
+      {
+        "value": 6,
+        "label": "Waterbodies",
+        "color": "#466ce7"
+      },
+      {
+        "value": 7,
+        "label": "Wetlands",
+        "color": "#13e7e2"
+      },
+      {
+        "value": 8,
+        "label": "Bare",
+        "color": "#c4c3bc"
+      }
+    ],
+    "size_kb": 279.5
+  },
+  "catchment_flood_exposure": {
+    "file": "assets/overlays/final/catchment_flood_exposure.webp",
+    "bounds": [
+      [
+        -0.922916,
+        38.235961
+      ],
+      [
+        0.384782,
+        39.947282
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Very low",
+        "color": "#d7d8f2"
+      },
+      {
+        "value": 2,
+        "label": "Low",
+        "color": "#85b2f6"
+      },
+      {
+        "value": 3,
+        "label": "Medium",
+        "color": "#2e88f0"
+      },
+      {
+        "value": 4,
+        "label": "High",
+        "color": "#1a2be2"
+      },
+      {
+        "value": 5,
+        "label": "Very high",
+        "color": "#162386"
+      }
+    ],
+    "size_kb": 14.4
+  },
+  "catchment_flood_priority": {
+    "file": "assets/overlays/final/catchment_flood_priority.webp",
+    "bounds": [
+      [
+        -0.922735,
+        38.236051
+      ],
+      [
+        0.384692,
+        39.947192
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "Very Low",
+        "color": "#96def4"
+      },
+      {
+        "value": 2,
+        "label": "Low",
+        "color": "#3db4e4"
+      },
+      {
+        "value": 3,
+        "label": "Medium",
+        "color": "#4a91eb"
+      },
+      {
+        "value": 4,
+        "label": "High",
+        "color": "#325eaa"
+      },
+      {
+        "value": 5,
+        "label": "Very High",
+        "color": "#0b2b98"
+      }
+    ],
+    "size_kb": 12.0
+  },
+  "catchment_protection": {
+    "file": "assets/overlays/final/catchment_protection.webp",
+    "bounds": [
+      [
+        -0.922735,
+        38.236051
+      ],
+      [
+        0.384692,
+        39.947192
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "1",
+        "color": "#298e51"
+      }
+    ],
+    "size_kb": 10.6
+  },
+  "catchment_creation": {
+    "file": "assets/overlays/final/catchment_creation.webp",
+    "bounds": [
+      [
+        -0.922735,
+        38.236051
+      ],
+      [
+        0.384692,
+        39.947192
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS creation opportunity",
+        "color": "#f78f1f"
+      }
+    ],
+    "size_kb": 24.5
+  },
+  "catchment_river_renat": {
+    "file": "assets/overlays/final/catchment_river_renat.webp",
+    "bounds": [
+      [
+        -0.922735,
+        38.236051
+      ],
+      [
+        0.384692,
+        39.947192
+      ]
+    ],
+    "legend": [
+      {
+        "value": 1,
+        "label": "NBS Creation Opportunities",
+        "color": "#3c42e3"
+      }
+    ],
+    "size_kb": 17.7
+  }
+}

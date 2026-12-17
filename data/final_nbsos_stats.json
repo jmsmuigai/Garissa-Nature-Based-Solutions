@@ -1,0 +1,956 @@
+{
+  "metadata": {
+    "title": "Garissa County Nature-Based Solutions Opportunity Scan (Final Delivery)",
+    "date": "December 2026",
+    "owner": "County Government of Garissa",
+    "directorate": "Directorate of ICT and GIS, County Government of Garissa",
+    "contact": "james.mukoma@garissa.go.ke",
+    "crs_source": "EPSG:32737 (WGS 84 / UTM Zone 37S)",
+    "crs_web": "EPSG:4326 (WGS 84)",
+    "urban_aoi_ha": 9159.7,
+    "urban_aoi_km2": 91.6,
+    "catchment_aoi_ha": 982210.3,
+    "catchment_aoi_km2": 9822.1,
+    "fluvial_flood_extent_ha": 1899.6,
+    "waterways_crs_fixed": true,
+    "waterways_count": 31,
+    "buildings_crs_fixed": true,
+    "buildings_count": 6769,
+    "buildings_total_footprint_ha": 2037.49
+  },
+  "mca_scenarios": {
+    "flood_heavy": {
+      "total_ha": 1032.79,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 10,
+          "label": "Bioretention areas",
+          "color": "#d751dd",
+          "hectares": 257.93,
+          "percent": 24.97
+        },
+        {
+          "code": 11,
+          "label": "Green corridors",
+          "color": "#093a0f",
+          "hectares": 43.48,
+          "percent": 4.21
+        },
+        {
+          "code": 13,
+          "label": "Open Green Spaces",
+          "color": "#20d754",
+          "hectares": 607.69,
+          "percent": 58.84
+        },
+        {
+          "code": 14,
+          "label": "River and sream renaturation",
+          "color": "#f4900f",
+          "hectares": 123.66,
+          "percent": 11.97
+        },
+        {
+          "code": 16,
+          "label": "Urban Farming",
+          "color": "#c34c12",
+          "hectares": 0.03,
+          "percent": 0.0
+        }
+      ]
+    },
+    "heat_heavy": {
+      "total_ha": 1032.79,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 10,
+          "label": "Bioretention Areas",
+          "color": "#d751dd",
+          "hectares": 66.96,
+          "percent": 6.48
+        },
+        {
+          "code": 11,
+          "label": "Green Corridors",
+          "color": "#093a0f",
+          "hectares": 44.86,
+          "percent": 4.34
+        },
+        {
+          "code": 13,
+          "label": "Open Green Spaces",
+          "color": "#20d754",
+          "hectares": 796.49,
+          "percent": 77.12
+        },
+        {
+          "code": 14,
+          "label": "River and Sream Renaturation",
+          "color": "#f4900f",
+          "hectares": 123.97,
+          "percent": 12.0
+        },
+        {
+          "code": 16,
+          "label": "Urban Farming",
+          "color": "#c34c12",
+          "hectares": 0.51,
+          "percent": 0.05
+        }
+      ]
+    },
+    "equal_weight": {
+      "total_ha": 1032.79,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 10,
+          "label": "Bioretention Areas",
+          "color": "#d751dd",
+          "hectares": 135.49,
+          "percent": 13.12
+        },
+        {
+          "code": 11,
+          "label": "Green Corridors",
+          "color": "#093a0f",
+          "hectares": 43.94,
+          "percent": 4.25
+        },
+        {
+          "code": 13,
+          "label": "Open Green Spaces",
+          "color": "#20d754",
+          "hectares": 728.91,
+          "percent": 70.58
+        },
+        {
+          "code": 14,
+          "label": "River and Sream Renaturation",
+          "color": "#f4900f",
+          "hectares": 123.94,
+          "percent": 12.0
+        },
+        {
+          "code": 16,
+          "label": "Urban Farming",
+          "color": "#c34c12",
+          "hectares": 0.51,
+          "percent": 0.05
+        }
+      ]
+    },
+    "biodiversity_heavy": {
+      "total_ha": 1032.79,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 10,
+          "label": "Bioretention areas",
+          "color": "#d751dd",
+          "hectares": 320.77,
+          "percent": 31.06
+        },
+        {
+          "code": 11,
+          "label": "Green corridors",
+          "color": "#093a0f",
+          "hectares": 44.24,
+          "percent": 4.28
+        },
+        {
+          "code": 13,
+          "label": "Open Green Spaces",
+          "color": "#20d754",
+          "hectares": 543.74,
+          "percent": 52.65
+        },
+        {
+          "code": 14,
+          "label": "River and sream renaturation",
+          "color": "#f4900f",
+          "hectares": 124.02,
+          "percent": 12.01
+        },
+        {
+          "code": 16,
+          "label": "Urban Farming",
+          "color": "#c34c12",
+          "hectares": 0.02,
+          "percent": 0.0
+        }
+      ]
+    },
+    "erosion_heavy": {
+      "total_ha": 1032.79,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 10,
+          "label": "Bioretention Areas",
+          "color": "#d751dd",
+          "hectares": 86.82,
+          "percent": 8.41
+        },
+        {
+          "code": 11,
+          "label": "Green Corridors",
+          "color": "#093a0f",
+          "hectares": 42.76,
+          "percent": 4.14
+        },
+        {
+          "code": 13,
+          "label": "Open Green Spaces",
+          "color": "#20d754",
+          "hectares": 777.51,
+          "percent": 75.28
+        },
+        {
+          "code": 14,
+          "label": "River and Sream Renaturation",
+          "color": "#f4900f",
+          "hectares": 123.94,
+          "percent": 12.0
+        },
+        {
+          "code": 16,
+          "label": "Urban Farming",
+          "color": "#c34c12",
+          "hectares": 1.76,
+          "percent": 0.17
+        }
+      ]
+    },
+    "health_rec_heavy": {
+      "total_ha": 1032.79,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 10,
+          "label": "Bioretention Areas",
+          "color": "#d751dd",
+          "hectares": 35.58,
+          "percent": 3.45
+        },
+        {
+          "code": 11,
+          "label": "Green Corridors",
+          "color": "#093a0f",
+          "hectares": 42.57,
+          "percent": 4.12
+        },
+        {
+          "code": 13,
+          "label": "Open Green Spaces",
+          "color": "#20d754",
+          "hectares": 809.47,
+          "percent": 78.38
+        },
+        {
+          "code": 14,
+          "label": "River and Sream Renaturation",
+          "color": "#f4900f",
+          "hectares": 123.59,
+          "percent": 11.97
+        },
+        {
+          "code": 16,
+          "label": "Urban Farming",
+          "color": "#c34c12",
+          "hectares": 21.58,
+          "percent": 2.09
+        }
+      ]
+    }
+  },
+  "urban_priorities": {
+    "flood_exposure": {
+      "total_ha": 3503.61,
+      "pixel_size_m": 30.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "Very low",
+          "color": "#d7d8f2",
+          "hectares": 2497.32,
+          "percent": 71.28
+        },
+        {
+          "code": 2,
+          "label": "Low",
+          "color": "#719fe5",
+          "hectares": 461.16,
+          "percent": 13.16
+        },
+        {
+          "code": 3,
+          "label": "Medium",
+          "color": "#2957c5",
+          "hectares": 311.76,
+          "percent": 8.9
+        },
+        {
+          "code": 4,
+          "label": "High",
+          "color": "#1523af",
+          "hectares": 77.85,
+          "percent": 2.22
+        },
+        {
+          "code": 5,
+          "label": "Very high",
+          "color": "#1b2b92",
+          "hectares": 155.52,
+          "percent": 4.44
+        }
+      ]
+    },
+    "flood_priority": {
+      "total_ha": 5932.02,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 2,
+          "label": "Low",
+          "color": "#62a6fb",
+          "hectares": 2374.11,
+          "percent": 40.02
+        },
+        {
+          "code": 3,
+          "label": "Medium",
+          "color": "#375fbe",
+          "hectares": 2113.16,
+          "percent": 35.62
+        },
+        {
+          "code": 4,
+          "label": "High",
+          "color": "#0c2bac",
+          "hectares": 354.98,
+          "percent": 5.98
+        },
+        {
+          "code": 5,
+          "label": "Very High",
+          "color": "#101e7a",
+          "hectares": 1089.77,
+          "percent": 18.37
+        }
+      ]
+    },
+    "heat_priority": {
+      "total_ha": 9159.56,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "Very low",
+          "color": "#f2ccbb",
+          "hectares": 5586.81,
+          "percent": 60.99
+        },
+        {
+          "code": 2,
+          "label": "Low",
+          "color": "#f9cf67",
+          "hectares": 2014.83,
+          "percent": 22.0
+        },
+        {
+          "code": 3,
+          "label": "Medium",
+          "color": "#f0a040",
+          "hectares": 1012.36,
+          "percent": 11.05
+        },
+        {
+          "code": 4,
+          "label": "High",
+          "color": "#f26e2b",
+          "hectares": 233.81,
+          "percent": 2.55
+        },
+        {
+          "code": 5,
+          "label": "Very High",
+          "color": "#9c4122",
+          "hectares": 311.75,
+          "percent": 3.4
+        }
+      ]
+    },
+    "health_rec_priority": {
+      "total_ha": 8555.93,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "Very low",
+          "color": "#dcc9eb",
+          "hectares": 5069.42,
+          "percent": 59.25
+        },
+        {
+          "code": 2,
+          "label": "Low",
+          "color": "#cc9eed",
+          "hectares": 2083.48,
+          "percent": 24.35
+        },
+        {
+          "code": 3,
+          "label": "Medium",
+          "color": "#794bb5",
+          "hectares": 1013.35,
+          "percent": 11.84
+        },
+        {
+          "code": 4,
+          "label": "High",
+          "color": "#59318e",
+          "hectares": 233.78,
+          "percent": 2.73
+        },
+        {
+          "code": 5,
+          "label": "Very high",
+          "color": "#300d49",
+          "hectares": 155.9,
+          "percent": 1.82
+        }
+      ]
+    },
+    "erosion_priority": {
+      "total_ha": 9042.37,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "Very low",
+          "color": "#f29c8a",
+          "hectares": 5876.75,
+          "percent": 64.99
+        },
+        {
+          "code": 2,
+          "label": "Low",
+          "color": "#f66f60",
+          "hectares": 2452.6,
+          "percent": 27.12
+        },
+        {
+          "code": 3,
+          "label": "Medium",
+          "color": "#f04a36",
+          "hectares": 479.12,
+          "percent": 5.3
+        },
+        {
+          "code": 4,
+          "label": "High",
+          "color": "#d01307",
+          "hectares": 155.92,
+          "percent": 1.72
+        },
+        {
+          "code": 5,
+          "label": "Very high",
+          "color": "#a71603",
+          "hectares": 77.98,
+          "percent": 0.86
+        }
+      ]
+    }
+  },
+  "urban_opportunities": {
+    "urban_protection": {
+      "total_ha": 128.74,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "NBS Protection Opportunities",
+          "color": "#0a793e",
+          "hectares": 128.74,
+          "percent": 100.0
+        }
+      ]
+    },
+    "urban_creation": {
+      "total_ha": 1032.79,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "NBS Creation Opportunities",
+          "color": "#f78f1f",
+          "hectares": 1032.79,
+          "percent": 100.0
+        }
+      ]
+    },
+    "floodplain_protection": {
+      "total_ha": 979.68,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "Class 1",
+          "color": "#2a9d8f",
+          "hectares": 979.68,
+          "percent": 100.0
+        }
+      ]
+    },
+    "floodplain_creation": {
+      "total_ha": 113.57,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "Class 1",
+          "color": "#2a9d8f",
+          "hectares": 113.57,
+          "percent": 100.0
+        }
+      ]
+    },
+    "land_cover": {
+      "total_ha": 18494.31,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "Urban",
+          "color": "#e2352b",
+          "hectares": 870.57,
+          "percent": 4.71
+        },
+        {
+          "code": 2,
+          "label": "Cropland",
+          "color": "#e0c031",
+          "hectares": 251.15,
+          "percent": 1.36
+        },
+        {
+          "code": 3,
+          "label": "Forest",
+          "color": "#157909",
+          "hectares": 1525.48,
+          "percent": 8.25
+        },
+        {
+          "code": 4,
+          "label": "Shrubs",
+          "color": "#928929",
+          "hectares": 8114.16,
+          "percent": 43.87
+        },
+        {
+          "code": 5,
+          "label": "Grassland",
+          "color": "#78e735",
+          "hectares": 4881.17,
+          "percent": 26.39
+        },
+        {
+          "code": 6,
+          "label": "Waterbodies",
+          "color": "#466ce7",
+          "hectares": 283.95,
+          "percent": 1.54
+        },
+        {
+          "code": 7,
+          "label": "Wetlands",
+          "color": "#13e7e2",
+          "hectares": 1394.95,
+          "percent": 7.54
+        },
+        {
+          "code": 8,
+          "label": "Bare",
+          "color": "#c4c3bc",
+          "hectares": 1172.88,
+          "percent": 6.34
+        }
+      ]
+    },
+    "create_open_green": {
+      "total_ha": 839.37,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "NBS Creation Opportunities",
+          "color": "#3c42e3",
+          "hectares": 839.37,
+          "percent": 100.0
+        }
+      ]
+    },
+    "create_bioretention": {
+      "total_ha": 818.27,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "NBS Creation Opportunities",
+          "color": "#d044cb",
+          "hectares": 818.27,
+          "percent": 100.0
+        }
+      ]
+    },
+    "create_green_corridors": {
+      "total_ha": 49.6,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "NBS Creation Opportunities",
+          "color": "#eb07fa",
+          "hectares": 49.6,
+          "percent": 100.0
+        }
+      ]
+    },
+    "create_river_renat": {
+      "total_ha": 128.38,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "NBS Creation Opportunities",
+          "color": "#e7770a",
+          "hectares": 128.38,
+          "percent": 100.0
+        }
+      ]
+    },
+    "create_urban_farming": {
+      "total_ha": 818.46,
+      "pixel_size_m": 10.0,
+      "classes": [
+        {
+          "code": 1,
+          "label": "NBS Creation Opportunities",
+          "color": "#ae2806",
+          "hectares": 818.46,
+          "percent": 100.0
+        }
+      ]
+    }
+  },
+  "catchment_summary": {
+    "catchment_flood_exposure": {
+      "total_ha": 118020.2,
+      "classes": [
+        {
+          "code": 1,
+          "label": "Very low",
+          "color": "#d7d8f2",
+          "hectares": 103590.2,
+          "percent": 87.77
+        },
+        {
+          "code": 2,
+          "label": "Low",
+          "color": "#85b2f6",
+          "hectares": 9830.6,
+          "percent": 8.33
+        },
+        {
+          "code": 3,
+          "label": "Medium",
+          "color": "#2e88f0",
+          "hectares": 3586.0,
+          "percent": 3.04
+        },
+        {
+          "code": 4,
+          "label": "High",
+          "color": "#1a2be2",
+          "hectares": 623.7,
+          "percent": 0.53
+        },
+        {
+          "code": 5,
+          "label": "Very high",
+          "color": "#162386",
+          "hectares": 389.8,
+          "percent": 0.33
+        }
+      ]
+    },
+    "catchment_flood_priority": {
+      "total_ha": 978551.6,
+      "classes": [
+        {
+          "code": 1,
+          "label": "Very Low",
+          "color": "#96def4",
+          "hectares": 18115.1,
+          "percent": 1.85
+        },
+        {
+          "code": 2,
+          "label": "Low",
+          "color": "#3db4e4",
+          "hectares": 133451.8,
+          "percent": 13.64
+        },
+        {
+          "code": 3,
+          "label": "Medium",
+          "color": "#4a91eb",
+          "hectares": 381794.4,
+          "percent": 39.02
+        },
+        {
+          "code": 4,
+          "label": "High",
+          "color": "#325eaa",
+          "hectares": 442308.2,
+          "percent": 45.2
+        },
+        {
+          "code": 5,
+          "label": "Very High",
+          "color": "#0b2b98",
+          "hectares": 2882.2,
+          "percent": 0.29
+        }
+      ]
+    },
+    "catchment_protection": {
+      "total_ha": 7202.9,
+      "classes": [
+        {
+          "code": 1,
+          "label": "1",
+          "color": "#298e51",
+          "hectares": 7202.9,
+          "percent": 100.0
+        }
+      ]
+    },
+    "catchment_creation": {
+      "total_ha": 22485.5,
+      "classes": [
+        {
+          "code": 1,
+          "label": "NBS creation opportunity",
+          "color": "#f78f1f",
+          "hectares": 22485.5,
+          "percent": 100.0
+        }
+      ]
+    },
+    "catchment_river_renat": {
+      "total_ha": 17772.3,
+      "classes": [
+        {
+          "code": 1,
+          "label": "NBS Creation Opportunities",
+          "color": "#3c42e3",
+          "hectares": 17772.3,
+          "percent": 100.0
+        }
+      ]
+    }
+  },
+  "benefit_matrix": {
+    "Open Green Spaces": {
+      "Flooding": {
+        "low_ha": 105.83,
+        "medium_ha": 229.37,
+        "high_ha": 53.91,
+        "total_ha": 389.11
+      },
+      "Heat": {
+        "low_ha": 492.92,
+        "medium_ha": 248.98,
+        "high_ha": 95.12,
+        "total_ha": 837.02
+      },
+      "Biodiversity": {
+        "low_ha": 226.98,
+        "medium_ha": 434.36,
+        "high_ha": 177.88,
+        "total_ha": 839.22
+      },
+      "Health": {
+        "low_ha": 169.93,
+        "medium_ha": 402.44,
+        "high_ha": 211.51,
+        "total_ha": 783.88
+      },
+      "Erosion": {
+        "low_ha": 146.24,
+        "medium_ha": 451.06,
+        "high_ha": 232.73,
+        "total_ha": 830.03
+      }
+    },
+    "Bioretention Areas": {
+      "Flooding": {
+        "low_ha": 81.6,
+        "medium_ha": 192.35,
+        "high_ha": 106.65,
+        "total_ha": 380.6
+      },
+      "Heat": {
+        "low_ha": 758.35,
+        "medium_ha": 5.04,
+        "high_ha": 49.22,
+        "total_ha": 812.61
+      },
+      "Biodiversity": {
+        "low_ha": 224.22,
+        "medium_ha": 430.38,
+        "high_ha": 163.65,
+        "total_ha": 818.25
+      },
+      "Health": {
+        "low_ha": 296.87,
+        "medium_ha": 441.71,
+        "high_ha": 28.39,
+        "total_ha": 766.97
+      },
+      "Erosion": {
+        "low_ha": 194.6,
+        "medium_ha": 530.3,
+        "high_ha": 85.89,
+        "total_ha": 810.79
+      }
+    },
+    "River Renaturation": {
+      "Flooding": {
+        "low_ha": 13.69,
+        "medium_ha": 0.0,
+        "high_ha": 0.0,
+        "total_ha": 13.69
+      },
+      "Heat": {
+        "low_ha": 84.66,
+        "medium_ha": 36.61,
+        "high_ha": 7.11,
+        "total_ha": 128.38
+      },
+      "Biodiversity": {
+        "low_ha": 38.78,
+        "medium_ha": 89.53,
+        "high_ha": 0.0,
+        "total_ha": 128.31
+      },
+      "Health": {
+        "low_ha": 33.04,
+        "medium_ha": 3.68,
+        "high_ha": 0.29,
+        "total_ha": 37.01
+      },
+      "Erosion": {
+        "low_ha": 95.24,
+        "medium_ha": 5.43,
+        "high_ha": 10.37,
+        "total_ha": 111.04
+      }
+    },
+    "Green Corridors": {
+      "Flooding": {
+        "low_ha": 15.66,
+        "medium_ha": 0.0,
+        "high_ha": 0.0,
+        "total_ha": 15.66
+      },
+      "Heat": {
+        "low_ha": 34.95,
+        "medium_ha": 0.64,
+        "high_ha": 14.01,
+        "total_ha": 49.6
+      },
+      "Biodiversity": {
+        "low_ha": 18.22,
+        "medium_ha": 31.38,
+        "high_ha": 0.0,
+        "total_ha": 49.6
+      },
+      "Health": {
+        "low_ha": 15.85,
+        "medium_ha": 29.79,
+        "high_ha": 3.38,
+        "total_ha": 49.02
+      },
+      "Erosion": {
+        "low_ha": 13.34,
+        "medium_ha": 30.39,
+        "high_ha": 5.87,
+        "total_ha": 49.6
+      }
+    },
+    "Urban Farming": {
+      "Flooding": {
+        "low_ha": 207.3,
+        "medium_ha": 0.0,
+        "high_ha": 0.0,
+        "total_ha": 207.3
+      },
+      "Heat": {
+        "low_ha": 758.35,
+        "medium_ha": 5.17,
+        "high_ha": 49.28,
+        "total_ha": 812.8
+      },
+      "Biodiversity": {
+        "low_ha": 701.89,
+        "medium_ha": 76.06,
+        "high_ha": 0.0,
+        "total_ha": 777.95
+      },
+      "Health": {
+        "low_ha": 159.29,
+        "medium_ha": 386.82,
+        "high_ha": 219.66,
+        "total_ha": 765.77
+      },
+      "Erosion": {
+        "low_ha": 134.52,
+        "medium_ha": 435.59,
+        "high_ha": 238.84,
+        "total_ha": 808.95
+      }
+    }
+  },
+  "groundtruthing": {
+    "building_footprint_conflict_ha": 2.39,
+    "total_urban_creation_ha": 1032.79,
+    "building_conflict_pct": 0.23,
+    "prosopis_riparian_verification_ha": 66.02,
+    "total_urban_protection_ha": 128.74,
+    "prosopis_verification_pct": 51.28,
+    "buildings_in_1500yr_floodplain": 928,
+    "total_urban_buildings": 6769,
+    "buildings_in_floodplain_pct": 13.71,
+    "urban_schools_analyzed": 24,
+    "schools_in_high_heat": 6,
+    "schools_in_high_flood": 0,
+    "schools_in_floodplain": 3,
+    "urban_health_analyzed": 12,
+    "health_in_high_heat": 2,
+    "health_in_floodplain": 2,
+    "urban_boreholes_analyzed": 27,
+    "tree_zones_total_ha": 90.93,
+    "tree_zones_total_seedlings": 27279
+  },
+  "tree_planting_summary": {
+    "zones_count": 12,
+    "total_priority_ha": 90.93,
+    "total_target_seedlings": 27279
+  }
+}

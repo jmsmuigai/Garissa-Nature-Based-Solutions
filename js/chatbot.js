@@ -1,54 +1,144 @@
-/* Garissa NBSOS multilingual assistant (English · Af-Soomaali · Kiswahili)
-   Talks to the local server.py AI gateway (/api/chat) — the Gemini key stays on the server.
-   Offline fallback: built-in FAQ so the widget still helps without internet / AI. */
-(function(){
-if(document.getElementById('nbsos-chat-btn')) return;
-const L={
- en:{hi:"Hello! I'm the Garissa NBSOS assistant. Ask me about floods, laghas, El Niño, the Seven Forks dams, water pans or what to do in an emergency.",ph:'Type your question…',send:'Send',
-     q:['When will the El Niño rains start in Garissa?','How do we divert lagha flash floods?','Will the Seven Forks dams spill?','What should my family do before floods?']},
- so:{hi:"Salaan! Waxaan ahay kaaliyaha NBSOS ee Garissa. I weydii daadadka, laghaska, El Niño, biyo-xireenada Seven Forks, balliyada biyaha ama waxa la sameeyo xaalad degdeg ah.",ph:'Qor su\'aashaada…',send:'Dir',
-     q:['Goorma ayuu roobka El Niño ka bilaabmayaa Garissa?','Sidee loo leexiyaa daadka laghaska?','Biyo-xireenada Seven Forks ma buuxsamayaan?','Maxay qoyskaygu sameeyaan daadka ka hor?']},
- sw:{hi:"Habari! Mimi ni msaidizi wa NBSOS Garissa. Niulize kuhusu mafuriko, laga, El Niño, mabwawa ya Seven Forks, mabwawa madogo ya maji au cha kufanya wakati wa dharura.",ph:'Andika swali lako…',send:'Tuma',
-     q:['Mvua za El Niño zitaanza lini Garissa?','Tunawezaje kuelekeza mafuriko ya laga?','Je, mabwawa ya Seven Forks yatafurika?','Familia yangu ifanye nini kabla ya mafuriko?']}};
-let lang=(window.NBSOS_LANG||'en'); let hist=[];
-const FAQ=[
- {k:/start|onset|when.*rain|lini|goorma|bilaab|anza/i,en:"KMD expects OND 2026 rains to start in Garissa in the 2nd–3rd week of October 2026, with the wettest period in October–November. NOAA reports a very strong El Niño (>90% chance). Check the El Niño Watch page for the live ECMWF vs GFS forecast.",
-  so:"KMD waxay filaysaa in roobabka Okt–Dis 2026 ay Garissa ka bilaabmaan toddobaadka 2aad–3aad ee Oktoobar 2026, iyadoo ugu badan Oktoobar–Nofeembar. NOAA waxay sheegtay El Niño aad u xoog badan (>90%). Eeg bogga El Niño Watch si aad u aragto saadaasha tooska ah.",
-  sw:"KMD inatarajia mvua za Okt–Des 2026 kuanza Garissa wiki ya 2–3 ya Oktoba 2026, zikiwa nyingi zaidi Oktoba–Novemba. NOAA inaripoti El Niño yenye nguvu sana (>90%). Angalia ukurasa wa El Niño Watch kwa utabiri wa moja kwa moja."},
- {k:/divert|diversion|lagha|laga|leexi|elekeza/i,en:"Divert lagha flash floods BEFORE they reach homes and farms: build a low stone/gabion weir at the off-take, dig a grass-lined canal leading away from settlements to a water pan, hafir or flood-spreading area, then plant vetiver and native trees along it. The Map Dashboard shows 76 candidate sites and 48 indicative diversion channels.",
-  so:"Daadka laghaska leexi intaanu gaarin guryaha iyo beeraha: dhis biyo-celiye yar oo dhagax/gabion ah, qod kanaal cawska lagu beeray oo ka fog deegaanka, una gudbiya balli biyo, hafir ama goob daad-kala-firdhin, kadibna ku beer vetiver iyo geedo dhaqameed. Khariidaddu waxay muujinaysaa 76 goobood oo la soo jeediyay.",
-  sw:"Elekeza mafuriko ya laga KABLA hayajafika makazi na mashamba: jenga kizuizi kidogo cha mawe/gabion, chimba mfereji wenye nyasi unaoelekea mbali na makazi hadi bwawa dogo, hafir au eneo la kusambaza maji, kisha panda vetiver na miti asilia. Ramani inaonyesha maeneo 76 yanayopendekezwa."},
- {k:/seven|forks|masinga|kiambere|dam|biyo-xir|bwawa/i,en:"The Seven Forks cascade (Masinga, Kamburu, Gitaru, Kindaruma, Kiambere) was reported near full capacity in 2026. When heavy rain falls on Mt Kenya and the Aberdares the dams spill; the flood wave travels ≈323 km from Kiambere and reaches Garissa in about 2.5–5 days. Watch KenGen/NDMA alerts and move away from the riverbank early.",
-  so:"Biyo-xireenada Seven Forks (Masinga, Kamburu, Gitaru, Kindaruma, Kiambere) waxaa la sheegay inay ku dhow yihiin buuxsami 2026. Marka roob culus ku da'o Buur Kenya iyo Aberdares way buux-dhaafaan; mawjadda daadku waxay socotaa ≈323 km waxayna Garissa gaartaa 2.5–5 maalmood gudahood. Ka fogow webiga goor hore.",
-  sw:"Mabwawa ya Seven Forks (Masinga, Kamburu, Gitaru, Kindaruma, Kiambere) yaliripotiwa kukaribia kujaa 2026. Mvua kubwa ikinyesha Mlima Kenya na Aberdares mabwawa hufurika; wimbi la maji husafiri ≈km 323 kutoka Kiambere na kufika Garissa baada ya siku 2.5–5. Ondoka kando ya mto mapema."},
- {k:/before|prepare|family|ka hor|diyaar|kabla|jiandae|emergency|degdeg|dharura/i,en:"Before floods: know your nearest evacuation site; move food, seed and documents high; store clean water and chlorine tablets; vaccinate livestock (RVF); clear drains; never cross flowing laghas. Emergency: Kenya Red Cross 1199, Police 999/112.",
-  so:"Daadka ka hor: ogow goobta aad u qaxayso; kor u qaad cuntada, abuurka iyo dukumentiyada; kaydi biyo nadiif ah iyo kaniiniyada koloriinta; tallaal xoolaha (RVF); nadiifi biyo-mareenada; ha ka gudbin lagha socda. Degdeg: Red Cross 1199, Booliska 999/112.",
-  sw:"Kabla ya mafuriko: jua kituo chako cha uokoaji; hifadhi chakula, mbegu na hati mahali pa juu; weka maji safi na vidonge vya klorini; chanja mifugo (RVF); safisha mitaro; usivuke laga linalotiririka. Dharura: Msalaba Mwekundu 1199, Polisi 999/112."}];
-const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^\s*[-*•]\s+/gm,'• ');
-const btn=document.createElement('button');btn.id='nbsos-chat-btn';btn.title='Ask the NBSOS assistant (EN · SO · SW)';
-btn.innerHTML='<img src="assets/img/garissa_logo.png" alt=""><span class="dot"></span>';
-const box=document.createElement('div');box.id='nbsos-chat';box.setAttribute('role','dialog');
-box.innerHTML=`<div class="hd"><img src="assets/img/garissa_logo.png" alt=""><div><div class="t">NBSOS Assistant</div><div class="s" id="chat-status">AI · English · Af-Soomaali · Kiswahili</div></div>
- <div class="langs">${['en','so','sw'].map(l=>`<button data-l="${l}" class="${l===lang?'on':''}">${l.toUpperCase()}</button>`).join('')}</div></div>
- <div class="msgs" id="chat-msgs"></div><div class="quick" id="chat-quick"></div>
- <form id="chat-form"><input class="input" id="chat-in" autocomplete="off"><button class="btn cool sm" id="chat-send">Send</button></form>`;
-document.body.appendChild(btn);document.body.appendChild(box);
-const msgs=box.querySelector('#chat-msgs');
-function add(role,html,src){const d=document.createElement('div');d.className='msg '+(role==='me'?'me':'bot');d.innerHTML=html+(src?`<span class="src">${src}</span>`:'');msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
-function setLang(l){lang=l;box.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));box.querySelector('#chat-in').placeholder=L[l].ph;box.querySelector('#chat-send').textContent=L[l].send;
-  box.querySelector('#chat-quick').innerHTML=L[l].q.map(q=>`<button type="button">${q}</button>`).join('');box.querySelectorAll('#chat-quick button').forEach(b=>b.onclick=()=>ask(b.textContent));}
-box.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);add('bot',md(L[b.dataset.l].hi));});
-btn.onclick=()=>{box.classList.toggle('open');if(!msgs.children.length)add('bot',md(L[lang].hi));};
-setLang(lang);
-let aiOK=null;fetch('/api/status').then(r=>r.json()).then(s=>{aiOK=s.ai;box.querySelector('#chat-status').textContent=s.ai?'Gemini AI online · EN · SO · SW':'Offline FAQ mode (add GEMINI_API_KEY to .env)';}).catch(()=>{aiOK=false;box.querySelector('#chat-status').textContent='Offline FAQ mode — run server.py for AI';});
-function offline(q){const f=FAQ.find(x=>x.k.test(q));return f?(f[lang]||f.en):({en:'I could not reach the AI service. Try the quick questions, or open the Community Manual and El Niño Watch pages. Emergency: Kenya Red Cross 1199.',so:'Adeegga AI lama heli karo. Isku day su\'aalaha degdegga ah ama fur Buugga Bulshada. Degdeg: Red Cross 1199.',sw:'Siwezi kufikia huduma ya AI. Jaribu maswali ya haraka au fungua Mwongozo wa Jamii. Dharura: Msalaba Mwekundu 1199.'}[lang]);}
-async function ask(q){if(!q.trim())return;add('me',esc(q));hist.push({role:'user',content:q});
-  const t=add('bot','<span class="typing"><i></i><i></i><i></i></span>');
-  try{if(aiOK===false)throw 0;const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist,lang})});
-    const j=await r.json();if(!r.ok||!j.reply)throw new Error(j.error||'no reply');t.innerHTML=md(j.reply)+`<span class="src">Gemini · ${j.model}</span>`;hist.push({role:'assistant',content:j.reply});}
-  catch(e){const a=offline(q);t.innerHTML=md(a)+'<span class="src">Offline knowledge base</span>';hist.push({role:'assistant',content:a});}
-  msgs.scrollTop=msgs.scrollHeight;}
-box.querySelector('#chat-form').onsubmit=e=>{e.preventDefault();const i=box.querySelector('#chat-in');const v=i.value;i.value='';ask(v);};
-window.NBSOSChat={open:(q)=>{box.classList.add('open');if(!msgs.children.length)add('bot',md(L[lang].hi));if(q)ask(q);}};
+/* ==========================================================================
+   Garissa County Agentic Gemini AI Advisor (English + Af-Soomaali)
+   Connects to FastAPI /api/agent (Gemini 2.5 Flash + Local Ollama fallback)
+   with rich offline knowledge fallback for static GitHub Pages.
+   ========================================================================== */
+
+(function () {
+  if (document.getElementById("garissa-agent-fab")) return;
+
+  const fab = document.createElement("button");
+  fab.id = "garissa-agent-fab";
+  fab.className = "agent-fab";
+  fab.type = "button";
+  fab.innerHTML = `<img src="assets/img/garissa_logo_nav.png" alt=""> <span>Ask Garissa AI • Weydii AI</span>`;
+
+  const drawer = document.createElement("aside");
+  drawer.id = "garissa-agent-drawer";
+  drawer.className = "agent-drawer";
+  drawer.setAttribute("aria-label", "Garissa AI Advisor");
+  drawer.innerHTML = `
+    <div class="agent-head">
+      <div>
+        <strong style="font-size:0.95rem;">🤖 Garissa NbS AI Advisor</strong>
+        <div id="agent-engine-badge" style="font-size:0.72rem;opacity:0.9;">Powered by Gemini • EN + Af-Soomaali</div>
+      </div>
+      <button id="agent-close" type="button" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;" aria-label="Close AI Advisor">✕</button>
+    </div>
+    <div class="agent-msgs" id="agent-msgs">
+      <div class="agent-msg bot">
+        <strong>As-salamu alaykum! Welcome to Garissa Living Shield AI.</strong>
+        Ask me about where to plant trees in Garissa Town, flood &amp; heat priority zones, Prosopis (Mathenge) ground-truthing, or early warning actions.
+        <span class="so-text">Soo dhawoow! I weydii halka geedaha laga beerayo Garissa, digniinta daadadka, iyo xalalka dabeecadda ku salaysan.</span>
+      </div>
+    </div>
+    <div class="agent-prompts">
+      <button type="button" data-q="Where are the best places to plant trees in Garissa Town and which Somali native species should we use?">🌳 Where to plant trees?</button>
+      <button type="button" data-q="Xagee geedo laga beeri karaa Magaalada Garissa?">🇸🇴 Dhir-beeris</button>
+      <button type="button" data-q="Explain the Prosopis (Mathenge) ground-truthing issue along River Tana.">🌿 Prosopis Audit</button>
+      <button type="button" data-q="Which schools and hospitals are in high heat or floodplain zones?">🏫 Schools &amp; Clinics</button>
+    </div>
+    <form class="agent-form" id="agent-form">
+      <input id="agent-input" type="text" placeholder="Ask in English or Af-Soomaali..." autocomplete="off" required>
+      <button class="btn btn-primary" type="submit" style="padding:0.5rem 0.85rem;">Send</button>
+    </form>`;
+
+  document.body.appendChild(fab);
+  document.body.appendChild(drawer);
+
+  const msgs = drawer.querySelector("#agent-msgs");
+  const form = drawer.querySelector("#agent-form");
+  const input = drawer.querySelector("#agent-input");
+  const badge = drawer.querySelector("#agent-engine-badge");
+  const history = [];
+
+  fab.addEventListener("click", () => {
+    drawer.classList.toggle("open");
+    if (drawer.classList.contains("open")) input.focus();
+  });
+  drawer.querySelector("#agent-close").addEventListener("click", () => drawer.classList.remove("open"));
+
+  // Check backend status
+  fetch("/api/status").then((r) => r.json()).then((st) => {
+    if (st.gemini_configured) badge.textContent = "🟢 Live Gemini Agent • Grounded in Final 2026 Data";
+    else if (st.ollama_available) badge.textContent = "🟢 Local Sovereign Ollama • Offline Ready";
+  }).catch(() => {
+    badge.textContent = "📘 Static Knowledge Mode (Run server.py for Live Gemini)";
+  });
+
+  function addMsg(text, who) {
+    const div = document.createElement("div");
+    div.className = "agent-msg " + who;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  function offlineAnswer(q) {
+    const s = q.toLowerCase();
+    if (s.includes("tree") || s.includes("plant") || s.includes("dhir") || s.includes("geed")) {
+      return (
+        "🌳 Garissa Town Tree-Planting Summary (Final 2026 Data):\n" +
+        "• 12 priority zones covering 90.93 ha (target: 27,279 seedlings) in Central, West, South & North Garissa.\n" +
+        "• Top NbS family: Open Green Spaces (608–796 ha across MCA scenarios).\n" +
+        "• Best native species: Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi/Neem), Tamarindus indica (Raqay), Ziziphus mauritiana (Gob), Moringa.\n" +
+        "• Af-Soomaali: Waxaa la aqoonsaday 12 goobood (90.9 ha) oo laga beeri karo 27,279 geed oo adkaysi u leh abaarta (Qudhac, Geed Hindi, Raqay, Gob). Booqo bogga 'Tree Planting' si aad u degsato qorshaha PDF."
+      );
+    }
+    if (s.includes("prosopis") || s.includes("mathenge") || s.includes("yuhuud")) {
+      return (
+        "🌿 Prosopis juliflora (Mathenge / Geed-yuhuud) Ground-Truthing:\n" +
+        "• 66.02 ha (51.3%) of urban protection pixels lie within 500m of River Tana & waterways.\n" +
+        "• Optical satellite NDVI mistakes invasive Mathenge thickets for native woodland.\n" +
+        "• Action: Field-verify before declaring protection; selectively uproot Mathenge and replant native Acacia elatior & Doum Palm (Baar)."
+      );
+    }
+    if (s.includes("school") || s.includes("hospital") || s.includes("clinic") || s.includes("building")) {
+      return (
+        "🏫 Ground-Truthing & Institutional Exposure:\n" +
+        "• 6,769 urban buildings audited (EPSG:32737 repaired); 928 (13.7%) lie in the 1,500-yr fluvial floodplain.\n" +
+        "• 24 urban/peri-urban schools & 12 health facilities analyzed: 6 schools & 2 health facilities are in High/Very High Heat Stress zones; 3 schools & 2 clinics sit inside the floodplain."
+      );
+    }
+    return (
+      "🛡️ Garissa County Final NBSOS Summary (Dec 2026):\n" +
+      "• Urban AOI: 91.6 km² | Catchment AOI: 9,822.1 km²\n" +
+      "• Urban NbS Creation: 1,032.8 ha (Open Green Spaces 59%–78%, Bioretention up to 25%, River Renaturation 12%)\n" +
+      "• River Floodplain Protection: 979.7 ha (~980 ha) | Catchment River Renaturation: 17,772.3 ha.\n" +
+      "Af-Soomaali: Xogtan waxaa iska leh Dawladda Hoose ee Gobolka Garissa (Directorate of ICT & GIS)."
+    );
+  }
+
+  async function sendQuestion(text) {
+    addMsg(text, "user");
+    history.push({ role: "user", content: text });
+    const thinking = addMsg("Thinking with Garissa spatial data...", "bot");
+    const lang = (window.GarissaPortal && window.GarissaPortal.getLangMode()) || "bi";
+    try {
+      const res = await fetch("/api/agent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, lang, history: history.slice(-6) }),
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      thinking.textContent = data.reply;
+      history.push({ role: "assistant", content: data.reply });
+    } catch {
+      thinking.textContent = offlineAnswer(text);
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = input.value.trim();
+    if (!val) return;
+    input.value = "";
+    sendQuestion(val);
+  });
+
+  drawer.querySelectorAll(".agent-prompts button").forEach((b) => {
+    b.addEventListener("click", () => sendQuestion(b.dataset.q));
+  });
 })();

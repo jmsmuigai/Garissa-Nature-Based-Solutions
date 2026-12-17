@@ -1,130 +1,82 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NBS Plan & Sites · Garissa NBSOS</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="css/style.css">
-<script src="vendor/chartjs/chart.umd.js"></script>
-</head><body>
-<div id="site-header"></div>
-<section class="page-hero"><div class="bgimg" style="background-image:url(assets/img/ai_thriving_farm.jpg)" data-gen-key="hero_plan"></div><img class="crest" src="assets/img/garissa_logo.png" alt="">
- <div class="wrap"><span class="eyebrow" style="color:#e9c46a">Nature-based solutions plan · simulated scenario for OND 2026</span><h1>Slow it · spread it · store it · sink it</h1>
- <p class="lead">This is a site-by-site plan to intercept lagha flash floods before they reach towns and farms, send part of the peak into storage, and turn the flood into dry-season water, fodder and restored rangeland. The sites come from terrain analysis, UNOSAT flood evidence and the county's asset data.</p>
- <div class="btns"><a class="btn primary" href="map.html?layers=county,subcounties,tana,laghas,nbs,diversions,storage,riparian&basemap=hybrid">See all sites on the map</a><a class="btn ghost" href="data/nbs_candidate_sites.csv" download>⬇ Download sites (CSV)</a><a class="btn ghost" href="data/nbs_candidate_sites.geojson" download>⬇ GeoJSON</a></div></div></section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch{}</script>
+  <title>Strategic NbS Implementation Roadmap — County Government of Garissa</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lang-bi">
+  <div id="site-header"></div>
 
-<section class="section"><div class="wrap">
- <div class="grid g4" id="kpis"></div>
-</div></section>
+  <main>
+    <section class="hero" style="padding-block:2.4rem;">
+      <div class="container">
+        <span class="eyebrow">🧭 Final Strategic Recommendations (December 2026)</span>
+        <h1>Garissa Nature-Based Solutions Implementation Roadmap</h1>
+        <span class="so-text" style="font-size:1.05rem;">Qorshaha Hirgelinta Xalalka Dabeecadda ku Salaysan ee Garissa</span>
+        <p class="hero-lead">
+          Translating the 1,032.8 ha urban scan, 979.7 ha floodplain protection zone, and 9,822 km² catchment hydrology into bankable, community-led short-, medium-, and long-term actions.
+        </p>
+      </div>
+    </section>
 
-<section class="section band"><div class="wrap split">
- <div class="reveal"><span class="eyebrow">How diversion works</span><h2>Divert the flash flood <i>before</i> it reaches homes and farms</h2>
-  <p>Laghas stay dry for months, then carry violent, short-lived floods after storms upstream. The plan does not try to block these flows. It <b>captures part of each peak</b>:</p>
-  <div class="steps small">
-   <div class="st"><div><b>Off-take.</b> A low stone or gabion weir, or a vetiver-stabilised bund, raises the water slightly at a stable bend upstream of the settlement.</div></div>
-   <div class="st"><div><b>Canal.</b> A grass-lined earth canal, 0.4–1.5 m deep, carries the diverted share <b>away from town</b> along the contour to lower ground. The platform has drawn 48 indicative routes using SRTM elevation.</div></div>
-   <div class="st"><div><b>Store.</b> The water fills a hafir or water pan (10,000–150,000 m³), a detention basin, or a flood-spreading field with bunds, Zai pits and half-moons.</div></div>
-   <div class="st"><div><b>Sink & use.</b> Stored water supplies livestock and small irrigation, recharges shallow aquifers and boreholes, and grows fodder. The overflow returns safely to the lagha, below the settlement.</div></div>
-  </div></div>
- <div class="card reveal" style="padding:10px">
- <svg viewBox="0 0 640 430" role="img" aria-label="Diagram of lagha flood diversion to water pan and spreading area, away from town" style="width:100%;height:auto">
-  <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#cfe8f3"/><stop offset="1" stop-color="#f6efe0"/></linearGradient>
-  <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0077b6"/></marker>
-  <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#00a896"/></marker></defs>
-  <rect width="640" height="430" fill="url(#sky)" rx="14"/>
-  <path d="M0 120 Q120 80 220 110 T640 100 L640 430 L0 430Z" fill="#e8d6a8"/>
-  <path d="M40 20 C60 90 150 140 200 190 S300 300 330 420" fill="none" stroke="#e9c46a" stroke-width="30" stroke-linecap="round" opacity=".7"/>
-  <path d="M40 20 C60 90 150 140 200 190 S300 300 330 420" fill="none" stroke="#0077b6" stroke-width="7" stroke-dasharray="14 10" marker-end="url(#ar)"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="1.2s" repeatCount="indefinite"/></path>
-  <text x="54" y="18" font-size="13" font-weight="700" fill="#7b2cbf">Lagha (flash flood)</text>
-  <rect x="178" y="170" width="46" height="16" rx="3" fill="#6b705c" transform="rotate(35 200 178)"/><text x="232" y="170" font-size="12" font-weight="700" fill="#3d405b">① Weir / gabion off-take</text>
-  <path d="M205 182 C280 170 360 160 440 170" fill="none" stroke="#00a896" stroke-width="6" stroke-dasharray="12 8" marker-end="url(#ar2)"><animate attributeName="stroke-dashoffset" from="0" to="-40" dur="1s" repeatCount="indefinite"/></path>
-  <text x="290" y="152" font-size="12" font-weight="700" fill="#00796b">② Grass-lined canal (away from town)</text>
-  <ellipse cx="495" cy="190" rx="70" ry="30" fill="#48cae4" stroke="#0096c7" stroke-width="3"/><text x="452" y="194" font-size="12" font-weight="800" fill="#023e8a">③ Water pan / hafir</text>
-  <path d="M520 220 C540 260 520 300 470 330" fill="none" stroke="#00a896" stroke-width="4" stroke-dasharray="8 6"/>
-  <g fill="#52b788"><circle cx="420" cy="340" r="9"/><circle cx="450" cy="352" r="9"/><circle cx="480" cy="340" r="9"/><circle cx="510" cy="352" r="9"/><circle cx="540" cy="340" r="9"/></g>
-  <text x="400" y="380" font-size="12" font-weight="700" fill="#2d6a4f">④ Spreading bunds, Zai pits & fodder</text>
-  <g><rect x="120" y="330" width="26" height="22" fill="#b56576"/><rect x="152" y="340" width="22" height="18" fill="#e56b6f"/><rect x="90" y="345" width="24" height="18" fill="#b56576"/><polygon points="120,330 133,318 146,330" fill="#6d597a"/></g>
-  <text x="70" y="390" font-size="12" font-weight="700" fill="#9d0208">Town / farms: lower peak flow</text>
-  <path d="M40 250 q20 -30 40 0 q20 -30 40 0" stroke="#2d6a4f" stroke-width="4" fill="none"/><text x="30" y="275" font-size="11" fill="#2d6a4f">Riparian trees & vetiver</text>
-  <path d="M470 230 L470 300" stroke="#0077b6" stroke-width="2" stroke-dasharray="3 4"/><text x="478" y="270" font-size="11" fill="#0077b6">recharge ↓</text>
- </svg><p class="small muted" style="padding:0 8px">Conceptual schematic, not to scale. Sizes and routes need topographic survey, hydrological design and approval from WRA and NEMA.</p></div>
-</div></section>
+    <section class="section">
+      <div class="container grid-3">
+        <article class="card card-accent-rust">
+          <span class="badge badge-high">Phase 1 • Short-Term (0–12 Months)</span>
+          <h3 style="margin-block-start:0.6rem;">Protect Assets &amp; Launch Pilots</h3>
+          <ul style="font-size:0.88rem;padding-inline-start:1.15rem;display:grid;gap:0.45rem;">
+            <li><strong>Safeguard 979.7 ha Floodplain:</strong> Halt new urban encroachment inside the 1,500-year River Tana fluvial flood extent.</li>
+            <li><strong>Field-Verify 66.0 ha Prosopis Zones:</strong> Distinguish invasive <em>Mathenge</em> thickets from native riparian woodland before gazetting protection zones.</li>
+            <li><strong>Pilot Demonstration Sites:</strong> Launch Open Green Spaces &amp; roadside Bioretention pilots in <strong>Makhanu Phase Two</strong>, <strong>Riig Phase I</strong>, and high-heat urban schools.</li>
+          </ul>
+          <span class="so-text">Muddo gaaban: Ilaali dhul-daadka Webiga Tana, hubi Mathenge, bilow tijaabooyinka Makhanu &amp; Riig.</span>
+        </article>
 
-<section class="section"><div class="wrap">
- <div class="center reveal"><span class="eyebrow">Portfolio</span><h2>Candidate sites by type & priority</h2></div>
- <div class="grid g2" style="margin-top:22px"><div class="card"><canvas id="cType" height="260"></canvas></div><div class="card"><canvas id="cRun" height="260"></canvas></div></div>
-</div></section>
+        <article class="card card-accent-green">
+          <span class="badge badge-green">Phase 2 • Medium-Term (1–3 Years)</span>
+          <h3 style="margin-block-start:0.6rem;">Scale Multifunctional Urban NbS</h3>
+          <ul style="font-size:0.88rem;padding-inline-start:1.15rem;display:grid;gap:0.45rem;">
+            <li><strong>Develop Open Green Spaces (608–796 ha):</strong> Expand shaded neighborhood parks across central and southern Garissa using drought-tolerant native species.</li>
+            <li><strong>Roadside Bioretention Swales (up to 258 ha):</strong> Integrate stormwater infiltration basins into urban road upgrading and drainage corridors.</li>
+            <li><strong>Northern Lagha Renaturation (124 ha urban):</strong> Restore seasonal watercourses, paired with school/community Urban Farming &amp; Green Corridors.</li>
+          </ul>
+          <span class="so-text">Muddo dhexe: Balladhi beeraha har leh, biyo-qabashada waddooyinka iyo dib-u-habaynta toggagga (lagas).</span>
+        </article>
 
-<section class="section band"><div class="wrap">
- <span class="eyebrow">Site register</span><h2>All 76 candidate sites</h2>
- <p class="muted">Click a column to sort. "Protects" counts the UNOSAT-mapped buildings, schools, health facilities and towns within 700 m of the 25 km flow path downstream of each site. Runoff potential = catchment × OND rain × 0.08 (0.12 for town sites). Normal OND is taken as 150 mm and El Niño OND as 350 mm.</p>
- <div class="toolbar"><input class="input" id="q" placeholder="Filter by town, type, ID…"><select class="input" id="ft"><option value="">All types</option></select><select class="input" id="fp"><option value="">All priorities</option><option>Very High</option><option>High</option><option>Medium</option></select><span class="small muted" id="cnt"></span></div>
- <div class="table-wrap" style="max-height:620px"><table class="data sortable" id="tbl"><thead><tr><th>ID</th><th>Type</th><th>Priority</th><th>Near</th><th>Catchment km²</th><th>Protects downstream</th><th>Runoff normal OND (m³)</th><th>Runoff El Niño OND (m³)</th><th>Design storage (m³)</th><th>Indicative cost</th><th>Land cover</th><th>Map</th></tr></thead><tbody></tbody></table></div>
-</div></section>
+        <article class="card card-accent-water">
+          <span class="badge badge-water">Phase 3 • Long-Term (3–10 Years)</span>
+          <h3 style="margin-block-start:0.6rem;">Catchment Governance &amp; O&amp;M</h3>
+          <ul style="font-size:0.88rem;padding-inline-start:1.15rem;display:grid;gap:0.45rem;">
+            <li><strong>Integrated Urban–Catchment Management:</strong> Connect Garissa Town drainage with 17,772 ha of upstream catchment river &amp; lagha renaturation.</li>
+            <li><strong>Sustainable Water &amp; Maintenance:</strong> Establish county-community O&amp;M budgets, borehole/rainwater irrigation loops, and survival monitoring.</li>
+            <li><strong>Bankable Resilience Finance:</strong> Embed spatial NbS priorities into the Garissa County Integrated Development Plan (CIDP) &amp; Climate Change Fund.</li>
+          </ul>
+          <span class="so-text">Muddo fog: Maamulka guud ee dooxada, dayactirka joogtada ah iyo maalgelinta cimilada.</span>
+        </article>
+      </div>
+    </section>
 
-<section class="section"><div class="wrap">
- <div class="center reveal"><span class="eyebrow">NBS families</span><h2>What, where, benefits & limits</h2></div>
- <div class="table-wrap" style="margin-top:20px"><table class="data">
- <thead><tr><th>NBS family (WB catalogue)</th><th>Garissa measure</th><th>Where (this plan)</th><th>Main benefits</th><th>Limitations & maintenance</th><th>Indicative cost</th></tr></thead><tbody>
- <tr><td><b>Detention & retention ponds</b></td><td>Hafirs, detention basins, green lagha corridors in town</td><td>14 rural sites upstream of Dadaab, Hagadera, Ijara, Liboi, Modogashe and Benane, plus 8 Garissa Town sites (GT)</td><td>Lower flash-flood peaks; water for livestock; recharge</td><td>Siltation, so de-silt yearly. Fence, and add a spillway. Mosquito control.</td><td>KES 10–45 M</td></tr>
- <tr><td><b>Inland wetlands / bioretention</b></td><td>Sand dams, sub-surface dams</td><td>16 sites on sandy laghas with local relief, 1–25 km from communities</td><td>Clean water stored in sand; less evaporation; kept for years</td><td>Needs a rock bar or firm foundation and a sandy bed. Community water committee.</td><td>KES 3–8 M</td></tr>
- <tr><td><b>Open green space / water harvesting</b></td><td>Off-channel water pans fed by diversion</td><td>16 sites in pastoral areas more than 8 km from any existing pan</td><td>Shorter trekking (currently 18.7 km for livestock); dry-season water</td><td>High evaporation, so use shade trees and desilting. Grazing management around the pan.</td><td>KES 4–15 M</td></tr>
- <tr><td><b>Terraces & slopes / erosion control</b></td><td>Check dams, gully plugs, contour bunds, reseeding</td><td>12 minor laghas on bare or shrub land with gully relief</td><td>Less erosion and siltation; grass recovers; carbon</td><td>Needs grazing rest periods. Labour-intensive, which suits cash-for-work.</td><td>KES 0.3–1.5 M</td></tr>
- <tr><td><b>Urban farming / floodplains</b></td><td>Flood-spreading bunds, spate irrigation, Zai pits, half-moons</td><td>10 sites on large laghas and floodplains near Dadaab, Liboi, Ijara and Kolbio</td><td>Fodder and crops from flood water; less downstream flooding</td><td>Bunds break in big floods, so design overflow points. Clarify land tenure.</td><td>KES 2–10 M</td></tr>
- <tr><td><b>River & stream renaturation</b></td><td>Tana riparian forest (≥30 m), bamboo, vetiver, live fascines at breach points</td><td>Tana reaches ranked by 2023/24 flooding within 1.5 km; KRCS drone-mapped breach points</td><td>Stable banks; protected farms (Qahira, Nasri, Medina); biodiversity</td><td>Farmers need to agree to riparian setbacks (Water Act). Prosopis control.</td><td>KES 0.5–2 M per km</td></tr>
- <tr><td><b>Green corridors & urban forests</b></td><td>Keep Garissa Town laghas open as tree-lined corridors</td><td>Town laghas that cross UNOSAT-mapped affected areas</td><td>Storm-water conveyance, shade and cooling, recreation</td><td>Enforce against encroachment through the physical plan and KISIP. Needs care in the first 2 years.</td><td>KES 1–5 M per km</td></tr>
- </tbody></table></div>
- <p class="notice" style="margin-top:10px">Cost ranges are planning estimates for discussion only and must be replaced by County Water, Roads and Physical Planning bills of quantities.</p>
-</div></section>
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Local Land-Use Synergies Highlighted in the Final Scan</h2>
+        <div class="grid-3">
+          <div class="card"><strong>🏘️ Makhanu Phase Two</strong><p style="font-size:0.88rem;color:var(--muted);">High spatial synergy for integrating Open Green Spaces and roadside Bioretention Areas directly into planned residential drainage and conservation plots.</p></div>
+          <div class="card"><strong>🛣️ Riig Phase I &amp; Makhanu Phase I</strong><p style="font-size:0.88rem;color:var(--muted);">Linear Green Corridors align directly with proposed road networks—ideal for shaded Neem &amp; Acacia boulevards during settlement upgrading.</p></div>
+          <div class="card"><strong>🏫 Schools, Hospitals &amp; Peri-Urban Farms</strong><p style="font-size:0.88rem;color:var(--muted);">Institutional grounds offer secure tenure for shade parks, Moringa/Gob gardens, and borehole-linked rainwater harvesting.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<section class="section band dark"><div class="wrap grid g2">
- <div class="reveal"><span class="eyebrow" style="color:#e9c46a">Land degradation</span><h2 style="color:#fff">What we do about degraded rangeland</h2>
- <ul>
-  <li><b>Reseed and rest:</b> reseed with native grasses (<i>Cenchrus ciliaris</i>, <i>Eragrostis superba</i>, <i>Chloris gayana</i>), protected by community enclosures for 1–2 seasons.</li>
-  <li><b>Grazing plans:</b> set wet- and dry-season grazing reserves with elders. Garissa University notes these plans are not yet clearly implemented in Maalimin.</li>
-  <li><b>Prosopis juliflora management:</b> clear and use it (charcoal, fodder pods), then restore native Acacia–Commiphora bush.</li>
-  <li><b>Water where the grass is:</b> new pans in areas more than 8 km from existing water spread grazing pressure and relieve overgrazed hotspots around boreholes.</li>
-  <li><b>Gully rehabilitation:</b> check dams, brushwood and stone lines, half-moons and Zai pits on bare land.</li>
-  <li><b>Monitoring:</b> NDVI and VCI through NDMA and Google Earth Engine (see Open Science). Wards with severe deficits in Oct 2024 were Sankuri, Saka and Nanighi.</li>
- </ul></div>
- <div class="reveal"><img class="rounded-img zoom" src="assets/img/field_damaged_road_1.jpg" alt="Gully erosion that destroyed a road in Garissa (field photo)"><p class="small" style="color:#9fb5bf;margin-top:8px">Field photo: gully erosion cutting a road. The same processes strip rangeland soils (County Steering Group files).</p></div>
-</div></section>
-
-<section class="section"><div class="wrap">
- <div class="center reveal"><span class="eyebrow">Roadmap</span><h2>Implementation roadmap & financing</h2></div>
- <div class="grid g4" style="margin-top:24px">
-  <div class="card accent" style="--c:#e63946"><span class="tag" style="--c:#e63946">0–3 months · El Niño 2026</span><h3>No-regret early action</h3><p class="small">De-silt existing pans before the rains. Clear town drains and laghas of solid waste. Sandbag and use live fascines at Tana breach points. Pre-position supplies at the 5 displacement sites. Vaccinate livestock against RVF.</p></div>
-  <div class="card accent" style="--c:#e9a23b"><span class="tag" style="--c:#e9a23b">3–9 months</span><h3>Validate & design</h3><p class="small">Community mapping (PGIS) with elders. Walk-over surveys of the 76 sites. Drone DEM (KRCS/ICHA, county). Soil and sand testing. WRA and NEMA screening. Update with the NBSOS results from UTU.</p></div>
-  <div class="card accent" style="--c:#2a9d8f"><span class="tag" style="--c:#2a9d8f">9–24 months</span><h3>Build the first 20</h3><p class="small">Build the 8 Garissa Town interception sites and 12 rural sites first (Very High priority), using cash-for-work, plus Tana riparian forest planting in the OND and MAM seasons.</p></div>
-  <div class="card accent" style="--c:#7b2cbf"><span class="tag" style="--c:#7b2cbf">24–48 months</span><h3>Scale & sustain</h3><p class="small">Roll out county-wide. Set up WRUA and water committee O&M funds. Use IoT water-level sensors in pans. Monitor impact annually with Sentinel-2 and GEE.</p></div>
- </div>
- <div class="grid g3" style="margin-top:20px">
-  <div class="card"><h3>💰 Financing windows</h3><ul class="small"><li>World Bank: <b>KDSP II</b> (county investment grants), <b>FLLoCA</b> (county climate resilience grants), GFDRR/GPNBS follow-on</li><li>County budget: CIDP/ADP, and the County Climate Change Fund</li><li>Green Climate Fund, Adaptation Fund, IFAD and FAO programmes</li><li>Humanitarian: anticipatory action (KSh 113 M) and the KRCS / Netherlands Red Cross recovery model</li></ul></div>
-  <div class="card"><h3>🤝 Who does what</h3><ul class="small"><li><b>County Water & Environment:</b> design, WRA liaison, O&M</li><li><b>Physical Planning:</b> protect lagha corridors in the Town Plan and KISIP schemes</li><li><b>ICT / GIS:</b> this platform, the county GIS portal, Survey123 monitoring</li><li><b>NDMA / KMD:</b> early warning; <b>KRCS:</b> community preparedness and drones</li><li><b>Communities / WRUAs:</b> site choice, labour, grazing rules</li></ul></div>
-  <div class="card"><h3>⚠️ Safeguards</h3><ul class="small"><li>Free, prior and informed consultation; clear land tenure (community land)</li><li>Downstream water rights: keep base flows</li><li>Health: mosquito breeding and drowning risk, so fence and signpost pans</li><li>Conflict sensitivity: water points on grazing routes</li><li>Refugee and host-community equity in Dadaab</li></ul></div>
- </div>
-</div></section>
-
-<div id="site-footer"></div>
-<script src="js/common.js"></script>
-<script>
-(async()=>{
- const [st,g]=await Promise.all([fetch('data/stats.json').then(r=>r.json()),fetch('data/nbs_candidate_sites.geojson').then(r=>r.json())]);
- const F=g.features.map(f=>f.properties);const fmt=NBSOS.fmt;
- const COL={'Flood detention & retention basin (hafir)':'#d62828','Garissa Town flash-flood interception (detention basin + green corridor)':'#9d0208','Sand dam / sub-surface dam':'#bc6c25','Off-channel water pan (diversion-fed)':'#0096c7','Check dams, gully plugs & re-greening (land restoration)':'#2d6a4f','Flood-spreading bunds & spate irrigation (Zai/half-moons)':'#e9a23b'};
- const vh=F.filter(p=>p.priority==='Very High').length;
- document.getElementById('kpis').innerHTML=[
-  ['#2a9d8f',F.length,'candidate NBS sites','6 NBS types'],['#b5172a',vh,'Very High priority sites','incl. 8 Garissa Town interception sites'],
-  ['#00a896',st.nbs.diversions,'indicative diversion channels',fmt(st.nbs.diversion_km,1)+' km total'],['#1b4332',(st.tana_riparian['Very High']||0)+(st.tana_riparian['High']||0),'km of Tana banks, top priority for riparian restoration','ranked by 2023/24 flooding within 1.5 km']
- ].map(([c,v,l,s])=>`<div class="kpi" style="--c:${c}"><div class="v" data-count="${v}">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`).join('');
- const types=Object.keys(COL);
- new Chart(cType,{type:'doughnut',data:{labels:types.map(t=>t.split(' (')[0]),datasets:[{data:types.map(t=>F.filter(p=>p.nbs_type===t).length),backgroundColor:types.map(t=>COL[t])}]},options:{plugins:{title:{display:true,text:'Sites by NBS type'},legend:{position:'right'}}}});
- const top=[...F].sort((a,b)=>b.runoff_elnino_m3-a.runoff_elnino_m3).slice(0,15);
- new Chart(cRun,{type:'bar',data:{labels:top.map(p=>p.site_id+' '+(p.near_town||'')),datasets:[{label:'Normal OND (m³)',data:top.map(p=>p.runoff_normal_m3),backgroundColor:'#8ecae6'},{label:'El Niño OND (m³)',data:top.map(p=>p.runoff_elnino_m3),backgroundColor:'#e76f51'}]},options:{indexAxis:'y',plugins:{title:{display:true,text:'Top 15 sites – seasonal runoff potential upstream'}},scales:{x:{type:'logarithmic'}}}});
- const ft=document.getElementById('ft');types.forEach(t=>ft.innerHTML+=`<option>${t}</option>`);
- const tb=document.querySelector('#tbl tbody');
- function draw(){const q=document.getElementById('q').value.toLowerCase(),t=ft.value,p=document.getElementById('fp').value;
-  const R=F.filter(x=>(!t||x.nbs_type===t)&&(!p||x.priority===p)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
-  tb.innerHTML=R.map(x=>`<tr><td><b>${x.site_id}</b></td><td><span class="legend-dot" style="background:${COL[x.nbs_type]}"></span>${x.nbs_type}</td><td>${NBSOS.pill(x.priority)}</td><td>${x.near_town||''}</td><td data-v="${x.upstream_km2}">${fmt(x.upstream_km2,1)}</td><td>${x.protects_txt}</td><td data-v="${x.runoff_normal_m3}">${fmt(x.runoff_normal_m3)}</td><td data-v="${x.runoff_elnino_m3}">${fmt(x.runoff_elnino_m3)}</td><td>${x.design_storage_m3}</td><td>${x.indicative_cost}</td><td>${x.lulc}</td><td><a href="map.html?view=${x.lat},${x.lon},14&layers=county,laghas,townlaghas,nbs,diversions,storage,f24town&basemap=hybrid">🗺 View</a></td></tr>`).join('');
-  document.getElementById('cnt').textContent=R.length+' sites';}
- ['q','ft','fp'].forEach(i=>document.getElementById(i).oninput=draw);draw();
-})();
-</script>
-</body></html>
+  <div id="site-footer"></div>
+  <script src="js/common.js"></script>
+</body>
+</html>

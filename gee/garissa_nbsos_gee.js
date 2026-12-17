@@ -1,94 +1,57 @@
-/**
- * GARISSA NBSOS — Google Earth Engine app  (paste into https://code.earthengine.google.com)
- * Cloud project: garissadrm  (same project as the earlier GARISSADRM GEE work)
- *
- * Layers
- *  1. Sentinel-1 SAR flood mapping – change detection (before vs after), permanent water removed (JRC GSW)
- *  2. CHIRPS rainfall: season total and anomaly vs 1991–2020 climatology (El Niño monitor)
- *  3. ESA WorldCover 2021 + Dynamic World (latest) land cover
- *  4. MODIS NDVI anomaly (land degradation / rangeland stress)
- *  5. HydroSHEDS flow accumulation -> lagha network; sand-dam / water-pan suitability screen
- *  6. Exports: flood polygons & rasters to Drive / assets for NBSOS/data
- * Edit the DATES block for each new event (e.g. OND 2026).
- */
-// ---------------- AOI ----------------
-var county = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_NAME', 'Garissa'));
-var town = ee.Geometry.Rectangle([39.55, -0.58, 39.78, -0.36]);
-Map.centerObject(county, 8); Map.setOptions('HYBRID');
-Map.addLayer(ee.Image().byte().paint(county, 1, 4), {palette: ['#e9c46a']}, 'Garissa County (glow)');
-Map.addLayer(ee.Image().byte().paint(county, 1, 1.5), {palette: ['#8b3a1e']}, 'Garissa County');
+// ============================================================================
+// County Government of Garissa — Final NBSOS Google Earth Engine Script (2026)
+// Directorate of ICT and GIS (james.mukoma@garissa.go.ke)
+// Cloud Project: garissadrm
+// Monitors: Sentinel-2 NDVI, Prosopis juliflora (Mathenge) Riparian Risk Mask,
+//           Landsat-9 Urban Heat Island (LST), Sentinel-1 SAR Floods, CHIRPS Rain
+// ============================================================================
 
-// ---------------- DATES (edit) ----------------
-var BEFORE = ['2023-09-01', '2023-10-15'];   // dry reference
-var AFTER  = ['2023-11-18', '2023-12-05'];   // El Niño 2023 peak (UNOSAT mapped 24–28 Nov)
-var SEASON = ['2023-10-01', '2023-12-31'];   // OND season for CHIRPS
-// For OND 2026 use e.g. BEFORE ['2026-09-01','2026-10-10'], AFTER = last 12 days, SEASON ['2026-10-01', today]
+var urbanAOI = ee.Geometry.Rectangle([39.6272, -0.4975, 39.7067, -0.3803]);
+var catchmentAOI = ee.Geometry.Rectangle([38.2542, -0.9047, 39.9292, 0.3667]);
 
-// ---------------- 1. Sentinel-1 flood mapping ----------------
-var s1 = ee.ImageCollection('COPERNICUS/S1_GRD').filterBounds(county)
-  .filter(ee.Filter.eq('instrumentMode', 'IW'))
-  .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VV')).select('VV');
-var before = s1.filterDate(BEFORE[0], BEFORE[1]).median().focal_median(30, 'circle', 'meters');
-var after  = s1.filterDate(AFTER[0], AFTER[1]).min().focal_median(30, 'circle', 'meters');
-var gsw = ee.Image('JRC/GSW1_4/GlobalSurfaceWater');
-var slope = ee.Terrain.slope(ee.Image('USGS/SRTMGL1_003'));
-var flood = after.lt(-18).and(before.subtract(after).gt(3))
-  .and(gsw.select('seasonality').unmask(0).lt(10))
-  .and(slope.lt(5)).selfMask().clip(county.geometry().buffer(5000));
-Map.addLayer(after.clip(county), {min: -25, max: 0}, 'S1 VV after (dB)', false);
-Map.addLayer(flood, {palette: ['#00b4d8']}, '🌊 S1 flood water (change detection)');
-var floodHa = flood.multiply(ee.Image.pixelArea()).divide(1e4).reduceRegion({reducer: ee.Reducer.sum(), geometry: county.geometry(), scale: 30, maxPixels: 1e13, tileScale: 4});
-print('Flood area in county (ha)', floodHa);
+Map.centerObject(urbanAOI, 12);
+Map.setOptions('HYBRID');
 
-// ---------------- 2. CHIRPS rainfall & anomaly ----------------
-var chirps = ee.ImageCollection('UCSB-CHG/CHIRPS/DAILY');
-var seasonTot = chirps.filterDate(SEASON[0], SEASON[1]).sum().clip(county);
-var m0 = ee.Date(SEASON[0]).get('month'), m1 = ee.Date(SEASON[1]).get('month');
-var clim = ee.ImageCollection(ee.List.sequence(1991, 2020).map(function (y) {
-  var s = ee.Date.fromYMD(y, m0, 1), e = ee.Date.fromYMD(y, m1, 1).advance(1, 'month');
-  return chirps.filterDate(s, e).sum();
-})).mean().clip(county);
-var anom = seasonTot.divide(clim).multiply(100);
-Map.addLayer(seasonTot, {min: 0, max: 600, palette: ['#fff7bc', '#7fcdbb', '#2c7fb8', '#253494', '#7b2cbf']}, '🌧 CHIRPS season total (mm)', false);
-Map.addLayer(anom, {min: 50, max: 300, palette: ['#8c510a', '#f6e8c3', '#c7eae5', '#35978f', '#01665e', '#003c30']}, '🌧 CHIRPS % of 1991–2020', false);
-print('County mean season rain (mm)', seasonTot.reduceRegion(ee.Reducer.mean(), county, 5000));
-print('County mean % of normal', anom.reduceRegion(ee.Reducer.mean(), county, 5000));
+// 1. Sentinel-2 10m Median NDVI (Latest 120 Days)
+var endDate = ee.Date(Date.now());
+var startDate = endDate.advance(-120, 'day');
 
-// ---------------- 3. Land cover ----------------
-var wc = ee.ImageCollection('ESA/WorldCover/v200').first().clip(county);
-Map.addLayer(wc, {bands: ['Map']}, '🗺 ESA WorldCover 2021', false);
-var dw = ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1').filterBounds(town).filterDate(ee.Date(Date.now()).advance(-90, 'day'), ee.Date(Date.now())).select('label').mode().clip(town);
-Map.addLayer(dw, {min: 0, max: 8, palette: ['419bdf', '397d49', '88b053', '7a87c6', 'e49635', 'dfc35a', 'c4281b', 'a59b8f', 'b39fe1']}, '🏙 Dynamic World – Garissa Town (last 90 d)', false);
+var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+  .filterBounds(urbanAOI)
+  .filterDate(startDate, endDate)
+  .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 25))
+  .median()
+  .clip(urbanAOI);
 
-// ---------------- 4. NDVI anomaly (land degradation) ----------------
-var modis = ee.ImageCollection('MODIS/061/MOD13Q1').select('NDVI');
-var nowN = modis.filterDate(ee.Date(Date.now()).advance(-64, 'day'), ee.Date(Date.now())).mean();
-var refN = modis.filter(ee.Filter.calendarRange(ee.Date(Date.now()).advance(-64, 'day').get('month'), ee.Date(Date.now()).get('month'), 'month')).filterDate('2003-01-01', '2022-12-31').mean();
-var ndviAnom = nowN.subtract(refN).multiply(0.0001).clip(county);
-Map.addLayer(ndviAnom, {min: -0.2, max: 0.2, palette: ['#8c2d04', '#fdae6b', '#ffffff', '#a1d99b', '#006d2c']}, '🌿 NDVI anomaly (last 64 d)', false);
+var ndvi = s2.normalizedDifference(['B8', 'B4']).rename('NDVI');
+Map.addLayer(ndvi, {min: 0.05, max: 0.65, palette: ['#d73027','#fee08b','#66bd63','#1a9850','#00441b']}, 'Sentinel-2 NDVI (10m)');
 
-// ---------------- 5. Laghas & NBS suitability ----------------
-var acc = ee.Image('WWF/HydroSHEDS/15ACC').clip(county);        // upstream cells (15 arc-sec)
-var laghas = acc.gt(60).selfMask();                               // ≈ ≥15 km²
-Map.addLayer(laghas, {palette: ['#f77f00']}, '〰 Lagha network (HydroSHEDS ≥15 km²)', false);
-var dem = ee.Image('USGS/SRTMGL1_003');
-var slp = ee.Terrain.slope(dem);
-var shrubGrass = wc.select('Map').eq(20).or(wc.select('Map').eq(30)).or(wc.select('Map').eq(60));
-// sand dam: channel, 15–400 km², slope 0.3–3° ; water pan: near channel (<500 m), flat (<0.6°), shrub/grass/bare
-var sandDam = laghas.and(acc.lt(1600)).and(slp.gt(0.3)).and(slp.lt(3)).selfMask();
-var nearCh = laghas.unmask(0).focal_max(500, 'circle', 'meters');
-var pan = nearCh.and(slp.lt(0.6)).and(shrubGrass).and(gsw.select('occurrence').unmask(0).lt(5)).selfMask();
-Map.addLayer(pan.clip(county), {palette: ['#48cae4']}, '💧 Water-pan suitable land', false);
-Map.addLayer(sandDam.clip(county), {palette: ['#bc6c25']}, '🧱 Sand-dam suitable reaches', false);
+// 2. Prosopis juliflora (Mathenge) Riparian Verification Proxy (NDVI > 0.45 near River Tana)
+var jrcWater = ee.Image('JRC/GSW1_4/GlobalSurfaceWater').select('occurrence').gt(15).clip(urbanAOI);
+var tanaBuffer500m = jrcWater.focal_max(500, 'circle', 'meters');
+var prosopisRisk = ndvi.gt(0.42).and(tanaBuffer500m).selfMask();
+Map.addLayer(prosopisRisk, {palette: ['#d751dd']}, 'Prosopis (Mathenge) Field-Check Priority');
 
-// ---------------- 6. Exports ----------------
-Export.image.toDrive({image: flood.toByte(), description: 'Garissa_S1_flood', folder: 'GARISSADRM', region: county.geometry(), scale: 20, maxPixels: 1e13});
-Export.table.toDrive({collection: flood.reduceToVectors({geometry: county.geometry().buffer(5000), scale: 30, maxPixels: 1e13, tileScale: 4}), description: 'Garissa_S1_flood_polygons', folder: 'GARISSADRM', fileFormat: 'GeoJSON'});
-Export.image.toDrive({image: anom.toFloat(), description: 'Garissa_CHIRPS_anomaly', folder: 'GARISSADRM', region: county.geometry(), scale: 5000});
+// 3. Landsat-9 Land Surface Temperature (Urban Heat Stress Proxy)
+var l9 = ee.ImageCollection('LANDSAT/LC09/C02/T1_L2')
+  .filterBounds(urbanAOI)
+  .filterDate(endDate.advance(-180, 'day'), endDate)
+  .filter(ee.Filter.lt('CLOUD_COVER', 20))
+  .median()
+  .clip(urbanAOI);
+var lstC = l9.select('ST_B10').multiply(0.00341802).add(149.0).subtract(273.15).rename('LST_C');
+Map.addLayer(lstC, {min: 30, max: 46, palette: ['#2c7bb6','#abd9e9','#ffffbf','#fdae61','#d7191c']}, 'Landsat-9 Surface Temp (°C)', false);
 
-// ---------------- UI panel ----------------
-var panel = ui.Panel({style: {width: '300px', padding: '8px'}});
-panel.add(ui.Label('Garissa NBSOS · Earth Engine', {fontWeight: 'bold', fontSize: '18px', color: '#8b3a1e'}));
-panel.add(ui.Label('Sentinel-1 flood change detection, CHIRPS El Niño anomaly, land cover, NDVI anomaly and NBS suitability. Edit the DATES block for new events.'));
-panel.add(ui.Label('Platform: http://localhost:8000 (NBSOS/server.py)', {color: '#0e9aa7'}));
-ui.root.insert(0, panel);
+// 4. CHIRPS 30-Day Catchment Rainfall Accumulation
+var chirps30d = ee.ImageCollection('UCSB-CHG/CHIRPS/DAILY')
+  .filterBounds(catchmentAOI)
+  .filterDate(endDate.advance(-30, 'day'), endDate)
+  .sum()
+  .clip(catchmentAOI);
+Map.addLayer(chirps30d, {min: 0, max: 150, palette: ['#f7fbff','#6baed6','#2171b5','#08306b']}, 'CHIRPS 30-Day Catchment Rain (mm)', false);
+
+// 5. AOI Boundaries
+Map.addLayer(ee.Image().paint(ee.FeatureCollection([ee.Feature(urbanAOI)]), 0, 2), {palette: ['#8C2D0D']}, 'Garissa Urban AOI (91.6 km²)');
+
+print('Garissa Urban Mean NDVI (120d):', ndvi.reduceRegion({reducer: ee.Reducer.mean(), geometry: urbanAOI, scale: 30, maxPixels: 1e7}));
+print('Garissa Catchment 30d Mean Rain (mm):', chirps30d.reduceRegion({reducer: ee.Reducer.mean(), geometry: catchmentAOI, scale: 5000, maxPixels: 1e6}));

@@ -1,143 +1,188 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Garissa NBSOS — From Laghas to Lifelines</title>
-<meta name="description" content="County Government of Garissa Nature-Based Solutions Opportunity Scan platform: lagha flash-flood diversion, water harvesting, El Niño 2026 early warning and open-science maps.">
-<link rel="icon" href="favicon.png"><link rel="stylesheet" href="css/style.css">
-<script src="vendor/chartjs/chart.umd.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch{}</script>
+  <title>Garissa Living Shield — Nature-Based Solutions &amp; Early Warning Portal</title>
+  <meta name="description" content="Official County Government of Garissa Nature-Based Solutions Opportunity Scan (NBSOS) and Community Early Warning Portal in English and Af-Soomaali.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<div id="site-header"></div>
+<body class="lang-bi">
+  <div id="site-header"></div>
 
-<section class="hero">
-  <div class="bgimg" style="background-image:url(assets/img/field_bridge_aerial.jpg)" data-gen-key="hero_home"></div>
-  <img class="logo-float" src="assets/img/garissa_logo.png" alt="County Government of Garissa">
-  <div class="wrap">
-    <span class="eyebrow" style="color:#e9c46a">Nature-Based Solutions Opportunity Scan · Garissa 2026</span>
-    <h1>From <span class="hl">Laghas to Lifelines</span>:<br>turning flash floods into water security</h1>
-    <p class="lead">Garissa lives between two extremes — the dry season, when families walk over 10 km for water, and the flood season, when laghas and the Tana River overflow. This open-science platform maps where the water comes from, where it causes harm, and where <b>nature-based solutions</b> such as sand dams, water pans, detention basins and riverbank forests can slow it, store it and put it to use — ahead of the <b>very strong El Niño forecast for Oct–Dec 2026</b>.</p>
-    <div class="chips"><span class="chip">🛰 UNOSAT flood maps 2023–2024</span><span class="chip">⛰ SRTM terrain & hydrology</span><span class="chip">🌊 13,900 km of laghas classified</span><span class="chip">🌿 76 NBS candidate sites</span><span class="chip">🤖 AI assistant EN · SO · SW</span></div>
-    <div class="btns"><a class="btn primary" href="map.html">🗺 Open the Map Dashboard</a><a class="btn ghost" href="elnino.html">🌧 El Niño Watch (live)</a><a class="btn ghost" href="nbs-plan.html">🌿 See the NBS Plan</a></div>
-    <div class="grid g4" style="margin-top:34px">
-      <div class="kpi" style="--c:#e63946"><div class="v" data-count="198410">0</div><div class="l">hectares under flood water inside Garissa County, 24–28 Nov 2023</div><div class="s">UNOSAT VIIRS analysis</div></div>
-      <div class="kpi" style="--c:#f4a261"><div class="v" data-count="14396">0</div><div class="l">buildings flagged flood-affected in Garissa City & Dadaab (2023) and Garissa Town (2024)</div><div class="s">6,480 + 4,539 + 3,377 · UNOSAT</div></div>
-      <div class="kpi" style="--c:#0e9aa7"><div class="v" data-count="13923">0</div><div class="l">km of laghas mapped & classified by flash-flood hazard</div><div class="s">SRTM-derived network, catchments ≥15 km²</div></div>
-      <div class="kpi" style="--c:#52b788"><div class="v" data-count="76">0</div><div class="l">nature-based solution sites proposed, with 48 diversion channels</div><div class="s">Indicative. Needs ground validation.</div></div>
-    </div>
-  </div>
-</section>
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">🛡️ County Government of Garissa • Final December 2026 NBSOS</span>
+          <h1>Garissa Living Shield: Nature-Based Solutions &amp; Community Early Warning</h1>
+          <span class="so-text" style="font-size:1.05rem;margin-block-end:0.75rem;">Gaashaanka Nool ee Garissa: Xalalka Dabeecadda ku Salaysan &amp; Digniinta Hore ee Bulshada</span>
+          <p class="hero-lead">
+            Equipping the people of Garissa with the knowledge, practical skills, and spatial tools required to understand Nature-Based Solutions, interpret early warning information, and promote timely, community-led actions before disasters occur.
+          </p>
+          <p class="so-text" style="max-inline-size:62ch;">
+            Waxay bulshada Garissa ku qalabaysaa aqoonta, xirfadaha wax-ku-oolka ah iyo qalabka khariidadaha si loo fahmo Xalalka Dabeecadda ku Salaysan (NbS), loo fasiro digniinta hore, loona qaado tallaabooyin degdeg ah ka hor inta aysan masiibooyinku dhicin.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="map.html">🗺️ Explore Interactive GIS Atlas</a>
+            <a class="btn btn-green" href="tree-planting.html">🌳 Where to Plant Trees</a>
+            <a class="btn btn-outline" href="analytics.html">📊 Final Data Analysis</a>
+            <a class="btn btn-outline" href="assets/reports/Garissa_NBSOS_Final_Data_Analysis_Report.pdf" download>📄 Download PDF Report</a>
+          </div>
+        </div>
 
-<section class="section">
-  <div class="wrap split">
-    <div class="reveal">
-      <span class="eyebrow">Introduction</span>
-      <h2>What is the Garissa NBSOS platform?</h2>
-      <p>The <b>Nature-Based Solutions Opportunity Scan (NBSOS)</b> was developed by the World Bank's Global Program on Nature-Based Solutions for Climate Resilience (GPNBS), with support from GFDRR and the European Space Agency. It is a quick geospatial check that shows <i>where</i> nature-based solutions (NBS) could cut exposure to floods, heat and erosion, and <i>what benefits</i> they could bring. The <b>University of Turku</b> runs the scan in Garissa, which starts with the inception meeting on <b>24 September 2026</b>.</p>
-      <p>The County Government of Garissa built this platform to go <b>into</b> that process with local evidence and to keep working <b>after</b> it. It brings the county's own GIS layers (schools, health facilities, water pans, boreholes, sub-counties) together with open global data: UNOSAT flood extents, SRTM elevation, HydroSHEDS rivers, WorldPop and live ECMWF and GFS forecasts. The result is a set of tools that officers, partners and communities can all use.</p>
-      <div class="alert teal"><span>ℹ️</span><div><b>Two scales, one story.</b> The NBSOS core scan looks at <b>Garissa Town</b> and its surroundings (pluvial flooding, heat, green access). This platform adds a <b>county-wide lagha and water-harvesting view</b>, because the floods that hit town and Dadaab start in rangeland catchments and in the upper Tana, which starts about 400 km away.</div></div>
-    </div>
-    <figure class="figure reveal"><img class="rounded-img zoom" src="assets/img/field_tana_bridge_1.jpg" alt="Garissa–Tana River bridge with the river in flood (field photo, County Steering Group files)"><figcaption>Field photo: the Tana River in flood at the Garissa–Madogo bridge (County Steering Group files).</figcaption></figure>
-  </div>
-</section>
+        <div class="card card-accent-gold" style="text-align:center;">
+          <img src="assets/img/garissa_logo_3d.png" alt="County Government of Garissa 3D Official Seal" width="168" height="168" style="margin-block-end:0.65rem;">
+          <h2 style="font-size:1.25rem;margin-block-end:0.35rem;color:var(--brand);">Final Spatial Scan Delivered</h2>
+          <p style="font-size:0.86rem;color:var(--muted);margin-block-end:0.9rem;">
+            10m Urban Scale (91.6 km²) + Catchment Scale (9,822.1 km²) • Algorithmic Ground-Truthing • Gemini AI &amp; GEE Ready
+          </p>
+          <div class="callout callout-green" style="text-align:start;font-size:0.84rem;">
+            <strong>🌙 Community Stewardship (Sadaqah Jariyah):</strong> Protecting River Tana's <strong>979.7 ha</strong> floodplain and planting drought-tolerant native trees across Garissa's schools, mosques, and open spaces cools our town and shields families from floods.
+            <span class="so-text">Ilaalinta 979.7 ha ee dhul-daadka Webiga Tana iyo beerista geedaha Qudhac, Geed Hindi iyo Raqay waxay qaboojiyaan magaalada kana ilaaliyaan daadadka.</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="section band">
-  <div class="wrap">
-    <div class="center reveal"><span class="eyebrow">The Garissa paradox</span><h2>Too much water, then too little</h2><p class="lead">The same county that loses homes and farms to floods also runs out of water within months. Nature-based water harvesting links the two problems, so the flood becomes the dry-season supply.</p></div>
-    <div class="grid g2" style="margin-top:28px">
-      <div class="card accent reveal" style="--c:#e63946"><div class="ico">🌊</div><h3>Flood season</h3>
-        <ul><li><b>24,090</b> households affected and <b>4,114</b> displaced in the 2023 El Niño (FEWS NET).</li><li><b>6,480</b> buildings potentially flood-affected in Garissa City and <b>4,539</b> in Dadaab (UNOSAT, 26 Nov 2023).</li><li><b>3,377</b> flood-affected structures in Garissa Town, 5 May 2024. About <b>7,500 farmers</b> lost around KSh 2 billion.</li><li>About <b>10,000 families</b> fled their homes in May 2026 after the Seven Forks overflow alert.</li></ul></div>
-      <div class="card accent reveal" style="--c:#e9a23b"><div class="ico">☀️</div><h3>Dry season</h3>
-        <ul><li>Only <b>16.5 mm</b> of rain in October 2024, <b>68% below</b> the long-term average (NDMA).</li><li>Households walked <b>10.3 km</b> to water. Livestock trekked <b>18.7 km</b>.</li><li>Water pans supplied just <b>17%</b> of water needs. Boreholes supplied 47%, which raises costs and strains the aquifer.</li><li>Severe vegetation deficits in <b>Sankuri, Saka and Nanighi</b> wards.</li></ul></div>
-    </div>
-  </div>
-</section>
+    <!-- VERIFIED FINAL KPI STRIP -->
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-block-end:1.4rem;">
+          <div>
+            <h2 style="margin-block-end:0.25rem;">Verified Final Findings at a Glance</h2>
+            <span class="so-text">Natiijooyinka Kama Dambaysta ah ee la Hubiyay (Diseembar 2026)</span>
+          </div>
+          <a class="btn btn-outline" href="analytics.html">View Full 6-Scenario Breakdown →</a>
+        </div>
 
-<section class="section">
-  <div class="wrap">
-    <div class="center reveal"><span class="eyebrow">How it works</span><h2>From satellite pixels to community action</h2></div>
-    <div class="grid g4" style="margin-top:26px">
-      <div class="card reveal" style="--c:#1d6fb8"><div class="ico">🛰</div><h3>1 · Observe</h3><p class="small">Open Earth-observation data: UNOSAT/UNITAR flood extents (Sentinel-2, PlanetScope, VIIRS), SRTM elevation, LUC2010 land cover, WorldPop and HydroSHEDS, plus county GIS layers.</p></div>
-      <div class="card reveal" style="--c:#0e9aa7"><div class="ico">⛰</div><h3>2 · Model</h3><p class="small">Terrain hydrology (pysheds): flow direction, flow accumulation and stream order. Result: 1,540 lagha segments classified by catchment size, plus a flash-flood hazard index weighted by exposure.</p></div>
-      <div class="card reveal" style="--c:#2a9d8f"><div class="ico">🌿</div><h3>3 · Locate NBS</h3><p class="small">Rule-based suitability for sand dams, water pans, hafirs, check dams and spreading bunds. Downstream flow paths show which homes, schools and clinics each site would protect.</p></div>
-      <div class="card reveal" style="--c:#e76f51"><div class="ico">📣</div><h3>4 · Act early</h3><p class="small">Live ECMWF and GFS rainfall, GloFAS river discharge and Seven Forks travel times, turned into Somali and Kiswahili briefings by the Gemini AI assistant.</p></div>
-    </div>
-  </div>
-</section>
+        <div class="grid-4">
+          <article class="card card-accent-green">
+            <div class="kpi-val green">1,032.8 ha</div>
+            <div class="kpi-label">Urban NbS Creation Potential</div>
+            <div class="kpi-sub">Open Green Spaces dominate 59%–78% across all 6 MCA scenarios</div>
+            <span class="so-text">Dhul ku habboon abuurista xalalka dabeecadda</span>
+          </article>
+          <article class="card card-accent-water">
+            <div class="kpi-val water">979.7 ha</div>
+            <div class="kpi-label">River Floodplain Protection</div>
+            <div class="kpi-sub">+113.6 ha creation within the 1,500-year fluvial flood extent</div>
+            <span class="so-text">Ilaalinta dhul-daadka Webiga Tana</span>
+          </article>
+          <article class="card card-accent-rust">
+            <div class="kpi-val">27,279</div>
+            <div class="kpi-label">Priority Tree Seedlings Target</div>
+            <div class="kpi-sub">Across 12 verified non-building zones (90.9 ha) in Garissa Town</div>
+            <span class="so-text">Geedaha la qorsheeyay 12-ka goobood</span>
+          </article>
+          <article class="card card-accent-gold">
+            <div class="kpi-val">66.0 ha</div>
+            <div class="kpi-label">Prosopis (Mathenge) Audit Flag</div>
+            <div class="kpi-sub">51.3% of urban protection pixels need field verification near Tana</div>
+            <span class="so-text">Hubinta geedka qalaad ee Mathenge</span>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section class="section band dark">
-  <div class="wrap split">
-    <div class="reveal">
-      <span class="eyebrow" style="color:#e9c46a">El Niño 2026 · live snapshot</span>
-      <h2 style="color:#fff">A very strong El Niño is building</h2>
-      <p>NOAA's Climate Prediction Center (10 Sept 2026) has an <b>El Niño Advisory</b> in force: Niño-3.4 is about <b>+1.8 °C</b>, with a <b>greater than 90% chance of a very strong event</b>. KMD expects <b>above-average October–December rains</b> over about 80% of Kenya. Rains should reach Garissa in the <b>2nd–3rd week of October</b>. The government has named Garissa the <b>highest-risk county</b>, with about <b>89,000 households</b> projected to be affected.</p>
-      <p class="muted small">Live chart: next 10 days of rainfall at Garissa Town, European (ECMWF IFS) vs American (NOAA GFS) models, via the Open-Meteo open API.</p>
-      <div class="btns"><a class="btn primary" href="elnino.html">Open El Niño Watch →</a><button class="btn ghost" onclick="NBSOSChat.open('Give me today\'s El Niño briefing for Garissa')">🤖 Ask for a briefing</button></div>
-    </div>
-    <div class="card reveal" style="background:#102a35"><canvas id="miniFx" height="230"></canvas><div class="small muted" id="miniFxNote">Loading live forecast…</div></div>
-  </div>
-</section>
+    <!-- CORE PORTAL CAPABILITIES -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 style="margin-block-end:0.25rem;">Tools Built for Garissa Communities &amp; Planners</h2>
+        <span class="so-text" style="margin-block-end:1.5rem;">Qalabka loogu talagalay Bulshada iyo Qorsheeyayaasha Garissa</span>
 
-<section class="section">
-  <div class="wrap">
-    <div class="center reveal"><span class="eyebrow">NBS families for Garissa</span><h2>Six families of solutions that suit a hot, dry county with sudden floods</h2><p class="lead">Drawn from the World Bank <i>Catalogue of Nature-Based Solutions for Urban Resilience</i> (2021) and the UTU guide to NBS families. These are proposed for discussion at the inception meeting, in line with UTU's request for 4–6 families.</p></div>
-    <div class="grid g3" style="margin-top:26px">
-      <div class="card img reveal"><img src="assets/img/ai_flooded_lagha_warning.jpg" alt="AI illustration of lagha flash flood" data-gen-key="nbs_detention"><span class="badge-ai">AI illustration</span><div class="body"><span class="tag" style="--c:#1d6fb8">Detention & retention ponds</span><h3>Hafirs & detention basins</h3><p class="small">Catch the flood peak upstream of Garissa Town, Dadaab and the market centres, then release it slowly or let it soak into the ground.</p></div></div>
-      <div class="card img reveal"><img src="assets/img/field_waterlogged_farm.jpg" alt="Waterlogged farm (field photo)"><span class="badge-ai badge-field">Field photo</span><div class="body"><span class="tag" style="--c:#0e9aa7">Inland wetlands / bioretention</span><h3>Water pans & sand dams</h3><p class="small">Store lagha runoff in the sand and in pans. This refills aquifers and gives livestock water in the dry season.</p></div></div>
-      <div class="card img reveal"><img src="assets/img/field_bridge_aerial.jpg" alt="Aerial view of Tana River at Garissa"><span class="badge-ai badge-field">Field photo</span><div class="body"><span class="tag" style="--c:#2a9d8f">River & stream renaturation</span><h3>Tana riparian restoration</h3><p class="small">Indigenous riparian forest at least 30 m wide, with bamboo, vetiver and live fascines at the breach points mapped by the Kenya Red Cross (KRCS/ICHA) drone surveys.</p></div></div>
-      <div class="card img reveal"><img src="assets/img/ai_thriving_farm.jpg" alt="AI illustration of thriving farm" data-gen-key="nbs_farming"><span class="badge-ai">AI illustration</span><div class="body"><span class="tag" style="--c:#e9a23b">Urban & peri-urban farming</span><h3>Spate irrigation & Zai pits</h3><p class="small">Spread lagha floods across fodder and crop plots using earth bunds, half-moons and Zai pits.</p></div></div>
-      <div class="card img reveal"><img src="assets/img/field_banana_farm_recovery.jpg" alt="Banana farm recovering along the Tana"><span class="badge-ai badge-field">Field photo</span><div class="body"><span class="tag" style="--c:#52b788">Green corridors & urban forests</span><h3>Green lagha corridors in town</h3><p class="small">Keep the Garissa Town laghas open as tree-lined green corridors. They carry storm water, cool the streets and give people shade.</p></div></div>
-      <div class="card img reveal"><img src="assets/img/field_damaged_road_2.jpg" alt="Gully erosion damaging road"><span class="badge-ai badge-field">Field photo</span><div class="body"><span class="tag" style="--c:#8b3a1e">Terraces & slopes / land restoration</span><h3>Check dams & rangeland re-greening</h3><p class="small">Gully plugs, contour bunds, reseeding with native grasses, managing Prosopis, and grazing plans that keep reserves for the dry season.</p></div></div>
-    </div>
-  </div>
-</section>
+        <div class="grid-3">
+          <article class="card">
+            <h3>🗺️ Modern Interactive GIS Atlas</h3>
+            <p style="font-size:0.9rem;color:var(--muted);">Toggle all 21 final NBSOS raster overlays alongside checkbox layers for <strong>Schools (267)</strong>, <strong>Health Facilities (87)</strong>, <strong>Boreholes (190)</strong>, <strong>Water Pans (322)</strong>, repaired <strong>Buildings (6,769)</strong>, and <strong>Laghas</strong>.</p>
+            <span class="so-text">Khariidad casri ah oo leh dugsiyada, isbitaallada, ceelasha iyo aagagga daadadka.</span>
+            <div class="btn-row"><a class="btn btn-primary" href="map.html">Open GIS Atlas</a></div>
+          </article>
 
-<section class="section band">
-  <div class="wrap">
-    <div class="grid g3">
-      <div class="reveal"><span class="eyebrow">Explore</span><h2>Maps you can interrogate</h2><p>The dashboard has more than 30 layers: the county boundary, sub-counties, schools and health facilities with their survey attributes, water pans, boreholes, UNOSAT flood extents for 2023 and 2024, affected buildings, classified laghas, NBS sites and diversion channels, elevation, slope, land cover, population, and the Seven Forks to Garissa flow path.</p><a class="btn cool" href="map.html">Launch the map →</a></div>
-      <a class="card img reveal" href="map.html" style="color:inherit;text-decoration:none"><img src="assets/img/ai_nbsos_dashboard_concept.jpg" alt="Dashboard concept" data-gen-key="map_teaser"><span class="badge-ai">AI concept art</span><div class="body"><h3>Hybrid · Terrain · Dark · Light basemaps</h3><p class="small">Satellite hybrid, OpenTopoMap terrain, CARTO dark and light, plus ESA WorldCover land-cover tiles and Esri relief.</p></div></a>
-      <a class="card img reveal" href="gallery.html" style="color:inherit;text-decoration:none"><img src="assets/img/kmd_weekly_rainfall_march2026.jpg" alt="KMD weekly rainfall map"><div class="body"><h3>Atlas of 40+ static maps</h3><p class="small">The earlier El Niño flood-risk series (40 maps) and the field photo archive, all in one place.</p></div></a>
-    </div>
-  </div>
-</section>
+          <article class="card">
+            <h3>🌳 Where to Plant Trees in Town</h3>
+            <p style="font-size:0.9rem;color:var(--muted);">Actionable coordinates for our <strong>Top 12 Tree-Planting Zones</strong>, nearest borehole for irrigation, native Somali species (<em>Qudhac, Geed Hindi, Raqay, Gob, Moringa</em>), zai-pit protocol, and downloadable PDF action plan.</p>
+            <span class="so-text">Tilmaamaha goobaha dhir-beerista iyo noocyada geedaha u adkaysta abaarta.</span>
+            <div class="btn-row"><a class="btn btn-green" href="tree-planting.html">Open Tree Guide</a></div>
+          </article>
 
-<section class="section">
-  <div class="wrap">
-    <div class="center reveal"><span class="eyebrow">Who benefits</span><h2>Community benefits at a glance</h2></div>
-    <div class="grid g4" style="margin-top:24px">
-      <div class="card accent reveal" style="--c:#e63946"><div class="ico">🏠</div><h3>Safer homes</h3><p class="small">Detention basins upstream of town catch flash floods before they reach the areas where UNOSAT mapped 1,000–3,600 affected buildings.</p></div>
-      <div class="card accent reveal" style="--c:#0e9aa7"><div class="ico">💧</div><h3>Water closer to home</h3><p class="small">New pans and sand dams fill gaps more than 8 km from any existing pan, cutting the 10 km walk to water.</p></div>
-      <div class="card accent reveal" style="--c:#52b788"><div class="ico">🐪</div><h3>Healthier herds</h3><p class="small">Stored flood water and regreened rangeland shorten livestock treks. RVF early warning and vaccination follow the flood forecast.</p></div>
-      <div class="card accent reveal" style="--c:#e9a23b"><div class="ico">👩🏾‍🌾</div><h3>Jobs & farms</h3><p class="small">Cash-for-work to build pans and bunds, riverbank farms protected by riparian forest, and fodder grown with spate irrigation.</p></div>
-    </div>
-  </div>
-</section>
+          <article class="card">
+            <h3>📡 Early Warning &amp; Community Action</h3>
+            <p style="font-size:0.9rem;color:var(--muted);">Live Open-Meteo &amp; GloFAS river forecasts, Seven Forks dam travel-time watch, Google Earth Engine Sentinel-2 NDVI monitoring, and bilingual Green/Amber/Red preparedness triggers.</p>
+            <span class="so-text">Digniinta hore ee roobka, Webiga Tana iyo tallaabooyinka bulshada.</span>
+            <div class="btn-row"><a class="btn btn-outline" href="elnino.html">Early Warning Watch</a></div>
+          </article>
 
-<section class="section band">
-  <div class="wrap split">
-    <div class="reveal"><span class="eyebrow">Partners & process</span><h2>Built for the NBSOS inception meeting, 24 September 2026</h2>
-      <p>The County Government of Garissa (Resource Mobilisation & Partner Coordination; ICT & E-Government / KDSP II; Lands, Survey & Physical Planning) is working with the <b>University of Turku</b> (technical implementer), <b>World Bank GFDRR / GPNBS</b>, the <b>European Space Agency</b>, <b>UN agencies</b>, <b>NDMA</b> and the <b>Kenya Red Cross Society</b>. KRCS supplied ICHA drone footage of River Tana breach points. Physical Planning shared the Garissa Town Development Plan and KISIP settlement plans.</p>
-      <div class="partners"><span>County Government of Garissa</span><span>University of Turku</span><span>World Bank · GFDRR · GPNBS</span><span>European Space Agency</span><span>UN / UNEP</span><span>NDMA</span><span>Kenya Red Cross · ICHA</span><span>KMD</span><span>Garissa University</span></div>
-    </div>
-    <div class="card reveal"><h3>Countdown to inception</h3><div id="countdown" style="font-family:Fraunces,serif;font-size:2.2rem;font-weight:700">—</div><p class="small muted">Inception meeting & field mission, Garissa. Then Terms of Reference in weeks 1–2, analysis in weeks 2–5, and results and feedback in weeks 5–6.</p>
-      <div class="steps small"><div class="st"><div><b>Preparatory phase.</b> AOI, focal areas, local datasets and 4–6 NBS families. <span class="tag" style="--c:#2a9d8f">Done</span></div></div><div class="st"><div><b>Inception meeting.</b> Confirm the AOI, hazards and NBS families.</div></div><div class="st"><div><b>ToR & analysis.</b> Priority, suitability and benefit mapping.</div></div><div class="st"><div><b>Delivery.</b> Results, investment dialogue and follow-up with KDSP II, FLLoCA and partners.</div></div></div></div>
-  </div>
-</section>
+          <article class="card">
+            <h3>📊 Colorful Data Analysis &amp; Audit</h3>
+            <p style="font-size:0.9rem;color:var(--muted);">Compare all 6 Multi-Criteria Analysis scenarios, 25 benefit-modelling layers, CRS coordinate fixes, 928 buildings in the floodplain, and export publication PDFs or CSV data.</p>
+            <span class="so-text">Falanqaynta xogta kama dambaysta ah iyo warbixinnada PDF.</span>
+            <div class="btn-row"><a class="btn btn-outline" href="analytics.html">Open Analytics</a></div>
+          </article>
 
-<div id="site-footer"></div>
-<script src="js/common.js"></script>
-<script>
-(function(){
- const t=new Date('2026-09-24T08:00:00+03:00');const el=document.getElementById('countdown');
- const tick=()=>{const d=t-new Date();if(d<=0){el.textContent='Inception under way 🎉';return;}const h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4);el.textContent=`${Math.floor(h/24)} d ${h%24} h ${m} min`;};tick();setInterval(tick,30000);
- const u='https://api.open-meteo.com/v1/forecast?latitude=-0.4536&longitude=39.646&daily=precipitation_sum&models=ecmwf_ifs025,gfs_seamless&forecast_days=10&timezone=Africa%2FNairobi';
- fetch(u).then(r=>r.json()).then(d=>{const D=d.daily;const lab=D.time.map(x=>x.slice(5));
-   new Chart(document.getElementById('miniFx'),{type:'bar',data:{labels:lab,datasets:[{label:'ECMWF (European)',data:D.precipitation_sum_ecmwf_ifs025,backgroundColor:'#e9c46a'},{label:'GFS (American)',data:D.precipitation_sum_gfs_seamless,backgroundColor:'#0e9aa7'}]},
-   options:{plugins:{legend:{labels:{color:'#dfeaee'}}},scales:{x:{ticks:{color:'#9fb5bf'},grid:{color:'#1d3a47'}},y:{title:{display:true,text:'mm/day',color:'#9fb5bf'},ticks:{color:'#9fb5bf'},grid:{color:'#1d3a47'}}}}});
-   const s=a=>a.reduce((x,y)=>x+(y||0),0).toFixed(1);document.getElementById('miniFxNote').textContent=`10-day total at Garissa Town: ECMWF ${s(D.precipitation_sum_ecmwf_ifs025)} mm · GFS ${s(D.precipitation_sum_gfs_seamless)} mm · updated ${new Date().toLocaleString()}`;
- }).catch(()=>{document.getElementById('miniFxNote').textContent='Live forecast unavailable offline — connect to the internet to load ECMWF/GFS data.';});
-})();
-</script>
+          <article class="card">
+            <h3>🤖 Gemini Agentic AI Advisor</h3>
+            <p style="font-size:0.9rem;color:var(--muted);">Ask questions in English or Af-Soomaali using the floating advisor button. Grounded directly in Garissa's verified spatial datasets with automatic local Ollama fallback.</p>
+            <span class="so-text">Kaaliyaha caqliga leh ee Gemini oo ku hadla Ingiriisi iyo Af-Soomaali.</span>
+            <div class="btn-row"><button class="btn btn-outline" type="button" onclick="document.getElementById('garissa-agent-fab').click()">Launch AI Advisor</button></div>
+          </article>
+
+          <article class="card">
+            <h3>🛰️ QGIS, Google Earth Engine &amp; Colab</h3>
+            <p style="font-size:0.9rem;color:var(--muted);">One-click QGIS Python console script loading every urban &amp; catchment layer with official QML styles, live GEE <code>garissadrm</code> script, and an interactive Google Colab story notebook.</p>
+            <span class="so-text">Faylasha QGIS, Google Earth Engine iyo buugga Colab ee xog-baadhista.</span>
+            <div class="btn-row"><a class="btn btn-outline" href="open-science.html">Open Science Hub</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE GEE + EARLY WARNING SNAPSHOT -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card card-accent-water">
+            <h3 style="margin-block-end:0.4rem;">🛰️ Live Google Earth Engine Snapshot (<code>garissadrm</code>)</h3>
+            <p style="font-size:0.86rem;color:var(--muted);">Real-time Sentinel-2 NDVI &amp; CHIRPS 30-day rainfall over Garissa Urban AOI (91.6 km²) when running the Python FastAPI server.</p>
+            <div id="gee-live-box" class="callout" style="font-size:0.86rem;">Checking Google Earth Engine status...</div>
+          </div>
+          <div class="card card-accent-green">
+            <h3 style="margin-block-end:0.4rem;">📥 Instant Publication Downloads</h3>
+            <p style="font-size:0.86rem;color:var(--muted);">Shareable, print-ready County Government of Garissa reports with maps, verified coordinates, and Af-Soomaali summaries.</p>
+            <div class="btn-row" style="margin-block-start:0.8rem;">
+              <a class="btn btn-primary" href="assets/reports/Garissa_NBSOS_Final_Data_Analysis_Report.pdf" download>📄 Data Analysis Report (PDF)</a>
+              <a class="btn btn-green" href="assets/reports/Garissa_Town_Tree_Planting_Action_Plan.pdf" download>🌳 Tree-Planting Action Plan (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/common.js"></script>
+  <script>
+    fetch("/api/gee/summary").then(r => r.json()).then(d => {
+      const box = document.getElementById("gee-live-box");
+      if (d.status === "live") {
+        box.innerHTML = `<strong>🟢 Live GEE Connected (${d.project})</strong><br>
+          Sentinel-2 Scenes (90d): <strong>${d.sentinel2_scenes_90d}</strong> &nbsp;|&nbsp;
+          Mean NDVI: <strong>${d.mean_ndvi_90d ?? "N/A"}</strong> &nbsp;|&nbsp;
+          CHIRPS 30-Day Rain: <strong>${d.chirps_30d_rain_mm ?? "N/A"} mm</strong><br>
+          <span style="font-size:0.8rem;color:var(--muted);">${d.note}</span>`;
+      } else {
+        box.innerHTML = `<strong>🛰️ GEE Ready (Project: garissadrm)</strong><br>Start local FastAPI server (<code>python3 server.py</code>) for live GEE metrics, or run <a href="open-science.html">gee/garissa_nbsos_gee.js</a> in Google Earth Engine Code Editor.`;
+      }
+    }).catch(() => {
+      document.getElementById("gee-live-box").innerHTML = `<strong>🛰️ GEE Code Editor Script Included</strong><br>Open <a href="open-science.html">gee/garissa_nbsos_gee.js</a> (project <code>garissadrm</code>) or run <code>server.py</code> locally for live Sentinel-2 NDVI &amp; CHIRPS telemetry.`;
+    });
+  </script>
 </body>
 </html>

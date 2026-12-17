@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch{}</script>
+  <title>Where to Plant Trees in Garissa Town — County Government of Garissa NBSOS</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lang-bi">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero" style="padding-block:2.4rem;">
+      <div class="container">
+        <span class="eyebrow">🌳 Community Urban Greening &amp; Cooling Action Plan</span>
+        <h1>Where to Plant Trees in Garissa Town — &amp; How to Start</h1>
+        <span class="so-text" style="font-size:1.05rem;margin-block-end:0.6rem;">Xagee Geedo Laga Beeri Karaa Magaalada Garissa — &amp; Sida Loo Bilaabo</span>
+        <p class="hero-lead">
+          Using the final 10m NBSOS Heat Stress, Flood Priority, and Open Green Space layers—filtered against 6,769 building footprints—we identified <strong>12 ready-to-plant priority zones (90.93 ha)</strong> across Garissa Town targeting <strong>27,279 drought-tolerant native seedlings</strong>.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-green" href="assets/reports/Garissa_Town_Tree_Planting_Action_Plan.pdf" download>📄 Download Tree-Planting Action Plan (PDF)</a>
+          <a class="btn btn-outline" href="map.html">🗺️ Inspect in Full GIS Atlas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MAP + HOW TO START -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="align-items:start;">
+          <div class="card card-accent-green">
+            <h3>📍 Interactive Map: Top 12 Priority Tree-Planting Zones</h3>
+            <p style="font-size:0.84rem;color:var(--muted);">Click any numbered green zone to see exact GPS coordinates, seedling count, nearest borehole, and Prosopis check.</p>
+            <div id="tree-map" style="block-size:430px;border-radius:10px;border:1px solid var(--line);"></div>
+          </div>
+
+          <div class="card card-accent-gold">
+            <h3>🌱 How to Start: 5-Step Semi-Arid Planting Protocol</h3>
+            <span class="so-text" style="margin-block-end:0.75rem;">5-ta Tallaabo ee Dhir-Beerista Deegaanka Qallalan</span>
+            <ol style="padding-inline-start:1.2rem;display:grid;gap:0.65rem;font-size:0.9rem;">
+              <li><strong>Verify Land &amp; Clear Invasive Mathenge:</strong> Confirm site boundaries with Ward Administrators &amp; elders. In riparian zones (&gt;20% Prosopis risk), uproot <em>Prosopis juliflora</em> roots completely before planting native species.</li>
+              <li><strong>Dig Zai Pits &amp; Half-Moons (Demi-Lunes):</strong> Excavate 60×60×60 cm pits with crescent earth bunds facing upslope so every drop of Garissa rainfall infiltrates directly to the roots.</li>
+              <li><strong>Plant Right Before the Rains (March/April or October):</strong> Mix topsoil with goat manure &amp; organic mulch; plant 300 seedlings/ha in shade parks or 8–10m apart along Makhanu &amp; Riig road corridors.</li>
+              <li><strong>Goat-Proof Guards &amp; Borehole/Greywater Drip:</strong> Protect saplings with thorn-branch or mesh cages for 18 months. Zones within 1.2 km of a borehole can connect to gravity/drip watering; schools can reuse handwashing greywater.</li>
+              <li><strong>Community Stewardship (<em>Sadaqah Jariyah</em>):</strong> Assign each block to a local school eco-club, youth group, or mosque committee with quarterly survival tracking.</li>
+            </ol>
+            <div class="callout callout-green" style="margin-block-start:0.8rem;font-size:0.85rem;">
+              <strong>🇸🇴 Dhiirrigelin Bulsho:</strong> Beerista geed har leh oo dadka, shimbiraha iyo xooluhu ka faa'iidaystaan waa <em>Sadaqo Jaariyo</em> ah oo ajar joogto ah leh, isla markaana qaboojisa xaafadaha Garissa.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIES MATRIX -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Best Drought-Tolerant Native &amp; Fruit Trees for Garissa</h2>
+        <span class="so-text" style="margin-block-end:1.1rem;">Noocyada Geedaha u Adkaysta Kulaylka iyo Abaarta ee Garissa</span>
+        <div class="grid-3">
+          <article class="card"><strong>Acacia tortilis — <em>Qudhac / Abaq</em></strong><p style="font-size:0.86rem;color:var(--muted);">Ultra drought-tolerant umbrella shade tree; thrives in sandy Garissa soils; provides livestock fodder &amp; cooling parks.</p></article>
+          <article class="card"><strong>Azadirachta indica — <em>Geed Hindi (Neem)</em></strong><p style="font-size:0.86rem;color:var(--muted);">Proven across Garissa Town; dense evergreen canopy reduces ambient street temperatures by 2–4°C; ideal for schools &amp; roads.</p></article>
+          <article class="card"><strong>Tamarindus indica — <em>Raqay (Mkwaju)</em></strong><p style="font-size:0.86rem;color:var(--muted);">Long-lived community shade tree for mosques, open green spaces &amp; markets; yields high-value fruit.</p></article>
+          <article class="card"><strong>Ziziphus mauritiana — <em>Gob</em></strong><p style="font-size:0.86rem;color:var(--muted);">Hardy semi-arid fruit tree beloved in Somali communities; minimal water once established; ideal for urban farming.</p></article>
+          <article class="card"><strong>Moringa oleifera — <em>Moringa</em></strong><p style="font-size:0.86rem;color:var(--muted);">Fast-growing nutritional powerhouse for school gardens &amp; health facilities; tolerates heat and poor soils.</p></article>
+          <article class="card"><strong>Hyphaene compressa — <em>Baar (Doum Palm)</em></strong><p style="font-size:0.86rem;color:var(--muted);">Native River Tana stabilizer; ideal replacement after clearing invasive <em>Prosopis juliflora</em> along floodplains.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP 12 PRIORITY ZONES TABLE -->
+    <section class="section">
+      <div class="container">
+        <h2>Top 12 Verified Tree-Planting Zones in Garissa Town</h2>
+        <span class="so-text" style="margin-block-end:1rem;">12-ka Goobood ee Ugu Muhiimsan Dhir-Beerista Magaalada Garissa</span>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tz-cap">
+          <table class="data-table">
+            <caption id="tz-cap">Verified Coordinates, Area, Seedling Targets, Nearest Borehole &amp; Prosopis Status</caption>
+            <thead>
+              <tr>
+                <th>Zone</th>
+                <th>Sector &amp; NbS</th>
+                <th>GPS (Lat, Lon)</th>
+                <th>Area (ha)</th>
+                <th>Seedlings</th>
+                <th>Nearest School</th>
+                <th>Nearest Borehole</th>
+                <th>Prosopis Check</th>
+              </tr>
+            </thead>
+            <tbody id="tz-tbody"><tr><td colspan="8">Loading priority zones...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    (async function () {
+      const map = L.map("tree-map").setView([-0.445, 39.658], 13);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Esri | County Government of Garissa",
+      }).addTo(map);
+
+      const [tzGj, zones, urb] = await Promise.all([
+        fetch("data/tree_planting_zones.geojson").then(r => r.json()),
+        fetch("data/tree_planting_zones.json").then(r => r.json()),
+        fetch("data/urban_boundary.geojson").then(r => r.json()),
+      ]);
+      L.geoJSON(urb, { style: { color: "#C99738", weight: 2, fill: false, dashArray: "5 4" } }).addTo(map);
+      const layer = L.geoJSON(tzGj, {
+        style: { color: "#C99738", weight: 2, fillColor: "#20d754", fillOpacity: 0.45 },
+        onEachFeature: (f, l) => {
+          const p = f.properties;
+          l.bindTooltip(`Z${p.rank}`, { permanent: true, direction: "center" });
+          l.bindPopup(`<strong>🌳 ${p.name}</strong><br>Area: ${p.plantable_ha} ha | Seedlings: ${p.target_seedlings.toLocaleString()}<br>GPS: ${p.lat}, ${p.lon}<br>Water: ${p.water_strategy}<br>Species: <i>${p.recommended_species}</i>`);
+        },
+      }).addTo(map);
+      map.fitBounds(layer.getBounds().pad(0.15));
+
+      document.getElementById("tz-tbody").innerHTML = zones.map(z => `
+        <tr>
+          <th>${z.zone_id}</th>
+          <td data-label="Sector">${z.sector}<br><small style="color:var(--muted);">${z.dominant_nbs}</small></td>
+          <td data-label="GPS"><code>${z.lat}, ${z.lon}</code></td>
+          <td data-label="Area">${z.plantable_ha}</td>
+          <td data-label="Seedlings"><strong>${z.target_seedlings.toLocaleString()}</strong></td>
+          <td data-label="Nearest School">${z.nearest_school}</td>
+          <td data-label="Nearest Borehole">${z.nearest_borehole}</td>
+          <td data-label="Prosopis">${z.prosopis_risk_pct >= 20 ? `<span class="badge badge-high">${z.prosopis_risk_pct}% — Clear First</span>` : `<span class="badge badge-green">Low Risk</span>`}</td>
+        </tr>`).join("");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch{}</script>
+  <title>Final Data Analysis &amp; Ground-Truthing — County Government of Garissa NBSOS</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lang-bi">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero" style="padding-block:2.4rem;">
+      <div class="container">
+        <span class="eyebrow">📊 Final December 2026 Spatial Analytics &amp; Ground-Truthing</span>
+        <h1>Garissa NBSOS Data Analysis &amp; Spatial Intelligence</h1>
+        <span class="so-text" style="font-size:1.02rem;margin-block-end:0.6rem;">Falanqaynta Xogta Kama Dambaysta ah iyo Hubinta Dhulka ee Garissa</span>
+        <p class="hero-lead">
+          Every chart and table below is computed directly from the 63 final 10m/30m Urban &amp; Catchment GeoTIFFs and repaired EPSG:32737 shapefiles, cross-checked against Garissa's schools, health facilities, boreholes, and River Tana buffers.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="assets/reports/Garissa_NBSOS_Final_Data_Analysis_Report.pdf" download>📄 Download Full Analysis PDF</a>
+          <a class="btn btn-green" href="assets/reports/Garissa_Town_Tree_Planting_Action_Plan.pdf" download>🌳 Download Tree-Planting PDF</a>
+          <a class="btn btn-outline" href="data/final_nbsos_stats.json" download>⬇️ Export Raw Stats (JSON)</a>
+          <button class="btn btn-outline" id="export-csv-btn" type="button">⬇️ Export Tree Zones (CSV)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS ROW -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card card-accent-rust">
+            <h3>1. All 6 Multi-Criteria Analysis (MCA) Scenarios</h3>
+            <p style="font-size:0.84rem;color:var(--muted);">Comparing optimal NbS family allocation across 1,032.8 ha of urban creation opportunity under six planning weights.</p>
+            <div style="position:relative;block-size:320px;"><canvas id="mcaChart"></canvas></div>
+          </div>
+          <div class="card card-accent-green">
+            <h3>2. High-Benefit Footprint by NbS Family (5 Hazards)</h3>
+            <p style="font-size:0.84rem;color:var(--muted);">Hectares achieving <strong>High Benefit (&gt;75th quantile)</strong> across Flood, Heat, Biodiversity, Health/Rec, and Erosion.</p>
+            <div style="position:relative;block-size:320px;"><canvas id="benefitChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALGORITHMIC GROUND-TRUTHING AUDIT -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 style="margin-block-end:0.25rem;">Algorithmic Ground-Truthing &amp; Ecological Safeguards</h2>
+        <span class="so-text" style="margin-block-end:1.3rem;">Hubinta Xogta Dayax-gacmeedka iyo Daryeelka Deegaanka (Prosopis / Mathenge)</span>
+
+        <div class="grid-4" style="margin-block-end:1.5rem;">
+          <article class="card card-accent-rust">
+            <div class="kpi-val">6,769</div>
+            <div class="kpi-label">Urban Buildings CRS Fixed</div>
+            <div class="kpi-sub">Assigned missing EPSG:32737; <strong>928 (13.7%)</strong> sit in the 1,500-yr floodplain.</div>
+          </article>
+          <article class="card card-accent-gold">
+            <div class="kpi-val" style="color:var(--bio);">66.02 ha</div>
+            <div class="kpi-label">Prosopis (Mathenge) Risk</div>
+            <div class="kpi-sub"><strong>51.3%</strong> of urban protection pixels lie &lt;500m from Tana/waterways &amp; need botanical field checks.</div>
+          </article>
+          <article class="card card-accent-green">
+            <div class="kpi-val green">2.39 ha</div>
+            <div class="kpi-label">Built-Up Conflict Filtered</div>
+            <div class="kpi-sub">Only 0.23% of creation pixels overlapped buildings — automatically excluded from tree zones.</div>
+          </article>
+          <article class="card card-accent-water">
+            <div class="kpi-val water">17,772 ha</div>
+            <div class="kpi-label">Catchment River Renaturation</div>
+            <div class="kpi-sub">Extensive seasonal lagha restoration opportunities across the 9,822 km² catchment.</div>
+          </article>
+        </div>
+
+        <div class="callout" style="margin-block-end:1.5rem;">
+          <strong>🌿 Why Prosopis juliflora (Mathenge / Geed-yuhuud) Ground-Truthing Matters:</strong>
+          Optical satellite vegetation indices (NDVI/EVI) along River Tana register dense invasive Mathenge thickets as "healthy green cover" (Protection Opportunities). In reality, Mathenge chokes native riparian woodland, blocks floodways, and depletes groundwater. County GIS field teams must verify these 66.02 ha and replace Mathenge with native <em>Acacia elatior</em>, <em>Ficus sycomorus</em>, and <em>Hyphaene compressa</em> (Doum Palm / Baar).
+          <span class="so-text">Dayax-gacmeedku wuxuu geedka qalaad ee Mathenge u aqoonsadaa kayn caafimaad qabta; waa in goobta lagu hubiyaa laguna beddelaa geedaha asalka ah ee Webiga Tana.</span>
+        </div>
+
+        <!-- INSTITUTIONAL EXPOSURE TABLE -->
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="inst-cap">
+          <table class="data-table">
+            <caption id="inst-cap">Garissa Urban Schools &amp; Health Facilities — Ground-Truthed Hazard &amp; NbS Priority</caption>
+            <thead>
+              <tr>
+                <th>Facility Name</th>
+                <th>Type</th>
+                <th>Heat Priority</th>
+                <th>Flood Priority</th>
+                <th>1,500-yr Floodplain</th>
+                <th>Nearest Borehole</th>
+                <th>Recommended NbS</th>
+              </tr>
+            </thead>
+            <tbody id="inst-tbody">
+              <tr><td colspan="7">Loading institutional audit...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="vendor/chartjs/chart.umd.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    (async function () {
+      const [stats, audit, zones] = await Promise.all([
+        fetch("data/final_nbsos_stats.json").then(r => r.json()),
+        fetch("data/groundtruthing_audit.json").then(r => r.json()),
+        fetch("data/tree_planting_zones.json").then(r => r.json()),
+      ]);
+
+      // 1. MCA 6-Scenario Stacked Bar
+      const scOrder = [
+        ["Flood-Heavy", "flood_heavy"],
+        ["Heat-Heavy", "heat_heavy"],
+        ["Equal-Weight", "equal_weight"],
+        ["Biodiversity", "biodiversity_heavy"],
+        ["Erosion-Heavy", "erosion_heavy"],
+        ["Health & Rec", "health_rec_heavy"],
+      ];
+      const fams = [
+        ["Open Green Spaces", 13, "#1E5631"],
+        ["Bioretention Areas", 10, "#C241B8"],
+        ["River Renaturation", 14, "#E67E22"],
+        ["Green Corridors", 11, "#2E8B57"],
+        ["Urban Farming", 16, "#8C2D0D"],
+      ];
+      new Chart(document.getElementById("mcaChart"), {
+        type: "bar",
+        data: {
+          labels: scOrder.map(s => s[0]),
+          datasets: fams.map(([label, code, color]) => ({
+            label,
+            backgroundColor: color,
+            data: scOrder.map(([, key]) => {
+              const found = (stats.mca_scenarios[key]?.classes || []).find(c => c.code === code);
+              return found ? found.hectares : 0;
+            }),
+          })),
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: "y",
+          scales: { x: { stacked: true, title: { display: true, text: "Hectares (ha)" } }, y: { stacked: true } },
+          plugins: { legend: { position: "bottom" } },
+        },
+      });
+
+      // 2. High-Benefit Matrix Grouped Bar
+      const bKeys = ["Flooding", "Heat", "Biodiversity", "Health", "Erosion"];
+      const bColors = ["#1E5631", "#C241B8", "#E67E22", "#2E8B57", "#8C2D0D"];
+      const famNames = Object.keys(stats.benefit_matrix);
+      new Chart(document.getElementById("benefitChart"), {
+        type: "bar",
+        data: {
+          labels: bKeys,
+          datasets: famNames.map((fn, i) => ({
+            label: fn,
+            backgroundColor: bColors[i % bColors.length],
+            data: bKeys.map(bk => stats.benefit_matrix[fn]?.[bk]?.high_ha || 0),
+          })),
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { title: { display: true, text: "High-Benefit Area (ha)" } } },
+          plugins: { legend: { position: "bottom" } },
+        },
+      });
+
+      // 3. Populate Institutional Audit Table
+      const combined = [
+        ...(audit.top_schools || []).slice(0, 10),
+        ...(audit.top_health || []).slice(0, 6),
+      ];
+      document.getElementById("inst-tbody").innerHTML = combined.map(r => `
+        <tr>
+          <th>${r.name}</th>
+          <td data-label="Type">${r.kind === "school" ? "🏫 School" : "🏥 Health"}</td>
+          <td data-label="Heat Priority"><span class="badge ${(r.heat_priority || 0) >= 4 ? "badge-high" : "badge-gold"}">${r.heat_label}</span></td>
+          <td data-label="Flood Priority"><span class="badge ${(r.flood_priority || 0) >= 4 ? "badge-high" : "badge-water"}">${r.flood_label}</span></td>
+          <td data-label="Floodplain">${r.in_1500yr_floodplain ? '<span class="badge badge-high">Inside Floodplain</span>' : "Outside"}</td>
+          <td data-label="Nearest Borehole">${r.nearest_borehole_m} m</td>
+          <td data-label="Recommended NbS">${r.optimal_nbs}</td>
+        </tr>`).join("");
+
+      // 4. CSV Download for Tree Zones
+      document.getElementById("export-csv-btn").addEventListener("click", () => {
+        const cols = ["zone_id", "name", "lat", "lon", "plantable_ha", "target_seedlings", "priority_score", "dominant_nbs", "nearest_school", "nearest_borehole", "prosopis_risk_pct"];
+        const lines = [cols.join(",")].concat(zones.map(z => cols.map(c => `"${String(z[c] ?? "").replace(/"/g, '""')}"`).join(",")));
+        const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "garissa_town_tree_planting_zones.csv";
+        a.click();
+      });
+    })();
+  </script>
+</body>
+</html>

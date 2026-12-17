@@ -1,74 +1,58 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flood Analytics · Garissa NBSOS</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="css/style.css">
-<script src="vendor/chartjs/chart.umd.js"></script>
-</head><body>
-<div id="site-header"></div>
-<section class="page-hero"><div class="bgimg" style="background-image:url(assets/img/field_submerged_crops.jpg)"></div><img class="crest" src="assets/img/garissa_logo.png" alt="">
- <div class="wrap"><span class="eyebrow" style="color:#e9c46a">Evidence base · UNOSAT · SRTM · county surveys</span><h1>Flood analytics: what the satellites saw</h1>
- <p class="lead">Satellite flood maps from the 2023 El Niño and the 2024 long rains, laid over the county's schools, clinics, water points, laghas and population. This is the evidence behind every site in the NBS plan.</p></div></section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch{}</script>
+  <title>Fluvial &amp; Pluvial Flood Analysis — County Government of Garissa</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lang-bi">
+  <div id="site-header"></div>
+  <main>
+    <section class="hero" style="padding-block:2.4rem;">
+      <div class="container">
+        <span class="eyebrow">🌊 Dual-Scale Flood Risk Intelligence</span>
+        <h1>Pluvial, Lagha &amp; River Tana Fluvial Flood Analysis</h1>
+        <span class="so-text" style="font-size:1.05rem;">Falanqaynta Daadadka Roobka, Toggagga iyo Webiga Tana</span>
+        <p class="hero-lead">
+          Garissa faces a compound flood threat: localized <strong>pluvial runoff</strong> across northeastern urban corridors and devastating <strong>fluvial overflow</strong> from the Tana River and upstream catchment (9,822 km²).
+        </p>
+      </div>
+    </section>
 
-<section class="section tight"><div class="wrap grid g4" id="k"></div></section>
-
-<section class="section tight"><div class="wrap">
- <h2>UNOSAT / UNITAR flood analyses used</h2>
- <div class="table-wrap"><table class="data sortable" id="ft"><thead><tr><th>Dataset</th><th>Date</th><th>Total mapped (ha)</th><th>Inside Garissa County (ha)</th><th>Population exposed (WorldPop, county part)</th><th>Map</th></tr></thead><tbody></tbody></table></div>
- <p class="notice" style="margin-top:8px">Source: UNOSAT/UNITAR analyses FL20231124KEN and FL20240426KEN (HDX). The <b>latest UNOSAT mapping of Garissa Town is PlanetScope, 5 May 2024</b>. WorldPop 2019 (u16) undercounts dispersed rural people, so treat these as minimum figures. Much of the Tana floodplain water lies on the Tana River County bank (Madogo), which is why the "inside county" area is smaller than the total.</p>
-</div></section>
-
-<section class="section band"><div class="wrap grid g2">
- <div class="card"><h3>Facility flood exposure</h3><canvas id="cExp" height="240"></canvas><p class="small muted">Very High = inside a UNOSAT 2023 or 2024 flood extent. High = within 2 km of the Tana, or within 0.5 km of a High or Very High hazard lagha. Moderate = within 5 km of the Tana or 1.5 km of any lagha.</p></div>
- <div class="card"><h3>Laghas by class and hazard (km)</h3><canvas id="cLag" height="240"></canvas></div>
-</div></section>
-
-<section class="section"><div class="wrap">
- <h2>Sub-county profile</h2>
- <div class="table-wrap"><table class="data sortable" id="st"><thead><tr><th>Sub-county</th><th>Area km²</th><th>Flooded Nov 2023 (km²)</th><th>% flooded</th><th>Laghas (km)</th><th>Very-high-hazard laghas (km)</th><th>Schools</th><th>Health</th><th>Water pans</th><th>Boreholes</th><th>Elevation (m)</th></tr></thead><tbody></tbody></table></div>
- <div class="grid g2" style="margin-top:18px"><div class="card"><canvas id="cSub" height="230"></canvas></div><div class="card"><canvas id="cLulc" height="230"></canvas></div></div>
-</div></section>
-
-<section class="section band"><div class="wrap">
- <h2>Schools & health facilities at Very High / High exposure</h2>
- <p class="muted">From the county School and Health-Care-Facility WASH surveys. Use this list to prioritise flood-proof toilets, raised water storage, evacuation planning and school safety.</p>
- <div class="toolbar"><input class="input" id="q" placeholder="Filter…"><span class="small muted" id="n"></span></div>
- <div class="table-wrap" style="max-height:540px"><table class="data sortable" id="fac"><thead><tr><th>Type</th><th>Name</th><th>Sub-county</th><th>Exposure</th><th>Dist. to Tana (km)</th><th>Nearest lagha (km)</th><th>Flooded 2023</th><th>Reported flood effects</th><th>WASH needs</th><th>Map</th></tr></thead><tbody></tbody></table></div>
-</div></section>
-
-<section class="section"><div class="wrap">
- <div class="center"><span class="eyebrow">Ground truth</span><h2>What the numbers look like on the ground</h2></div>
- <div class="gallery" style="margin-top:20px">
-  <figure><img src="assets/img/field_livestock_losses_flood.jpg" alt="Livestock carcasses in floodwater, Garissa"><figcaption>Livestock losses in floodwater. Floods also bring RVF risk.</figcaption></figure>
-  <figure><img src="assets/img/field_damaged_road_3.jpg" alt="Flood-damaged road embankment"><figcaption>Road embankment washed out next to a flooded lagha.</figcaption></figure>
-  <figure><img src="assets/img/field_flooded_bananas.jpg" alt="Flooded banana farm along the Tana"><figcaption>Riverine banana farms flooded along the Tana.</figcaption></figure>
-  <figure><img src="assets/img/field_river_gauge.jpg" alt="River gauge showing high water level"><figcaption>River gauge reading during the flood peak.</figcaption></figure>
-  <figure><img src="assets/img/field_newspaper_floods.jpg" alt="Newspaper: thousands displaced in Garissa and Tana River"><figcaption>Press: "Thousands displaced in Garissa, Tana River as heavy rainfall wreaks havoc".</figcaption></figure>
-  <figure><img src="assets/img/field_tana_bridge_2.jpg" alt="Tana River at Garissa bridge in flood"><figcaption>The Tana in flood at the Garissa bridge.</figcaption></figure>
- </div>
-</div></section>
-<div id="site-footer"></div>
-<script src="js/common.js"></script>
-<script>
-(async()=>{
- const st=await fetch('data/stats.json').then(r=>r.json());const fmt=NBSOS.fmt;const s=st.structures,f=st.floods,e=st.exposure;
- document.getElementById('k').innerHTML=[['#7209b7',f.flood_2023_viirs.area_in_county_ha,'ha flooded in county, Nov 2023 (VIIRS)'],['#ff006e',s.garissa_city_2023_affected+s.dadaab_2023_affected,'potentially affected structures, Nov 2023 (Garissa City + Dadaab)'],['#fb5607',s.garissa_town_2024_affected,'flood-affected structures, Garissa Town, 5 May 2024'],['#b5172a',e.schools['Very High']+e.schools['High'],'schools at High / Very High exposure (of '+e.schools.total+')']]
-  .map(([c,v,l])=>`<div class="kpi" style="--c:${c}"><div class="v" data-count="${v}">${fmt(v)}</div><div class="l">${l}</div></div>`).join('');
- const lk={flood_2024_town:'f24town',flood_2024_tana:'f24tana',flood_2024_viirs:'f24viirs',flood_2023_town:'f23town',flood_2023_dadaab:'f23dadaab',flood_2023_viirs:'f23viirs'};
- document.querySelector('#ft tbody').innerHTML=Object.entries(f).map(([k,v])=>`<tr><td>${v.label}</td><td>${v.date}</td><td data-v="${v.area_ha}">${fmt(v.area_ha)}</td><td data-v="${v.area_in_county_ha}">${fmt(v.area_in_county_ha)}</td><td data-v="${v.pop_exposed}">${fmt(v.pop_exposed)}</td><td><a href="map.html?layers=county,subcounties,tana,${lk[k]}&basemap=hybrid">🗺</a></td></tr>`).join('');
- const lv=['Very High','High','Moderate','Low'],col=['#b5172a','#e76f51','#e9a23b','#2a9d8f'];
- new Chart(cExp,{type:'bar',data:{labels:['Schools','Health facilities','Water pans','Boreholes'],datasets:lv.map((l,i)=>({label:l,data:['schools','health','water_pans','boreholes'].map(k=>e[k][l]||0),backgroundColor:col[i]}))},options:{scales:{x:{stacked:true},y:{stacked:true}},plugins:{legend:{position:'bottom'}}}});
- const L=st.laghas;new Chart(cLag,{type:'bar',data:{labels:Object.keys(L.by_class_km).map(x=>x.split(' (')[0]),datasets:[{label:'km',data:Object.values(L.by_class_km),backgroundColor:['#7b2cbf','#e63946','#f77f00','#fcbf49']}]},options:{plugins:{legend:{display:false},title:{display:true,text:'By class · hazard: '+Object.entries(L.by_hazard_km).map(([k,v])=>k+' '+fmt(v)+' km').join(' · ')}}}});
- const S=st.subcounties;document.querySelector('#st tbody').innerHTML=S.map(p=>`<tr><td><span class="legend-dot" style="background:${p.color}"></span><b>${p.name}</b></td><td data-v="${p.area_km2}">${fmt(p.area_km2)}</td><td data-v="${p.flood2023_km2}">${fmt(p.flood2023_km2,1)}</td><td>${p.flood2023_pct}</td><td>${fmt(p.lagha_km)}</td><td>${fmt(p.lagha_vhigh_km)}</td><td>${p.schools}</td><td>${p.health}</td><td>${p.water_pans}</td><td>${p.boreholes}</td><td>${p.elev_min}–${p.elev_max}</td></tr>`).join('');
- NBSOS.makeSortable(document.getElementById('st'));
- new Chart(cSub,{type:'bar',data:{labels:S.map(p=>p.name),datasets:[{label:'Flooded Nov 2023 (km²)',data:S.map(p=>p.flood2023_km2),backgroundColor:'#4361ee'},{label:'Very-high-hazard laghas (km)',data:S.map(p=>p.lagha_vhigh_km),backgroundColor:'#b5172a'}]},options:{plugins:{legend:{position:'bottom'}}}});
- const lc=Object.entries(st.lulc2010).filter(([k,v])=>v.km2>0);new Chart(cLulc,{type:'doughnut',data:{labels:lc.map(([k,v])=>k+' '+v.pct+'%'),datasets:[{data:lc.map(([k,v])=>v.km2),backgroundColor:lc.map(([k,v])=>v.color)}]},options:{plugins:{title:{display:true,text:'Land cover 2010 (LUC2010), km²'},legend:{position:'right'}}}});
- const [sc,hf]=await Promise.all(['schools','health_facilities'].map(x=>fetch('data/'+x+'.geojson').then(r=>r.json())));
- const rows=[...sc.features.map(f=>['🏫 School',f]),...hf.features.map(f=>['✚ Health',f])].filter(([t,f])=>['Very High','High'].includes(f.properties.flood_exposure));
- const tb=document.querySelector('#fac tbody');
- function draw(){const q=document.getElementById('q').value.toLowerCase();const R=rows.filter(([t,f])=>!q||JSON.stringify(f.properties).toLowerCase().includes(q));
-  tb.innerHTML=R.map(([t,f])=>{const p=f.properties,c=f.geometry.coordinates;return `<tr><td>${t}</td><td><b>${p.name}</b></td><td>${p.subcounty||''}</td><td data-v="${p.flood_exposure==='Very High'?2:1}">${NBSOS.pill(p.flood_exposure)}</td><td>${p.dist_tana_km}</td><td>${p.nearest_lagha_km}</td><td>${p.flooded_2023?'Yes':'No'}</td><td class="small">${p.flood_effects||p.rain_effects||''}</td><td class="small">${p.wash_needs||p.waterborne_cases&&('Water-borne cases: '+p.waterborne_cases)||''}</td><td><a href="map.html?view=${c[1]},${c[0]},14&layers=county,tana,laghas,schools,health,f23viirs,f24town">🗺</a></td></tr>`}).join('');
-  document.getElementById('n').textContent=R.length+' facilities';}
- document.getElementById('q').oninput=draw;draw();
-})();
-</script>
-</body></html>
+    <section class="section">
+      <div class="container grid-3">
+        <article class="card card-accent-water">
+          <div class="kpi-val water">979.7 ha</div>
+          <div class="kpi-label">Floodplain Protection Zone</div>
+          <p style="font-size:0.86rem;color:var(--muted);">Natural forest, shrubland, grassland &amp; wetlands inside the 1,500-yr fluvial extent (western &amp; southern Garissa) acting as a natural sponge.</p>
+        </article>
+        <article class="card card-accent-rust">
+          <div class="kpi-val">928</div>
+          <div class="kpi-label">Urban Buildings in Floodplain</div>
+          <p style="font-size:0.86rem;color:var(--muted);">13.7% of Garissa Town's 6,769 audited buildings (EPSG:32737 fixed) intersect the 1,500-yr fluvial flood zone, alongside 3 schools &amp; 2 health facilities.</p>
+        </article>
+        <article class="card card-accent-green">
+          <div class="kpi-val green">257.9 ha</div>
+          <div class="kpi-label">Flood-Heavy Bioretention</div>
+          <p style="font-size:0.86rem;color:var(--muted);">Under the 80% flood-weight MCA scenario, Bioretention Areas (25.0%) + Open Green Spaces (58.8%) + Lagha Renaturation (12.0%) cut urban runoff.</p>
+        </article>
+      </div>
+      <div class="container" style="margin-block-start:1.5rem;">
+        <div class="btn-row">
+          <a class="btn btn-primary" href="map.html">🗺️ View Floodplain &amp; 2024 Floods on GIS Atlas</a>
+          <a class="btn btn-outline" href="elnino.html">📡 Check Live Rainfall &amp; River Watch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/common.js"></script>
+</body>
+</html>

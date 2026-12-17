@@ -1,106 +1,265 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Map Dashboard · Garissa NBSOS</title>
-<link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css"><link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
-<link rel="stylesheet" href="css/style.css">
-<style>
- body{overflow:hidden}
- .mapshell{display:grid;grid-template-columns:360px 1fr;height:calc(100vh - var(--hdrh,100px))}
- .side{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:14px 14px 90px}
- #map{height:100%;background:#0b1f2a}
- .side h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
- .side h3::after{content:"";flex:1;height:1px;background:var(--line)}
- .lyr{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;font-size:.86rem;cursor:pointer}
- .lyr:hover{background:color-mix(in srgb,var(--teal) 8%,transparent)}
- .lyr input{accent-color:var(--teal);width:16px;height:16px}
- .lyr .sw{width:18px;height:12px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.15)}
- .lyr .sw.line{height:4px;border:0}
- .lyr .n{margin-left:auto;font-size:.72rem;color:var(--muted);font-weight:700}
- .lyr .dl{font-size:.72rem;opacity:.6}
- .basemaps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
- .basemaps button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}
- .basemaps button.on{background:var(--grad-cool);color:#fff;border-color:transparent}
- .opac{width:100%;accent-color:var(--brand2)}
- .maptop{position:absolute;z-index:800;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(11,31,42,.85);padding:6px;border-radius:14px;backdrop-filter:blur(6px)}
- .maptop button{border:0;background:transparent;color:#dbe9ee;font:inherit;font-weight:700;font-size:.8rem;padding:7px 12px;border-radius:10px;cursor:pointer}
- .maptop button.on{background:#e9c46a;color:#0b1f2a}
- .mapwrap{position:relative}
- .infobox{position:absolute;z-index:800;right:12px;top:64px;width:320px;max-height:calc(100% - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;display:none}
- .infobox.show{display:block}
- .infobox .x{float:right;border:0;background:transparent;font-size:1.2rem;cursor:pointer;color:var(--muted)}
- .legendbox{position:absolute;z-index:800;left:12px;bottom:26px;max-width:300px;max-height:40%;overflow:auto;background:rgba(255,255,255,.94);color:#15212b;border-radius:14px;padding:10px 12px;font-size:.76rem;box-shadow:var(--shadow)}
- :root[data-theme=dark] .legendbox{background:rgba(16,29,38,.94);color:#e6f0f3}
- .legendbox.min>*:not(:first-child){display:none}
- .legendbox>div:first-child{cursor:pointer}
- .legendbox b{display:block;margin:6px 0 3px;font-size:.78rem}
- .legendbox .row{display:flex;align-items:center;gap:6px;margin:2px 0}
- .coords{position:absolute;z-index:800;right:12px;bottom:26px;background:rgba(11,31,42,.85);color:#dbe9ee;font-size:.72rem;padding:5px 9px;border-radius:8px;font-family:ui-monospace,monospace}
- .leaflet-popup-content{font-size:.84rem;min-width:240px;max-width:320px}
- .leaflet-popup-content h4{margin:0 0 6px;font-size:1rem}
- .leaflet-popup-content table{width:100%;border-collapse:collapse}
- .leaflet-popup-content td{padding:3px 4px;border-top:1px solid #eee;vertical-align:top}
- .leaflet-popup-content td:first-child{color:#6b7884;white-space:nowrap}
- .ico-pin{border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;color:#fff;font-size:13px}
- .ico-nbs{border-radius:10px;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);display:grid;place-items:center;font-size:15px}
- .lbl{background:transparent;border:0;box-shadow:none;color:#fff;font-weight:800;font-size:12px;text-shadow:0 0 4px #000,0 0 8px #000;white-space:nowrap}
- .lbl.dam{color:#f0d9ff}
- .flowanim{stroke-dasharray:10 14;animation:flow 1.2s linear infinite}
- .flowanim.slow{animation-duration:2.4s}
- @keyframes flow{to{stroke-dashoffset:-24}}
- .glow{filter:drop-shadow(0 0 6px rgba(233,196,106,.9))}
- .sim{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
- .sim label{font-size:.78rem;font-weight:700;display:flex;justify-content:space-between}
- .sim input[type=range]{width:100%;accent-color:var(--brand2)}
- .simout{font-size:.8rem;margin-top:8px}
- .sidebtn{position:absolute;z-index:900;left:10px;top:12px;display:none}
- @media(max-width:900px){.mapshell{grid-template-columns:1fr}.side{position:absolute;z-index:950;width:88vw;height:calc(100vh - var(--hdrh,100px));transform:translateX(-100%);transition:.3s}.side.open{transform:none}.sidebtn{display:block}.infobox{width:calc(100% - 24px)}}
- .searchres{position:relative}
- .searchres ul{position:absolute;z-index:5;left:0;right:0;top:2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;list-style:none;margin:0;padding:4px;max-height:240px;overflow:auto;box-shadow:var(--shadow)}
- .searchres li{padding:6px 8px;border-radius:6px;cursor:pointer;font-size:.82rem}.searchres li:hover{background:color-mix(in srgb,var(--teal) 12%,transparent)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch{}</script>
+  <title>Interactive GIS Atlas — County Government of Garissa NBSOS</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .gis-shell {
+      display: grid;
+      grid-template-columns: 335px 1fr;
+      block-size: calc(100dvh - 6.8rem);
+      min-block-size: 560px;
+      position: relative;
+      border-block-end: 2px solid var(--gold);
+    }
+    .gis-sidebar {
+      background: var(--panel);
+      border-inline-end: 1px solid var(--line);
+      overflow-y: auto;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      z-index: 500;
+    }
+    .gis-map-wrap { position: relative; inline-size: 100%; block-size: 100%; }
+    #map { inline-size: 100%; block-size: 100%; background: #0c1915; }
+    .layer-group {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .layer-group summary {
+      padding: 0.6rem 0.75rem;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      background: var(--bg2);
+      color: var(--brand);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .layer-group summary::after { content: "▾"; font-size: 0.8rem; }
+    .layer-group[open] summary::after { content: "▴"; }
+    .layer-list {
+      padding: 0.5rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .layer-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .layer-item input { accent-color: var(--brand); inline-size: 16px; block-size: 16px; flex-shrink: 0; }
+    .swatch {
+      inline-size: 12px; block-size: 12px; border-radius: 3px; flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,0.25);
+    }
+    .gis-toolbar {
+      position: absolute;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      inset-inline-end: 0.75rem;
+      z-index: 450;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      pointer-events: none;
+    }
+    .gis-toolbar > * { pointer-events: auto; }
+    .map-pill {
+      background: color-mix(in srgb, var(--panel) 94%, transparent);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 0.38rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    }
+    .map-pill.active { background: var(--brand); color: #fff; }
+    .map-legend {
+      position: absolute;
+      inset-block-end: 1rem;
+      inset-inline-start: 0.75rem;
+      z-index: 450;
+      background: color-mix(in srgb, var(--panel) 94%, transparent);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      max-inline-size: 270px;
+      max-block-size: 42dvh;
+      overflow-y: auto;
+      font-size: 0.77rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+    }
+    .coord-bar {
+      position: absolute;
+      inset-block-end: 0.65rem;
+      inset-inline-end: 0.75rem;
+      z-index: 450;
+      background: color-mix(in srgb, var(--panel) 92%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.74rem;
+      font-family: ui-monospace, monospace;
+    }
+    .mobile-layer-btn { display: none; }
+    @media (max-width: 900px) {
+      .gis-shell { grid-template-columns: 1fr; block-size: calc(100dvh - 5.5rem); }
+      .gis-sidebar {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inline-size: min(88dvw, 330px);
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+        box-shadow: 8px 0 28px rgba(0,0,0,0.35);
+      }
+      .gis-sidebar.open { transform: translateX(0); }
+      .mobile-layer-btn { display: inline-flex; }
+    }
+  </style>
 </head>
-<body data-default-theme="light">
-<div id="site-header"></div>
-<div class="mapshell">
-  <aside class="side" id="side">
-    <input class="input" id="search" placeholder="🔎 Search school, health facility, town, NBS site…" style="width:100%">
-    <div class="searchres" id="searchres"></div>
-    <h3>Map type</h3>
-    <div class="basemaps" id="basemaps"></div>
-    <h3>Quick views</h3>
-    <div class="btns">
-      <button class="btn line sm" data-view="county">Whole county</button><button class="btn line sm" data-view="town">Garissa Town</button><button class="btn line sm" data-view="dadaab">Dadaab</button><button class="btn line sm" data-view="sevenforks">Seven Forks → Garissa</button>
-    </div>
-    <div id="layerlist"></div>
-    <h3>🌧 El Niño runoff simulator</h3>
-    <div class="sim">
-      <label>OND season rainfall <span id="rainv">350 mm</span></label><input type="range" id="rain" min="80" max="700" step="10" value="350">
-      <label>Runoff coefficient <span id="cv">0.08</span></label><input type="range" id="coef" min="0.02" max="0.3" step="0.01" value="0.08">
-      <label>Share captured by NBS <span id="capv">25%</span></label><input type="range" id="cap" min="5" max="60" step="5" value="25">
-      <div class="simout" id="simout">—</div>
-      <p class="notice" style="margin-top:8px">Scale: normal OND at Garissa is about 150 mm. The 2023 El Niño gave roughly 2–3× that in northern Garissa (FEWS NET). Volumes are indicative (catchment area × rain × coefficient). Where sites share a catchment the upstream totals overlap, so the stored volume is capped at each site's design size.</p>
-    </div>
-    <h3>Tools</h3>
-    <div class="btns"><button class="btn line sm" id="measure">📏 Measure</button><button class="btn line sm" id="locate">📍 My location</button><button class="btn line sm" id="print">🖨 Print / PDF</button><button class="btn line sm" id="share">🔗 Copy view link</button></div>
-    <p class="small muted" style="margin-top:14px">Data: UNOSAT/UNITAR (HDX), SRTM, HydroSHEDS, LUC2010 (RCMRD/KFS), WorldPop 2019, County GIS (schools & HCF WASH surveys, water pans, boreholes), KenGen dam facts. Hydrology and NBS siting come from this platform's open pipeline (see Open Science). Candidate sites are <b>indicative</b> and need field validation.</p>
-  </aside>
-  <div class="mapwrap">
-    <button class="iconbtn sidebtn" onclick="document.getElementById('side').classList.toggle('open')">☰ Layers</button>
-    <div class="maptop" id="maptop"></div>
-    <div id="map"></div>
-    <div class="infobox" id="infobox"><button class="x" onclick="this.parentNode.classList.remove('show')">×</button><div id="infocontent"></div></div>
-    <div class="legendbox" id="legend"></div>
-    <div class="coords" id="coords">—</div>
-  </div>
-</div>
-<script src="vendor/leaflet/leaflet.js"></script>
-<script src="vendor/markercluster/leaflet.markercluster.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
-<script src="js/common.js"></script>
-<script src="js/map.js"></script>
+<body class="lang-bi">
+  <div id="site-header"></div>
+
+  <main class="gis-shell">
+    <aside class="gis-sidebar" id="gis-sidebar" aria-label="Map Layers and Controls">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="color:var(--brand);font-family:'Fraunces',serif;font-size:1.02rem;">🗺️ Garissa GIS Layers</strong>
+          <span class="so-text" style="font-size:0.76rem;margin:0;">Lakabyada Khariidadda Garissa</span>
+        </div>
+        <button id="close-sidebar-btn" class="ctrl-btn mobile-layer-btn" type="button">✕</button>
+      </div>
+
+      <!-- Opacity & Quick Zoom -->
+      <div style="background:var(--bg2);padding:0.6rem 0.75rem;border-radius:8px;border:1px solid var(--line);">
+        <label style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;">
+          <span>Raster Layer Opacity</span>
+          <span id="opacity-val">78%</span>
+        </label>
+        <input id="opacity-slider" type="range" min="15" max="100" value="78" style="inline-size:100%;accent-color:var(--brand);">
+        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-block-start:0.45rem;">
+          <button class="ctrl-btn zoom-btn" data-zoom="urban" type="button" style="font-size:0.72rem;padding:0.25rem 0.45rem;">Garissa Town</button>
+          <button class="ctrl-btn zoom-btn" data-zoom="catchment" type="button" style="font-size:0.72rem;padding:0.25rem 0.45rem;">Catchment</button>
+          <button class="ctrl-btn zoom-btn" data-zoom="county" type="button" style="font-size:0.72rem;padding:0.25rem 0.45rem;">Full County</button>
+        </div>
+      </div>
+
+      <!-- 1. County Infrastructure & Community Checkboxes -->
+      <details class="layer-group" open>
+        <summary>🏛️ County Infrastructure &amp; Action</summary>
+        <div class="layer-list" id="infra-layers">
+          <label class="layer-item"><input type="checkbox" data-vec="tree_zones" checked><span class="swatch" style="background:#1E5631;border-color:#C99738;"></span>🌳 Top 12 Tree-Planting Zones (90.9 ha)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="schools" checked><span class="swatch" style="background:#D97706;"></span>🏫 Schools (267)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="health"><span class="swatch" style="background:#DC2626;"></span>🏥 Hospitals &amp; Health Facilities (87)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="boreholes"><span class="swatch" style="background:#0284C7;"></span>💧 Boreholes (190)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="water_pans"><span class="swatch" style="background:#0891B2;"></span>🪣 Water Pans (322)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="towns"><span class="swatch" style="background:#7C3AED;"></span>🏘️ Towns &amp; Centres (11)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="refugee_camps"><span class="swatch" style="background:#EA580C;"></span>⛺ Refugee Camps (4)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="buildings"><span class="swatch" style="background:#475569;"></span>🏠 Urban Buildings — CRS Fixed (6,769)</label>
+        </div>
+      </details>
+
+      <!-- 2. Final Urban MCA Scenarios -->
+      <details class="layer-group" open>
+        <summary>🎯 Final Urban MCA Scenarios (10m)</summary>
+        <div class="layer-list" id="mca-layers">
+          <label class="layer-item"><input type="checkbox" data-raster="equal_weight" checked><span class="swatch" style="background:#20d754;"></span>Equal-Weight Scenario (729 ha OGS)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="flood_heavy"><span class="swatch" style="background:#d751dd;"></span>Pluvial Flood-Heavy (80% Flood)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="heat_heavy"><span class="swatch" style="background:#f26e2b;"></span>Urban Heat Stress-Heavy (80% Heat)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="biodiversity_heavy"><span class="swatch" style="background:#093a0f;"></span>Biodiversity-Heavy Scenario</label>
+          <label class="layer-item"><input type="checkbox" data-raster="erosion_heavy"><span class="swatch" style="background:#c34c12;"></span>Erosion-Heavy Scenario</label>
+          <label class="layer-item"><input type="checkbox" data-raster="health_rec_heavy"><span class="swatch" style="background:#16a34a;"></span>Health &amp; Recreation-Heavy</label>
+        </div>
+      </details>
+
+      <!-- 3. Final Hazard Priorities & Protection/Creation -->
+      <details class="layer-group">
+        <summary>🔥 Hazard Priorities &amp; Floodplain</summary>
+        <div class="layer-list">
+          <label class="layer-item"><input type="checkbox" data-raster="heat_priority"><span class="swatch" style="background:#9c4122;"></span>Urban Heat Stress Priority</label>
+          <label class="layer-item"><input type="checkbox" data-raster="flood_priority"><span class="swatch" style="background:#101e7a;"></span>Urban Pluvial Flood Priority</label>
+          <label class="layer-item"><input type="checkbox" data-raster="flood_exposure"><span class="swatch" style="background:#375fbe;"></span>Urban Flood Exposure (30m)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="erosion_priority"><span class="swatch" style="background:#b45309;"></span>Soil Erosion Priority</label>
+          <label class="layer-item"><input type="checkbox" data-raster="health_rec_priority"><span class="swatch" style="background:#0f766e;"></span>Health &amp; Recreation Priority</label>
+          <label class="layer-item"><input type="checkbox" data-raster="urban_protection"><span class="swatch" style="background:#0a793e;"></span>Urban NbS Protection (128.7 ha)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="urban_creation"><span class="swatch" style="background:#f78f1f;"></span>Urban NbS Creation (1,032.8 ha)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="floodplain_protection"><span class="swatch" style="background:#15803d;"></span>Floodplain Protection (979.7 ha)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="floodplain_creation"><span class="swatch" style="background:#ea580c;"></span>Floodplain Creation (113.6 ha)</label>
+          <label class="layer-item"><input type="checkbox" data-raster="land_cover"><span class="swatch" style="background:#78e735;"></span>Urban Land Cover (10m)</label>
+        </div>
+      </details>
+
+      <!-- 4. Hydrology, Boundaries & Catchment Scale -->
+      <details class="layer-group">
+        <summary>🌊 Hydrology, Laghas &amp; Catchment</summary>
+        <div class="layer-list">
+          <label class="layer-item"><input type="checkbox" data-vec="urban_boundary" checked><span class="swatch" style="background:transparent;border:2px solid #8C2D0D;"></span>Garissa Urban AOI (91.6 km²)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="flood_1500yr" checked><span class="swatch" style="background:#62a6fb;"></span>1,500-yr Fluvial Flood Extent</label>
+          <label class="layer-item"><input type="checkbox" data-vec="waterways" checked><span class="swatch" style="background:#0e9aa7;"></span>Urban Waterways (CRS Fixed)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="laghas"><span class="swatch" style="background:#0284c7;"></span>County Classified Laghas (1,540)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="subcounties"><span class="swatch" style="background:transparent;border:2px solid #C99738;"></span>Garissa Sub-Counties (7)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="catchment_boundary"><span class="swatch" style="background:transparent;border:2px solid #1E5631;"></span>Catchment AOI (9,822 km²)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="seven_forks"><span class="swatch" style="background:#7b2cbf;"></span>Seven Forks Dams (Upstream)</label>
+          <label class="layer-item"><input type="checkbox" data-vec="flood_2024_town"><span class="swatch" style="background:#e63946;"></span>Historical 2024 Town Floods</label>
+          <label class="layer-item"><input type="checkbox" data-raster="catchment_flood_priority"><span class="swatch" style="background:#1d4ed8;"></span>Catchment Flood Priority</label>
+          <label class="layer-item"><input type="checkbox" data-raster="catchment_river_renat"><span class="swatch" style="background:#f4900f;"></span>Catchment River Renaturation</label>
+        </div>
+      </details>
+
+      <div style="font-size:0.76rem;color:var(--muted);padding-block-start:0.25rem;">
+        Tip: Click any tree-planting zone, school, hospital, or borehole for verified coordinates &amp; guidance.
+      </div>
+    </aside>
+
+    <section class="gis-map-wrap" aria-label="Interactive Map Canvas">
+      <div class="gis-toolbar">
+        <button id="open-sidebar-btn" class="map-pill mobile-layer-btn" type="button">🗂️ Layers / Lakabyada</button>
+        <select id="basemap-select" class="map-pill" aria-label="Select basemap">
+          <option value="esri">🛰️ Satellite Imagery</option>
+          <option value="osm">🗺️ OpenStreetMap</option>
+          <option value="carto_light">☀️ Light Carto</option>
+          <option value="carto_dark">🌙 Dark Carto</option>
+          <option value="topo">⛰️ Topographic</option>
+        </select>
+        <button id="measure-btn" class="map-pill" type="button">📏 Measure Distance</button>
+        <button id="locate-btn" class="map-pill" type="button">📍 Near Me</button>
+        <button id="print-map-btn" class="map-pill" type="button" onclick="window.print()">🖨️ Print Map</button>
+      </div>
+      <div id="map"></div>
+      <div class="map-legend" id="map-legend"><strong>Legend</strong><div id="legend-body">Loading layers...</div></div>
+      <div class="coord-bar" id="coord-bar">Lat: -0.4532, Lon: 39.6461</div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/markercluster/leaflet.markercluster.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/map.js"></script>
 </body>
 </html>

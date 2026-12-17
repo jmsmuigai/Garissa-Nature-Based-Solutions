@@ -1,0 +1,629 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.64968138574451,
+              -0.43935932174907594
+            ],
+            [
+              39.64968099705281,
+              -0.4348359603149459
+            ],
+            [
+              39.645187783553624,
+              -0.4348363482440157
+            ],
+            [
+              39.64518816955757,
+              -0.4393597137137113
+            ],
+            [
+              39.64968138574451,
+              -0.43935932174907594
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-01",
+        "rank": 1,
+        "name": "Zone 1: Central-West Garissa (Open Green Spaces)",
+        "sector": "Central-West Garissa",
+        "lat": -0.4371,
+        "lon": 39.64743,
+        "plantable_ha": 10.68,
+        "priority_score": 73.9,
+        "heat_priority_avg": 4.23,
+        "flood_priority_avg": 3.0,
+        "dominant_nbs": "Open Green Spaces",
+        "target_seedlings": 3204,
+        "nearest_school": "Tetu Pre-School (162 m)",
+        "nearest_health": "Utawala Dispensery (460 m)",
+        "nearest_borehole": "Hagarjariri (1558 m)",
+        "borehole_dist_m": 1558,
+        "prosopis_risk_pct": 0.0,
+        "prosopis_action": "Low Prosopis risk \u2014 prepare zai pits & protective thorn/mesh fencing",
+        "recommended_species": "Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi / Neem), Tamarindus indica (Raqay), Delonix regia (Shade Park)",
+        "water_strategy": "Half-moon micro-catchments (demi-lunes) + greywater/tanker establishment for Year 1"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.640695336659014,
+              -0.4438834723804852
+            ],
+            [
+              39.640694949375636,
+              -0.4393601029585578
+            ],
+            [
+              39.63620172522651,
+              -0.43936048948360357
+            ],
+            [
+              39.6362021097943,
+              -0.4438838628850965
+            ],
+            [
+              39.640695336659014,
+              -0.4438834723804852
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-02",
+        "rank": 2,
+        "name": "Zone 2: Central-West Garissa (Open Green Spaces)",
+        "sector": "Central-West Garissa",
+        "lat": -0.44162,
+        "lon": 39.63845,
+        "plantable_ha": 6.75,
+        "priority_score": 71.4,
+        "heat_priority_avg": 4.69,
+        "flood_priority_avg": 3.0,
+        "dominant_nbs": "Open Green Spaces",
+        "target_seedlings": 2025,
+        "nearest_school": "Hyuga Girls (175 m)",
+        "nearest_health": "Utawala Dispensery (768 m)",
+        "nearest_borehole": "Hagarjariri (886 m)",
+        "borehole_dist_m": 886,
+        "prosopis_risk_pct": 0.0,
+        "prosopis_action": "Low Prosopis risk \u2014 prepare zai pits & protective thorn/mesh fencing",
+        "recommended_species": "Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi / Neem), Tamarindus indica (Raqay), Delonix regia (Shade Park)",
+        "water_strategy": "Gravity/drip from nearby borehole + zai-pit rainwater harvesting"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.64968257595656,
+              -0.4529294057171409
+            ],
+            [
+              39.64968217519637,
+              -0.44840604445074295
+            ],
+            [
+              39.64518895355049,
+              -0.44840644448652384
+            ],
+            [
+              39.64518935153948,
+              -0.45292980978850145
+            ],
+            [
+              39.64968257595656,
+              -0.4529294057171409
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-03",
+        "rank": 3,
+        "name": "Zone 3: Central-West Garissa (Green Corridors)",
+        "sector": "Central-West Garissa",
+        "lat": -0.45067,
+        "lon": 39.64744,
+        "plantable_ha": 2.5,
+        "priority_score": 61.2,
+        "heat_priority_avg": 5.0,
+        "flood_priority_avg": 2.0,
+        "dominant_nbs": "Green Corridors",
+        "target_seedlings": 750,
+        "nearest_school": "Garissa Primary (666 m)",
+        "nearest_health": "Garissa Provincial General Hospi (631 m)",
+        "nearest_borehole": "Hagarjariri (781 m)",
+        "borehole_dist_m": 781,
+        "prosopis_risk_pct": 0.0,
+        "prosopis_action": "Low Prosopis risk \u2014 prepare zai pits & protective thorn/mesh fencing",
+        "recommended_species": "Azadirachta indica (Neem), Cassia siamea, Terminalia mentalis, Ziziphus mauritiana (Gob) \u2014 roadside boulevard shade",
+        "water_strategy": "Gravity/drip from nearby borehole + zai-pit rainwater harvesting"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.65866820416771,
+              -0.4438818828841286
+            ],
+            [
+              39.65866780602211,
+              -0.4393585296604866
+            ],
+            [
+              39.65417459790862,
+              -0.43935892706466356
+            ],
+            [
+              39.65417499333869,
+              -0.44388228437988003
+            ],
+            [
+              39.65866820416771,
+              -0.4438818828841286
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-04",
+        "rank": 4,
+        "name": "Zone 4: Central Garissa (Open Green Spaces)",
+        "sector": "Central Garissa",
+        "lat": -0.44162,
+        "lon": 39.65642,
+        "plantable_ha": 8.07,
+        "priority_score": 57.9,
+        "heat_priority_avg": 2.96,
+        "flood_priority_avg": 2.96,
+        "dominant_nbs": "Open Green Spaces",
+        "target_seedlings": 2421,
+        "nearest_school": "Al-Farour Boys Primary (288 m)",
+        "nearest_health": "Garissa Teacher Training College Dispensary (156 m)",
+        "nearest_borehole": "Hagarjariri (1964 m)",
+        "borehole_dist_m": 1964,
+        "prosopis_risk_pct": 0.0,
+        "prosopis_action": "Low Prosopis risk \u2014 prepare zai pits & protective thorn/mesh fencing",
+        "recommended_species": "Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi / Neem), Tamarindus indica (Raqay), Delonix regia (Shade Park)",
+        "water_strategy": "Half-moon micro-catchments (demi-lunes) + greywater/tanker establishment for Year 1"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.64518702353069,
+              -0.4257896171408943
+            ],
+            [
+              39.64518664951167,
+              -0.42126625150860775
+            ],
+            [
+              39.640693439913875,
+              -0.42126662472322773
+            ],
+            [
+              39.64069381132858,
+              -0.4257899943630641
+            ],
+            [
+              39.64518702353069,
+              -0.4257896171408943
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-05",
+        "rank": 5,
+        "name": "Zone 5: North-West Garissa (Open Green Spaces)",
+        "sector": "North-West Garissa",
+        "lat": -0.42353,
+        "lon": 39.64294,
+        "plantable_ha": 7.34,
+        "priority_score": 57.2,
+        "heat_priority_avg": 3.0,
+        "flood_priority_avg": 3.0,
+        "dominant_nbs": "Open Green Spaces",
+        "target_seedlings": 2202,
+        "nearest_school": "Tumaini Primary (165 m)",
+        "nearest_health": "Medina Health Centre (875 m)",
+        "nearest_borehole": "ADC BH1 (2776 m)",
+        "borehole_dist_m": 2776,
+        "prosopis_risk_pct": 95.0,
+        "prosopis_action": "Verify & clear invasive Prosopis juliflora (Mathenge) before native replanting",
+        "recommended_species": "Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi / Neem), Tamarindus indica (Raqay), Delonix regia (Shade Park)",
+        "water_strategy": "Half-moon micro-catchments (demi-lunes) + greywater/tanker establishment for Year 1"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.67663939552865,
+              -0.4257869027844623
+            ],
+            [
+              39.67663900327981,
+              -0.42126356598907805
+            ],
+            [
+              39.672145822230846,
+              -0.4212639574579132
+            ],
+            [
+              39.672146211875464,
+              -0.42578729845685964
+            ],
+            [
+              39.67663939552865,
+              -0.4257869027844623
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-06",
+        "rank": 6,
+        "name": "Zone 6: North-East Garissa (Open Green Spaces)",
+        "sector": "North-East Garissa",
+        "lat": -0.42353,
+        "lon": 39.67439,
+        "plantable_ha": 11.62,
+        "priority_score": 56.5,
+        "heat_priority_avg": 1.4,
+        "flood_priority_avg": 4.09,
+        "dominant_nbs": "Open Green Spaces",
+        "target_seedlings": 3486,
+        "nearest_school": "Nasiib Pre-School (1974 m)",
+        "nearest_health": "Medina Health Centre (2625 m)",
+        "nearest_borehole": "Hagarjariri (4728 m)",
+        "borehole_dist_m": 4728,
+        "prosopis_risk_pct": 0.0,
+        "prosopis_action": "Low Prosopis risk \u2014 prepare zai pits & protective thorn/mesh fencing",
+        "recommended_species": "Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi / Neem), Tamarindus indica (Raqay), Delonix regia (Shade Park)",
+        "water_strategy": "Half-moon micro-catchments (demi-lunes) + greywater/tanker establishment for Year 1"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.654173435922196,
+              -0.42578885478921946
+            ],
+            [
+              39.6541730566946,
+              -0.42126549725603907
+            ],
+            [
+              39.64967985511452,
+              -0.4212658756862077
+            ],
+            [
+              39.64968023173783,
+              -0.4257892372829422
+            ],
+            [
+              39.654173435922196,
+              -0.42578885478921946
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-07",
+        "rank": 7,
+        "name": "Zone 7: North Garissa (Open Green Spaces)",
+        "sector": "North Garissa",
+        "lat": -0.42353,
+        "lon": 39.65193,
+        "plantable_ha": 7.21,
+        "priority_score": 55.8,
+        "heat_priority_avg": 2.6,
+        "flood_priority_avg": 3.4,
+        "dominant_nbs": "Open Green Spaces",
+        "target_seedlings": 2163,
+        "nearest_school": "Yathrib (160 m)",
+        "nearest_health": "Medina Health Centre (128 m)",
+        "nearest_borehole": "Hagarjariri (3124 m)",
+        "borehole_dist_m": 3124,
+        "prosopis_risk_pct": 12.5,
+        "prosopis_action": "Low Prosopis risk \u2014 prepare zai pits & protective thorn/mesh fencing",
+        "recommended_species": "Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi / Neem), Tamarindus indica (Raqay), Delonix regia (Shade Park)",
+        "water_strategy": "Half-moon micro-catchments (demi-lunes) + greywater/tanker establishment for Year 1"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.67215165598987,
+              -0.48459072635311634
+            ],
+            [
+              39.67215121224,
+              -0.4800673860961382
+            ],
+            [
+              39.667657991004404,
+              -0.4800678292399323
+            ],
+            [
+              39.66765843178841,
+              -0.48459117367253574
+            ],
+            [
+              39.67215165598987,
+              -0.48459072635311634
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-08",
+        "rank": 8,
+        "name": "Zone 8: South Garissa (Open Green Spaces)",
+        "sector": "South Garissa",
+        "lat": -0.48233,
+        "lon": 39.6699,
+        "plantable_ha": 13.14,
+        "priority_score": 49.6,
+        "heat_priority_avg": 1.74,
+        "flood_priority_avg": 2.0,
+        "dominant_nbs": "Open Green Spaces",
+        "target_seedlings": 3942,
+        "nearest_school": "Al-Fatah  Primary (394 m)",
+        "nearest_health": "Gk Medium Dispensary (1405 m)",
+        "nearest_borehole": "Iftin (1937 m)",
+        "borehole_dist_m": 1937,
+        "prosopis_risk_pct": 0.0,
+        "prosopis_action": "Low Prosopis risk \u2014 prepare zai pits & protective thorn/mesh fencing",
+        "recommended_species": "Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi / Neem), Tamarindus indica (Raqay), Delonix regia (Shade Park)",
+        "water_strategy": "Half-moon micro-catchments (demi-lunes) + greywater/tanker establishment for Year 1"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.649684640100595,
+              -0.47554621118198526
+            ],
+            [
+              39.649684219226,
+              -0.47102285020653467
+            ],
+            [
+              39.64519098344594,
+              -0.4710232704202625
+            ],
+            [
+              39.64519140141026,
+              -0.4755466354313172
+            ],
+            [
+              39.649684640100595,
+              -0.47554621118198526
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-09",
+        "rank": 9,
+        "name": "Zone 9: South-West Garissa (Open Green Spaces)",
+        "sector": "South-West Garissa",
+        "lat": -0.47328,
+        "lon": 39.64744,
+        "plantable_ha": 7.72,
+        "priority_score": 48.3,
+        "heat_priority_avg": 2.6,
+        "flood_priority_avg": 2.0,
+        "dominant_nbs": "Open Green Spaces",
+        "target_seedlings": 2316,
+        "nearest_school": "Iftin Primary School (995 m)",
+        "nearest_health": "Iftin Sub County Hospital (1038 m)",
+        "nearest_borehole": "Iftin (362 m)",
+        "borehole_dist_m": 362,
+        "prosopis_risk_pct": 32.0,
+        "prosopis_action": "Verify & clear invasive Prosopis juliflora (Mathenge) before native replanting",
+        "recommended_species": "Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi / Neem), Tamarindus indica (Raqay), Delonix regia (Shade Park)",
+        "water_strategy": "Gravity/drip from nearby borehole + zai-pit rainwater harvesting"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.640693072466306,
+              -0.41674325503033816
+            ],
+            [
+              39.64069270898587,
+              -0.41221988528496484
+            ],
+            [
+              39.63619950054611,
+              -0.4122202479327109
+            ],
+            [
+              39.63619986147787,
+              -0.416743621657623
+            ],
+            [
+              39.640693072466306,
+              -0.41674325503033816
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-10",
+        "rank": 10,
+        "name": "Zone 10: North-West Garissa (Open Green Spaces)",
+        "sector": "North-West Garissa",
+        "lat": -0.41448,
+        "lon": 39.63845,
+        "plantable_ha": 7.34,
+        "priority_score": 48.2,
+        "heat_priority_avg": 2.0,
+        "flood_priority_avg": 3.0,
+        "dominant_nbs": "Open Green Spaces",
+        "target_seedlings": 2202,
+        "nearest_school": "Adc Primary School (927 m)",
+        "nearest_health": "Medina Health Centre (1716 m)",
+        "nearest_borehole": "ADC BH1 (2357 m)",
+        "borehole_dist_m": 2357,
+        "prosopis_risk_pct": 0.0,
+        "prosopis_action": "Low Prosopis risk \u2014 prepare zai pits & protective thorn/mesh fencing",
+        "recommended_species": "Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi / Neem), Tamarindus indica (Raqay), Delonix regia (Shade Park)",
+        "water_strategy": "Half-moon micro-catchments (demi-lunes) + greywater/tanker establishment for Year 1"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.6631598321113,
+              -0.4257880818945095
+            ],
+            [
+              39.66315944767517,
+              -0.4212647325724428
+            ],
+            [
+              39.65866625422409,
+              -0.4212651162181135
+            ],
+            [
+              39.65866663605595,
+              -0.42578846965973793
+            ],
+            [
+              39.6631598321113,
+              -0.4257880818945095
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-11",
+        "rank": 11,
+        "name": "Zone 11: North Garissa (Open Green Spaces)",
+        "sector": "North Garissa",
+        "lat": -0.42353,
+        "lon": 39.66091,
+        "plantable_ha": 3.44,
+        "priority_score": 47.7,
+        "heat_priority_avg": 2.0,
+        "flood_priority_avg": 4.0,
+        "dominant_nbs": "Open Green Spaces",
+        "target_seedlings": 1032,
+        "nearest_school": "Yathrib (941 m)",
+        "nearest_health": "Medina Health Centre (1125 m)",
+        "nearest_borehole": "Hagarjariri (3646 m)",
+        "borehole_dist_m": 3646,
+        "prosopis_risk_pct": 0.0,
+        "prosopis_action": "Low Prosopis risk \u2014 prepare zai pits & protective thorn/mesh fencing",
+        "recommended_species": "Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi / Neem), Tamarindus indica (Raqay), Delonix regia (Shade Park)",
+        "water_strategy": "Half-moon micro-catchments (demi-lunes) + greywater/tanker establishment for Year 1"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.6946105031095,
+              -0.40769201461714444
+            ],
+            [
+              39.69461011764754,
+              -0.4031686947070087
+            ],
+            [
+              39.69011696366271,
+              -0.40316907934434154
+            ],
+            [
+              39.69011734663175,
+              -0.40769240357002506
+            ],
+            [
+              39.6946105031095,
+              -0.40769201461714444
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "zone_id": "G-TREE-12",
+        "rank": 12,
+        "name": "Zone 12: North-East Garissa (Open Green Spaces)",
+        "sector": "North-East Garissa",
+        "lat": -0.40543,
+        "lon": 39.69236,
+        "plantable_ha": 5.12,
+        "priority_score": 47.5,
+        "heat_priority_avg": 1.0,
+        "flood_priority_avg": 5.0,
+        "dominant_nbs": "Open Green Spaces",
+        "target_seedlings": 1536,
+        "nearest_school": "Abdilugey Primary School (3325 m)",
+        "nearest_health": "Medina Health Centre (5050 m)",
+        "nearest_borehole": "Abdiluge (4007 m)",
+        "borehole_dist_m": 4007,
+        "prosopis_risk_pct": 0.0,
+        "prosopis_action": "Low Prosopis risk \u2014 prepare zai pits & protective thorn/mesh fencing",
+        "recommended_species": "Acacia tortilis (Qudhac), Azadirachta indica (Geed Hindi / Neem), Tamarindus indica (Raqay), Delonix regia (Shade Park)",
+        "water_strategy": "Half-moon micro-catchments (demi-lunes) + greywater/tanker establishment for Year 1"
+      }
+    }
+  ]
+}

@@ -1,13 +1,11 @@
 .env
+.env.*
+!.env.example
 data/cache/
 __pycache__/
 *.bak
 *.pdf
-*.pdf
-
-# Secrets and local environment (added by docs refresh)
-.env.*
-!.env.example
+!assets/reports/*.pdf
 *.pem
 *.key
 serviceAccount*.json
@@ -16,3 +14,4 @@ node_modules/
 .DS_Store
 venv/
 .venv/
+assets/reports/_charts/

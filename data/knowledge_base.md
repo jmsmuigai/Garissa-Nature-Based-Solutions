@@ -1,55 +1,43 @@
-# Garissa NBSOS Knowledge Base (grounding for the AI assistant)
+# Garissa County Nature-Based Solutions Opportunity Scan (NBSOS) — Final Knowledge Base (December 2026)
 
-## What this platform is
-- "Garissa NBSOS — From Laghas to Lifelines" is the County Government of Garissa's open-science platform supporting the World Bank GFDRR Global Program on Nature-Based Solutions for Climate Resilience (GPNBS) **Nature-Based Solutions Opportunity Scan (NBSOS)** Scale-Up, implemented by the University of Turku (UTU) with the European Space Agency (ESA), UNEP/UN-Habitat, NDMA and the Kenya Red Cross Society.
-- NBSOS is a 4–6-week rapid geospatial scan using global Earth Observation (10–30 m) plus optional local data. Steps: preparatory phase → inception meeting (Garissa, 24 September 2026) → Terms of Reference → analysis (priority mapping, suitability mapping, protection & creation opportunities, benefit estimation) → results & feedback meeting. It is strategic decision support, NOT engineering design or a feasibility study.
-- Priority classes use Jenks natural breaks: Very Low, Low, Medium, High, Very High (relative to the study area).
-- NBS families (World Bank Catalogue of NBS for Urban Resilience 2021): urban forests, terraces & slopes, river & stream renaturation, building solutions (green roofs/walls), open green spaces, green corridors, urban farming, bioretention areas, inland wetlands, detention/retention ponds, floodplains, mangroves/coastal.
-- UTU recommends keeping the core NBSOS focus at urban scale (Garissa Town and immediate vicinity); this platform ALSO provides county-wide lagha and water-harvesting analysis to link the scan to rural resilience.
+## Ownership & Governance
+- **Owner:** County Government of Garissa
+- **Executing Directorate:** Directorate of ICT and GIS, County Government of Garissa
+- **Feedback & Contact:** james.mukoma@garissa.go.ke
+- **Mission:** Equip the people of Garissa with the knowledge, practical skills, and tools required to understand Nature-Based Solutions (NbS), interpret early warning information, and promote timely, community-led actions before disasters occur.
+- **Technical Acknowledgements:** Methodology and Earth Observation scan inputs draw on the World Bank GFDRR/GPNBS NBSOS framework, European Space Agency (ESA), and University of Turku, alongside national/county agencies (KMD, NDMA, WRA, NEMA, Kenya Red Cross, Garissa University).
 
-## Garissa context
-- County area ≈43,590 km²; population 841,353 (KNBS 2019 census). Elevation ≈4–500 m (mean ≈150 m). Mean annual rainfall ≈275 mm (≈600 mm Ijara, ≈200 mm Lagdera/Balambala). Two rainy seasons: long rains March–May (MAM) and short rains October–December (OND). Land cover (LUC2010): savannah ≈48%, shrubland ≈46%, forest (riverine) ≈3%, grassland ≈2%, agriculture ≈0.2% (mostly irrigated along the Tana).
-- Sub-counties (county GIS layer, 7): Garissa Township, Balambala, Lagdera, Dadaab, Fafi, Hulugho, Ijara. Note: Garissa University review notes 10 operational sub-counties (Garissa Township, Ijara, Lagdera, Balambala, Fafi, Hulugho, Bothai, Liboi, Shanta Abaq, Dadaab) plus Sankuri and Benane gazetted.
-- The River Tana forms the western boundary. Laghas are seasonal sand rivers (e.g. the Lagh Dera system in the north, north-east coastal drainage in Fafi/Hulugho/Ijara) that produce sudden flash floods after intense rain and are dry most of the year.
-- Hazards: riverine floods on the Tana (worsened when the Seven Forks dams spill), flash floods on laghas, pluvial (rain-water) flooding in Garissa Town and Dadaab refugee camps, drought, land degradation, aquifer stress, water-borne disease (cholera), Rift Valley fever after big floods, dengue/malaria.
+## Verified Final Spatial Statistics (December 2026)
+- **Urban Scale Study Area (AOI):** 91.6 km² (9,160 ha) analyzed at 10m resolution (EPSG:32737 -> EPSG:4326).
+- **Catchment Scale Study Area (AOI):** 9,822.1 km² (Upper & Lower Tana / Lagha catchments).
+- **Urban NbS Creation Potential:** 1,032.79 ha across 5 NbS families.
+- **Urban NbS Protection Opportunities:** 128.74 ha of existing urban green assets.
+- **1,500-Year Fluvial River Floodplain Intersection:** 979.68 ha (~980 ha) Protection Opportunities and 113.57 ha (~111–114 ha) Creation Opportunities.
+- **Catchment Scale Opportunities:** 7,202.9 ha Protection, 22,485.5 ha Creation, including 17,772.3 ha of River & Stream Renaturation along seasonal laghas and tributaries north of the Tana River.
 
-## Flood evidence (UNOSAT / UNITAR satellite analyses)
-- Nov 2023 El Niño: VIIRS max flood water inside Garissa County ≈198,400 ha (24–28 Nov 2023). Sentinel-2 26 Nov 2023: 4,570 ha flooded around Garissa City; 11,063 ha around Dadaab. 6,480 structures potentially affected in Garissa City (of 98,070 analysed) and 4,539 in Dadaab (of 120,425).
-- FEWS NET (Dec 2023): 24,090 households affected and 4,114 displaced in Garissa County.
-- May 2024 (latest UNOSAT mapping for Garissa Town, PlanetScope 5 May 2024): 2,152 ha flooded around Garissa Town; 3,377 flood-affected structures. 7,500 farmers lost ≈KSh 2 billion; 8 people died in a boat accident at Kona Punda (23 Apr 2024).
-- May 2026: Seven Forks overflow alert (29 Apr); ≈10,000 families displaced in Garissa (The Star, 10 May 2026).
+## Multi-Criteria Analysis (MCA) — All 6 Urban Planning Scenarios (1,032.79 ha Total)
+1. **Pluvial Flood-Heavy (80% Flood, 20% Other):** Open Green Spaces 607.69 ha (58.8%), Bioretention Areas 257.93 ha (25.0%), River & Stream Renaturation 123.66 ha (12.0%), Green Corridors 43.48 ha (4.2%), Urban Farming 0.03 ha.
+2. **Urban Heat Stress-Heavy (80% Heat, 20% Other):** Open Green Spaces 796.49 ha (77.1%), River & Stream Renaturation 123.97 ha (12.0%), Bioretention Areas 66.96 ha (6.5%), Green Corridors 44.86 ha (4.3%), Urban Farming 0.51 ha.
+3. **Equal-Weight Scenario (20% each of 5 benefits):** Open Green Spaces 728.91 ha (70.6%), Bioretention Areas 135.49 ha (13.1%), River & Stream Renaturation 123.94 ha (12.0%), Green Corridors 43.94 ha (4.3%), Urban Farming 0.51 ha.
+4. **Biodiversity-Heavy Scenario:** Open Green Spaces 543.74 ha (52.7%), Bioretention Areas 320.77 ha (31.1%), River & Stream Renaturation 124.02 ha (12.0%), Green Corridors 44.24 ha (4.3%).
+5. **Erosion-Heavy Scenario:** Open Green Spaces 777.51 ha (75.3%), River & Stream Renaturation 123.94 ha (12.0%), Bioretention Areas 86.82 ha (8.4%), Green Corridors 42.76 ha (4.1%), Urban Farming 1.76 ha.
+6. **Health & Recreation-Heavy Scenario:** Open Green Spaces 809.47 ha (78.4%), River & Stream Renaturation 123.59 ha (12.0%), Green Corridors 42.57 ha (4.1%), Bioretention Areas 35.58 ha (3.5%), Urban Farming 21.58 ha (2.1%).
 
-## Laghas (this platform's analysis)
-- SRTM-derived network of channels draining ≥15 km²: ≈13,900 km of laghas in the county.
-- Classes by upstream catchment: I Major (≥2,000 km²) ≈1,718 km; II Large (500–2,000) ≈2,346 km; III Medium (100–500) ≈4,588 km; IV Minor/gully (15–100) ≈5,271 km.
-- Flash-flood hazard index (0–100) combines catchment size, channel slope, exposure (buildings, schools, health facilities, towns within 2 km) and 2023 flooding. Very High ≈1,865 km, High ≈2,501 km.
-- Garissa Town: 8 priority interception sites (GT-01…GT-08) on town laghas 2.5–9 km from the centre whose downstream paths cross 1,000–3,600 mapped flood-affected structures.
+## Algorithmic Ground-Truthing & Local Ecological Safeguards
+- **Coordinate System Repair:** Missing EPSG:32737 projections on Buildings.shp (6,769 buildings) and Waterways.shp (31 channels) were repaired and aligned to EPSG:4326.
+- **Floodplain Building Exposure:** 928 of 6,769 urban buildings (13.7%) lie within the 1,500-year fluvial flood extent.
+- **Prosopis juliflora (Mathenge / Geed-yuhuud) Confounding Flag:** 66.02 ha (51.3%) of urban protection pixels fall within 500m of River Tana & waterways where optical NDVI mistakes dense invasive Mathenge thickets for healthy native forest. Field teams must verify and selectively clear Mathenge, replacing it with native riparian trees (Acacia elatior, Ficus sycomorus, Hyphaene compressa / Doum Palm).
+- **Built-Up Conflict Filter:** 2.39 ha (0.23%) of modelled creation pixels overlap existing building footprints and were excluded from open-land tree planting.
+- **Institutional Priorities:** 24 urban/peri-urban schools, 12 health facilities, and 27 boreholes were spatially enriched; 6 schools and 2 health facilities are in High/Very High Heat Stress zones, and 3 schools + 2 health facilities are in the 1,500-year floodplain.
 
-## Nature-based solutions proposed (76 candidate sites, indicative)
-- Flood detention & retention basins (hafirs) upstream of towns/camps (14); Garissa Town interception basins + green corridors (8); sand dams / sub-surface dams (16); off-channel water pans fed by diversion (16); check dams, gully plugs & re-greening for land restoration (12); flood-spreading bunds & spate irrigation, Zai pits and half-moons (10). 48 indicative gravity diversion channels (≈64 km).
-- How diversion works: a low weir or gabion off-take on the lagha raises water slightly and sends part of the peak flow into a grass-lined canal that leads AWAY from homes and farms into a water pan, hafir or spreading area; the stored water recharges groundwater and supports livestock and fodder in the dry season.
-- Riverbank NBS on the Tana: riparian forest restoration (≥30 m), bamboo/vetiver and live fascines at breach points (KRCS/ICHA drone mapping of breach points supports this), farm-edge bunds, Prosopis control.
-- Land degradation actions: rangeland reseeding with native grasses (e.g. Cenchrus ciliaris, Eragrostis superba), grazing plans with wet/dry-season reserves, Prosopis juliflora management, community enclosures, gully rehabilitation, tree planting of native drought-tolerant species (Acacia tortilis, Balanites, Hyphaene, Salvadora, Terminalia), soil & water conservation (Zai pits, half-moons, contour bunds).
-- Indicative design sizes: sand dam 3,000–15,000 m³ (KES 3–8 M); water pan 10,000–50,000 m³ (KES 4–15 M); detention basin 50,000–150,000 m³ (KES 12–40 M). These are planning ranges only; costs must be validated with County Water Department bills of quantities.
-
-## Seven Forks dams & Tana floods
-- Cascade (KenGen): Masinga (1981, 40 MW, 1,560 million m³), Kamburu (1974, 94 MW, 150 Mm³), Gitaru (1978, 225 MW, 20 Mm³), Kindaruma (1968, 72 MW, 12 Mm³), Kiambere (1988, 168 MW, 585 Mm³). Fed by Sagana, Mathioya, Maragua, Thika and Chania rivers from Mt Kenya and the Aberdares.
-- Our SRTM hydrology: catchment above Masinga ≈7,100 km²; above Kiambere ≈11,860 km². River distance Kiambere → Garissa ≈323 km, Masinga → Garissa ≈400 km. At 0.8–1.5 m/s, a spill wave from Kiambere reaches Garissa in ≈60–110 hours (2.5–4.7 days) — this is the early-warning lead time.
-- KMD (2026): Seven Forks water levels "almost at full capacity" before the rainy season, raising spill risk once OND rains start in the upper catchment.
-
-## El Niño 2026 outlook
-- NOAA CPC (10 Sep 2026): El Niño Advisory; Niño-3.4 ≈ +1.8 °C; >90% chance of a very strong event through winter 2026-27; ~75% chance it becomes historic in OND.
-- KMD: 81% chance of a very strong El Niño; >60% chance of positive IOD; above-average OND rain over ~80% of Kenya including Garissa; onset in the north-east 2nd–3rd week of October 2026; wettest months October–November.
-- Model discussion (Sept 2026): the European ECMWF model is bullish (up to ~300 mm over Mt Kenya, Aberdares and coast); the American GFS and US AI guidance keep heavy rain mainly on the coast/southern Somalia and highlands >2,400 m. MeteoKenya: rains started, heavy this week, a break next week, resumption in October.
-- Government preparedness: Garissa named highest-risk county; ≈89,000 households projected affected; KSh 113 M anticipatory action + KSh 1.3 bn response; five displacement sites in Garissa Town.
-
-## Community early-warning actions
-- Before: know your evacuation site; raise food, seed, documents; clear drains; build bunds; move livestock to higher ground; vaccinate livestock against RVF; store clean water and chlorine tablets; follow KMD/NDMA/County SMS alerts.
-- During: never cross a flowing lagha or flooded road (30 cm of moving water can knock you down, 60 cm can float a vehicle); move to higher ground; keep children away from water; boil or chlorinate water; report to 1199 (Kenya Red Cross).
-- After: avoid stagnant water (cholera, malaria, dengue, RVF); report sick animals; repair water pans and bunds; replant with drought-tolerant crops.
-
-## Drought side of the story (NDMA Oct 2024 bulletin)
-- October 2024: only 16.5 mm rain (−68% vs long-term average); VCI 70 but severe deficits in Sankuri, Saka, Nanighi; households walked 10.3 km to water; livestock trekking 18.7 km; water sources: boreholes 47%, Tana 30%, water pans 17%, shallow wells/Benane springs 6%. Flood water harvested in pans and sand dams directly reduces these distances.
-
-## Emergency contacts
-- Kenya Red Cross toll-free 1199; Police 999/112; KMD Garissa County Director of Meteorology: cdmgarissa@meteo.go.ke; County GIS: gis@garissa.go.ke; County GIS portal: https://gis.garissa.go.ke/portal/home/
+## Where to Plant Trees in Garissa Town (Top 12 Priority Zones)
+- **Total Priority Zone Area:** 90.93 ha across 12 spatially distributed non-building zones targeting **27,279 drought-tolerant native seedlings** (300 seedlings/ha).
+- **Local Land-Use Synergies:** Makhanu Phase Two (Open Green Spaces + roadside Bioretention), Riig Phase I & Makhanu Phase I (Green Corridors along proposed roads), Schools & Health Facilities (shade parks & Moringa/fruit gardens), Northern Laghas (River & Stream Renaturation).
+- **Recommended Species (English / Somali):**
+  - *Acacia tortilis* (Qudhac / Abaq) — ultra drought-tolerant shade & fodder
+  - *Azadirachta indica* (Geed Hindi / Neem) — fast urban cooling shade canopy
+  - *Tamarindus indica* (Raqay) — long-lived park & mosque shade + fruit
+  - *Ziziphus mauritiana* (Gob) — hardy semi-arid fruit tree for households
+  - *Moringa oleifera* (Moringa) — fast-growing nutrition tree for schools & clinics
+  - *Hyphaene compressa* (Baar / Doum Palm) — Tana riverbank stabilizer
+- **Somali Community & Cultural Context:** Tree planting and protecting shared water/grazing corridors align deeply with Islamic environmental stewardship (*Khalifa* — trusteeship of Earth, and *Sadaqah Jariyah* — ongoing charity from planting a tree that shades people, birds, or livestock). Community-led early warning works through Mosque loudspeakers, Ward Disaster Committees, pastoralist scouts, and local radio (Star FM, Frontier FM) in Af-Soomaali.

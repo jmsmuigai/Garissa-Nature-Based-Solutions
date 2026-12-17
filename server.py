@@ -1,209 +1,431 @@
 #!/usr/bin/env python3
 """
-Garissa NBSOS — local web server + secure AI gateway
-=====================================================
-Serves the NBSOS website on http://localhost:8000 and proxies all Gemini calls
-so the API key NEVER reaches the browser.
-
-Run:   python3 server.py            (or double-click Start_NBSOS.command on macOS)
-Key:   read from env GEMINI_API_KEY / GOOGLE_API_KEY, or from NBSOS/.env or ../.env
-Only the Python standard library is used - no installs needed.
-
-Endpoints
-  GET  /api/status                 -> is AI configured? which model?
-  POST /api/chat       {messages, lang}          -> multilingual assistant (EN / SO / SW)
-  POST /api/translate  {text, target}            -> Gemini translation (Somali / Kiswahili)
-  GET  /api/briefing?lang=en|so|sw               -> AI early-warning briefing from live ECMWF/GFS data (cached 3 h)
-  POST /api/generate-image {key, prompt}         -> Gemini image generation -> assets/generated/<key>.png
-  GET  /api/feeds                                -> curated + live humanitarian feeds (ReliefWeb, GDACS) (cached 1 h)
+Garissa County Nature-Based Solutions (NBSOS) — FastAPI Web Portal & Agentic AI Server
+Directorate of ICT and GIS, County Government of Garissa (james.mukoma@garissa.go.ke)
+--------------------------------------------------------------------------------------
+Features:
+  - Serves the full mobile-first bilingual (English + Af-Soomaali) web portal
+  - Agentic Gemini AI (/api/agent, /api/chat) with spatial data tool-grounding &
+    automatic local Ollama fallback (gemma4:e4b / qwen3.5:9b)
+  - Real-time English <-> Af-Soomaali translation (/api/translate)
+  - Live Open-Meteo + GloFAS early warning & Gemini community briefing (/api/briefing)
+  - Live Google Earth Engine (garissadrm) Sentinel-2 NDVI & CHIRPS summary (/api/gee/summary)
+  - Downloadable PDF Reports & CSV exports (/api/report/analysis, /api/report/tree-planting)
+  - Live ReliefWeb & GDACS humanitarian feeds (/api/feeds)
 """
-import json, os, re, sys, time, base64, threading, webbrowser, urllib.request, urllib.parse, ssl
-from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+
+import os
+import json
+import time
+import urllib.request
+import urllib.parse
+import xml.etree.ElementTree as ET
 from pathlib import Path
-from datetime import datetime, timezone
+from typing import Optional, List, Dict, Any
+
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parent
-PORT = int(os.environ.get("NBSOS_PORT", "8000"))
-CACHE = ROOT / "data" / "cache"; CACHE.mkdir(parents=True, exist_ok=True)
-GEN = ROOT / "assets" / "generated"; GEN.mkdir(parents=True, exist_ok=True)
-TEXT_MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash", "gemini-2.5-pro"] if m]
-IMAGE_MODELS = [m for m in [os.environ.get("GEMINI_IMAGE_MODEL"), "gemini-2.5-flash-image", "gemini-2.5-flash-image-preview", "gemini-2.0-flash-preview-image-generation"] if m]
-LANG_NAME = {"en": "English", "so": "Somali (Af-Soomaali)", "sw": "Kiswahili"}
+DATA_DIR = ROOT / "data"
+CACHE_DIR = DATA_DIR / "cache"
+REPORT_DIR = ROOT / "assets" / "reports"
+CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-def load_key():
-    for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY"):
-        if os.environ.get(k): return os.environ[k].strip()
-    for p in (ROOT / ".env", ROOT.parent / ".env"):
-        if p.exists():
-            for line in p.read_text(errors="ignore").splitlines():
-                m = re.match(r"\s*(GEMINI_API_KEY|GOOGLE_API_KEY)\s*=\s*['\"]?([^'\"\s]+)", line)
-                if m: return m.group(2)
+
+def load_env_file():
+    for candidate in (ROOT / ".env", ROOT.parent / ".env"):
+        if candidate.exists():
+            for line in candidate.read_text(encoding="utf-8", errors="ignore").splitlines():
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+                if k and k not in os.environ:
+                    os.environ[k] = v
+
+
+load_env_file()
+
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or ""
+GEMINI_MODELS = [
+    os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
+    "gemini-2.0-flash",
+    "gemini-2.5-pro",
+]
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
+OLLAMA_MODELS = ["gemma4:e4b", "qwen3.5:9b", "my-assistant:latest"]
+GEE_PROJECT = os.environ.get("GEE_PROJECT", "garissadrm")
+
+
+def load_json_safe(path: Path, default=None):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default if default is not None else {}
+
+
+FINAL_STATS = load_json_safe(DATA_DIR / "final_nbsos_stats.json", {})
+TREE_ZONES = load_json_safe(DATA_DIR / "tree_planting_zones.json", [])
+GT_AUDIT = load_json_safe(DATA_DIR / "groundtruthing_audit.json", {})
+KNOWLEDGE_BASE = (DATA_DIR / "knowledge_base.md").read_text(encoding="utf-8") if (DATA_DIR / "knowledge_base.md").exists() else ""
+
+app = FastAPI(
+    title="Garissa County NBSOS Portal API",
+    description="Nature-Based Solutions, Early Warning & Spatial Intelligence API — County Government of Garissa",
+    version="2.0.0",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# -------------------- AGENT TOOLS & LLM HELPERS --------------------
+def build_spatial_context(user_query: str) -> str:
+    """Agentic retrieval: inspects the user's question and pulls exact matching spatial slices."""
+    q = user_query.lower()
+    slices = []
+    if any(w in q for w in ("tree", "plant", "dhir", "geed", "seedling", "green", "park", "shade")):
+        top5 = TREE_ZONES[:6]
+        slices.append("TOP PRIORITY TREE-PLANTING ZONES IN GARISSA TOWN:\n" + json.dumps(top5, indent=1))
+    if any(w in q for w in ("prosopis", "mathenge", "yuhuud", "ground", "verify", "school", "hospital", "clinic", "borehole", "building")):
+        slices.append("GROUND-TRUTHING & INSTITUTIONAL AUDIT:\n" + json.dumps({
+            "summary": FINAL_STATS.get("groundtruthing", {}),
+            "top_schools": GT_AUDIT.get("top_schools", [])[:6],
+            "top_health": GT_AUDIT.get("top_health", [])[:5],
+        }, indent=1))
+    if any(w in q for w in ("scenario", "mca", "flood", "heat", "erosion", "biodiversity", "catchment", "daad", "kulayl")):
+        slices.append("MCA SCENARIOS & CATCHMENT SUMMARY:\n" + json.dumps({
+            "mca_scenarios": FINAL_STATS.get("mca_scenarios", {}),
+            "catchment_summary": FINAL_STATS.get("catchment_summary", {}),
+        }, indent=1))
+    if not slices:
+        slices.append("CORE VERIFIED SUMMARY:\n" + json.dumps({
+            "metadata": FINAL_STATS.get("metadata", {}),
+            "groundtruthing": FINAL_STATS.get("groundtruthing", {}),
+            "tree_planting_summary": FINAL_STATS.get("tree_planting_summary", {}),
+        }, indent=1))
+    return "\n\n".join(slices)
+
+
+def call_gemini(prompt: str, system_instruction: str) -> Optional[Dict[str, str]]:
+    if not GEMINI_API_KEY:
+        return None
+    for model in GEMINI_MODELS:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={urllib.parse.quote(GEMINI_API_KEY)}"
+            payload = {
+                "system_instruction": {"parts": [{"text": system_instruction}]},
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.35, "maxOutputTokens": 1200},
+            }
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            return {"text": text, "engine": f"gemini:{model}"}
+        except Exception:
+            continue
     return None
-API_KEY = load_key()
 
-def http_json(url, payload=None, timeout=60, headers=None):
-    data = json.dumps(payload).encode() if payload is not None else None
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "User-Agent": "Garissa-NBSOS/1.0", **(headers or {})})
-    with urllib.request.urlopen(req, timeout=timeout, context=ssl.create_default_context()) as r:
-        return json.loads(r.read().decode())
 
-def gemini(contents, system=None, models=None, gen_cfg=None):
-    if not API_KEY: raise RuntimeError("No Gemini API key found. Add GEMINI_API_KEY=... to NBSOS/.env")
-    last = None
-    for m in (models or TEXT_MODELS):
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={API_KEY}"
-        body = {"contents": contents}
-        if system: body["systemInstruction"] = {"parts": [{"text": system}]}
-        if gen_cfg: body["generationConfig"] = gen_cfg
+def call_ollama(prompt: str, system_instruction: str) -> Optional[Dict[str, str]]:
+    for model in OLLAMA_MODELS:
         try:
-            return m, http_json(url, body, timeout=90)
-        except Exception as e:
-            last = e; continue
-    raise RuntimeError(f"Gemini request failed on all models: {last}")
+            payload = {
+                "model": model,
+                "messages": [
+                    {"role": "system", "content": system_instruction},
+                    {"role": "user", "content": prompt},
+                ],
+                "stream": False,
+            }
+            req = urllib.request.Request(
+                f"{OLLAMA_URL}/api/chat",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            text = data.get("message", {}).get("content", "").strip()
+            if text:
+                return {"text": text, "engine": f"ollama:{model}"}
+        except Exception:
+            continue
+    return None
 
-def text_of(resp):
-    try: return "".join(p.get("text", "") for p in resp["candidates"][0]["content"]["parts"])
-    except Exception: return ""
 
-def knowledge():
-    """System prompt grounded in the project's own computed statistics + knowledge base."""
-    kb = (ROOT / "data" / "knowledge_base.md").read_text(encoding="utf-8") if (ROOT / "data" / "knowledge_base.md").exists() else ""
-    st = (ROOT / "data" / "stats.json").read_text(encoding="utf-8") if (ROOT / "data" / "stats.json").exists() else "{}"
-    return ("You are 'Garissa NBSOS Assistant' (Msaidizi / Kaaliye), the multilingual AI helper of the Garissa County "
-            "Nature-Based Solutions Opportunity Scan platform (County Government of Garissa with World Bank GFDRR, "
-            "University of Turku, ESA, UNEP, NDMA and Kenya Red Cross). Audience: residents, farmers, pastoralists, "
-            "county officers and partners. Rules: (1) Be factual; use ONLY the facts below or clearly general knowledge; "
-            "say when you are unsure. (2) Reply in the SAME language as the user (English, Somali or Kiswahili); if the "
-            "user selected a language, use it. Use simple words for community members. (3) For life-safety questions give "
-            "clear actions and remind people to follow NDMA, KMD, Kenya Red Cross and County Disaster Management "
-            "instructions (Kenya Red Cross toll-free 1199). (4) Keep answers under 180 words unless asked for detail; use "
-            "short bullet points. (5) Never invent statistics.\n\n=== PROJECT STATISTICS (computed) ===\n" + st[:12000] +
-            "\n\n=== KNOWLEDGE BASE ===\n" + kb[:20000])
+def ask_ai(prompt: str, system_instruction: str) -> Dict[str, str]:
+    res = call_gemini(prompt, system_instruction)
+    if res:
+        return res
+    res = call_ollama(prompt, system_instruction)
+    if res:
+        return res
+    return {
+        "text": (
+            "Offline Knowledge Mode: Garissa Town has 1,032.8 ha of verified NbS creation potential "
+            "(Open Green Spaces dominate 59%–78% across scenarios), 979.7 ha of 1,500-yr floodplain protection, "
+            "and 12 priority tree-planting zones (90.9 ha, 27,279 native seedlings like Qudhac, Neem, Raqay, and Moringa). "
+            "Configure GEMINI_API_KEY in .env or start local Ollama for live conversational guidance."
+        ),
+        "engine": "offline-fallback",
+    }
 
-def open_meteo_snapshot():
-    pts = {"Garissa Town": (-0.4536, 39.646), "Mt Kenya": (-0.25, 37.55), "Aberdares": (-0.6, 36.7), "Dadaab": (0.06, 40.31)}
-    out = {}
-    for n, (la, lo) in pts.items():
-        u = ("https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&daily=precipitation_sum,precipitation_probability_max"
-             "&models=ecmwf_ifs025,gfs_seamless&forecast_days=14&timezone=Africa%%2FNairobi" % (la, lo))
-        try:
-            d = http_json(u, timeout=30)["daily"]
-            e = [x or 0 for x in d.get("precipitation_sum_ecmwf_ifs025", [])]; g = [x or 0 for x in d.get("precipitation_sum_gfs_seamless", [])]
-            out[n] = {"dates": d["time"], "ecmwf_mm": e, "gfs_mm": g, "ecmwf_7d": round(sum(e[:7]), 1), "gfs_7d": round(sum(g[:7]), 1),
-                      "ecmwf_14d": round(sum(e), 1), "gfs_14d": round(sum(g), 1)}
-        except Exception as ex:
-            out[n] = {"error": str(ex)}
+
+# -------------------- API SCHEMAS --------------------
+class ChatRequest(BaseModel):
+    message: str
+    lang: str = "bi"  # en | so | bi (English + Somali together)
+    history: Optional[List[Dict[str, str]]] = None
+
+
+class TranslateRequest(BaseModel):
+    text: str
+    target_lang: str = "so"
+
+
+# -------------------- API ROUTES --------------------
+@app.get("/api/status")
+def api_status():
+    ollama_ok = False
+    try:
+        with urllib.request.urlopen(f"{OLLAMA_URL}/api/tags", timeout=2) as r:
+            ollama_ok = r.status == 200
+    except Exception:
+        pass
+
+    gee_ok = False
+    try:
+        import ee
+        ee.Initialize(project=GEE_PROJECT)
+        gee_ok = True
+    except Exception:
+        pass
+
+    return {
+        "status": "ok",
+        "owner": "County Government of Garissa",
+        "directorate": "Directorate of ICT and GIS",
+        "contact": "james.mukoma@garissa.go.ke",
+        "gemini_configured": bool(GEMINI_API_KEY),
+        "ollama_available": ollama_ok,
+        "gee_available": gee_ok,
+        "gee_project": GEE_PROJECT,
+        "datasets_loaded": {
+            "mca_scenarios": len(FINAL_STATS.get("mca_scenarios", {})),
+            "tree_planting_zones": len(TREE_ZONES),
+            "urban_buildings_fixed": FINAL_STATS.get("metadata", {}).get("buildings_count", 0),
+        },
+    }
+
+
+@app.post("/api/agent")
+@app.post("/api/chat")
+def api_agent(req: ChatRequest):
+    lang_directive = {
+        "en": "Respond clearly in English. Be practical, accurate, and cite exact Garissa NBSOS figures.",
+        "so": "Ku jawaab Af-Soomaali sax ah, fudud, oo la jaanqaadaya dhaqanka iyo deegaanka bulshada Garissa (isticmaal erayo sida Laga/Togga, Webiga Tana, Mathenge/Geed-yuhuud, Dhir-beeris, Digniin Hore).",
+        "bi": "Respond bilingually: provide a concise, actionable answer in **English**, followed immediately by a clear **Af-Soomaali** summary for Garissa community members.",
+    }.get(req.lang, "Respond clearly in English with a brief Af-Soomaali summary.")
+
+    spatial_slice = build_spatial_context(req.message)
+    sys_prompt = (
+        "You are the Official Garissa County NBSOS & Early Warning AI Advisor, operated by the Directorate of ICT and GIS, "
+        "County Government of Garissa. Your mission is to equip the people of Garissa with knowledge, practical skills, and "
+        "community-led Nature-Based Solutions before disasters occur. NEVER exaggerate or invent statistics; ONLY quote numbers "
+        "from the verified Final December 2026 spatial data below. Give step-by-step, locally viable guidance.\n\n"
+        f"{lang_directive}\n\n"
+        f"=== VERIFIED KNOWLEDGE BASE ===\n{KNOWLEDGE_BASE[:6000]}\n\n"
+        f"=== LIVE SPATIAL QUERY RESULT ===\n{spatial_slice[:5000]}"
+    )
+
+    conv_text = ""
+    if req.history:
+        for turn in req.history[-6:]:
+            role = turn.get("role", "user")
+            conv_text += f"{role.upper()}: {turn.get('content', '')}\n"
+    conv_text += f"USER: {req.message}"
+
+    result = ask_ai(conv_text, sys_prompt)
+    return {
+        "reply": result["text"],
+        "engine": result["engine"],
+        "lang": req.lang,
+        "grounded_data": True,
+    }
+
+
+@app.post("/api/translate")
+def api_translate(req: TranslateRequest):
+    target_name = "natural, culturally appropriate Somali (Af-Soomaali) used in Garissa County, Kenya" if req.target_lang == "so" else "clear English"
+    sys_prompt = (
+        f"Translate the following text into {target_name}. Preserve all numbers, place names (Garissa, Tana River, Makhanu, Riig, Lagha), "
+        "and scientific accuracy. Output ONLY the translated text."
+    )
+    result = ask_ai(req.text[:4000], sys_prompt)
+    return {"translated": result["text"], "engine": result["engine"], "target_lang": req.target_lang}
+
+
+@app.get("/api/briefing")
+def api_briefing(lang: str = Query("bi")):
+    cache_file = CACHE_DIR / f"briefing_{lang}.json"
+    if cache_file.exists() and (time.time() - cache_file.stat().st_mtime) < 10800:
+        return json.loads(cache_file.read_text(encoding="utf-8"))
+
+    # Fetch live Open-Meteo 14-day rainfall & temperature for Garissa Town (-0.4532, 39.6461)
+    weather_summary = {}
+    try:
+        url = (
+            "https://api.open-meteo.com/v1/forecast?"
+            "latitude=-0.4532&longitude=39.6461"
+            "&daily=precipitation_sum,temperature_2m_max&forecast_days=14&timezone=Africa%2FNairobi"
+        )
+        with urllib.request.urlopen(url, timeout=10) as r:
+            w = json.loads(r.read().decode("utf-8"))
+        daily = w.get("daily", {})
+        rain = daily.get("precipitation_sum", [])
+        tmax = daily.get("temperature_2m_max", [])
+        weather_summary = {
+            "total_14d_rain_mm": round(sum(x or 0 for x in rain), 1),
+            "peak_day_rain_mm": round(max((x or 0 for x in rain), default=0), 1),
+            "max_temp_c": round(max((x or 0 for x in tmax), default=36), 1),
+            "dates": daily.get("time", [])[:7],
+            "rain_7d": rain[:7],
+        }
+    except Exception:
+        weather_summary = {"total_14d_rain_mm": None, "note": "Live Open-Meteo unreachable"}
+
+    prompt = (
+        f"Live 14-day Open-Meteo forecast for Garissa Town: {json.dumps(weather_summary)}. "
+        "Write a calm, practical 4-bullet Community Early Warning & Action Briefing (flood/lagha alert level, heat stress guidance, "
+        "tree-watering/zai-pit readiness, and River Tana watch). Do not exaggerate."
+    )
+    sys_p = (
+        "You are the Garissa County Early Warning Officer. "
+        + ("Provide English + Af-Soomaali." if lang == "bi" else ("Write in Af-Soomaali." if lang == "so" else "Write in English."))
+    )
+    res = ask_ai(prompt, sys_p)
+    out = {"briefing": res["text"], "engine": res["engine"], "weather": weather_summary, "updated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    cache_file.write_text(json.dumps(out, indent=2), encoding="utf-8")
     return out
 
-def cached(name, ttl, fn):
-    p = CACHE / name
-    if p.exists() and time.time() - p.stat().st_mtime < ttl:
-        return json.loads(p.read_text())
-    v = fn()
-    if v.get('ok', True): p.write_text(json.dumps(v))
-    return v
 
-class Handler(SimpleHTTPRequestHandler):
-    def __init__(self, *a, **k): super().__init__(*a, directory=str(ROOT), **k)
-    def log_message(self, fmt, *args):
-        if args and "/api/" in str(args[0]): sys.stderr.write("[api] " + (fmt % args) + "\n")
-    def end_headers(self):
-        self.send_header("Cache-Control", "no-cache"); super().end_headers()
-    def _json(self, obj, code=200):
-        b = json.dumps(obj, ensure_ascii=False).encode("utf-8")
-        self.send_response(code); self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
-    def _body(self):
-        n = int(self.headers.get("Content-Length", 0) or 0)
-        return json.loads(self.rfile.read(n).decode() or "{}") if n else {}
-    def do_GET(self):
-        path = urllib.parse.urlparse(self.path)
-        q = urllib.parse.parse_qs(path.query)
-        if path.path == "/": self.path = "/index.html"
-        if path.path == "/api/status":
-            return self._json({"ai": bool(API_KEY), "text_models": TEXT_MODELS, "image_models": IMAGE_MODELS, "time": datetime.now(timezone.utc).isoformat()})
-        if path.path == "/api/briefing":
-            lang = (q.get("lang", ["en"])[0])[:2]
-            try:
-                def mk():
-                    snap = open_meteo_snapshot()
-                    prompt = ("Using this live 14-day forecast (mm/day) from the European ECMWF IFS and American GFS models, write a short "
-                              f"early-warning briefing for Garissa County in {LANG_NAME.get(lang,'English')}. Include: 1) expected rain in Garissa "
-                              "(next 7 and 14 days, where models agree/disagree), 2) upper Tana catchment (Mt Kenya/Aberdares) rain and what it "
-                              "means for Seven Forks dam spill risk and river flooding at Garissa 2.5-5 days later, 3) flash-flood risk on laghas, "
-                              "4) three concrete community actions. Max 170 words, plain language, headings in bold.\n\nDATA:\n" + json.dumps(snap))
-                    m, r = gemini([{"role": "user", "parts": [{"text": prompt}]}], system=knowledge())
-                    return {"model": m, "lang": lang, "generated": datetime.now(timezone.utc).isoformat(), "text": text_of(r), "data": snap}
-                return self._json(cached(f"briefing_{lang}.json", 3 * 3600, mk))
-            except Exception as e:
-                return self._json({"error": str(e)}, 503)
-        if path.path == "/api/feeds":
-            def mk():
-                items = []
-                try:
-                    u = ("https://api.reliefweb.int/v1/reports?appname=garissa-county-nbsos&limit=12&sort[]=date:desc"
-                         "&query[value]=Garissa%20OR%20%22Tana%20River%22%20flood&fields[include][]=title&fields[include][]=url"
-                         "&fields[include][]=date.created&fields[include][]=source.shortname")
-                    for d in http_json(u, timeout=25).get("data", []):
-                        f = d.get("fields", {})
-                        items.append({"source": "ReliefWeb · " + ", ".join(s.get("shortname", "") for s in f.get("source", [])[:2]),
-                                      "title": f.get("title"), "url": f.get("url"), "date": f.get("date", {}).get("created", "")[:10]})
-                except Exception as e:
-                    items.append({"source": "ReliefWeb", "title": f"Live feed unavailable ({e.__class__.__name__}) – showing curated items", "url": "https://reliefweb.int/country/ken", "date": ""})
-                try:
-                    req = urllib.request.Request("https://www.gdacs.org/xml/rss.xml", headers={"User-Agent": "Garissa-NBSOS/1.0"})
-                    xml = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
-                    for it in re.findall(r"<item>(.*?)</item>", xml, re.S):
-                        t = re.search(r"<title>(.*?)</title>", it, re.S); l = re.search(r"<link>(.*?)</link>", it, re.S); d = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
-                        if t and re.search(r"Kenya|Somalia|Ethiopia", t.group(1)):
-                            items.append({"source": "GDACS", "title": re.sub(r"<!\[CDATA\[|\]\]>", "", t.group(1)), "url": l.group(1) if l else "https://www.gdacs.org", "date": d.group(1)[:16] if d else ""})
-                except Exception:
-                    pass
-                ok = any(i.get("url") and "unavailable" not in i.get("title", "") for i in items)
-                return {"generated": datetime.now(timezone.utc).isoformat(), "items": items, "ok": ok}
-            return self._json(cached("feeds.json", 3600, mk))
-        return super().do_GET()
-    def do_POST(self):
-        path = urllib.parse.urlparse(self.path).path
-        try:
-            b = self._body()
-            if path == "/api/chat":
-                msgs = b.get("messages", [])[-12:]; lang = b.get("lang", "auto")
-                contents = [{"role": "model" if m.get("role") in ("assistant", "model") else "user", "parts": [{"text": str(m.get("content", ""))[:4000]}]} for m in msgs]
-                sys_p = knowledge() + (f"\n\nThe user selected language: {LANG_NAME.get(lang)}. Reply in it." if lang in LANG_NAME else "")
-                m, r = gemini(contents, system=sys_p, gen_cfg={"temperature": 0.4, "maxOutputTokens": 900})
-                return self._json({"model": m, "reply": text_of(r)})
-            if path == "/api/translate":
-                tgt = LANG_NAME.get(b.get("target", "so"), b.get("target", "Somali"))
-                prompt = (f"Translate the following public-information text for Garissa County communities into natural, correct {tgt}. "
-                          "Keep Markdown/HTML tags, numbers, place names and organisation names unchanged. Return ONLY the translation.\n\n" + str(b.get("text", ""))[:20000])
-                m, r = gemini([{"role": "user", "parts": [{"text": prompt}]}], gen_cfg={"temperature": 0.2})
-                return self._json({"model": m, "translation": text_of(r)})
-            if path == "/api/generate-image":
-                key = re.sub(r"[^a-z0-9_\-]", "", str(b.get("key", "image")).lower())[:60] or "image"
-                prompt = str(b.get("prompt", ""))[:2000]
-                m, r = gemini([{"role": "user", "parts": [{"text": prompt}]}], models=IMAGE_MODELS, gen_cfg={"responseModalities": ["TEXT", "IMAGE"]})
-                for p in r["candidates"][0]["content"]["parts"]:
-                    if "inlineData" in p:
-                        raw = base64.b64decode(p["inlineData"]["data"]); ext = "png" if "png" in p["inlineData"].get("mimeType", "png") else "jpg"
-                        (GEN / f"{key}.{ext}").write_bytes(raw)
-                        man = GEN / "manifest.json"; mf = json.loads(man.read_text()) if man.exists() else {}
-                        mf[key] = {"file": f"assets/generated/{key}.{ext}", "prompt": prompt, "model": m, "generated": datetime.now(timezone.utc).isoformat()}
-                        man.write_text(json.dumps(mf, indent=1))
-                        return self._json({"ok": True, "file": mf[key]["file"], "model": m})
-                return self._json({"ok": False, "error": "Model returned no image", "text": text_of(r)}, 502)
-            return self._json({"error": "unknown endpoint"}, 404)
-        except Exception as e:
-            return self._json({"error": str(e)}, 503)
+@app.get("/api/gee/summary")
+def api_gee_summary():
+    """Live Google Earth Engine (garissadrm) Sentinel-2 NDVI & CHIRPS rainfall snapshot."""
+    cache_file = CACHE_DIR / "gee_summary.json"
+    if cache_file.exists() and (time.time() - cache_file.stat().st_mtime) < 21600:
+        return json.loads(cache_file.read_text(encoding="utf-8"))
+
+    try:
+        import ee
+        ee.Initialize(project=GEE_PROJECT)
+        aoi = ee.Geometry.Rectangle([39.6272, -0.4975, 39.7067, -0.3803])
+        # Recent 90-day Sentinel-2 SR median NDVI
+        end = ee.Date(time.strftime("%Y-%m-%d", time.gmtime()))
+        start = end.advance(-90, "day")
+        s2 = (
+            ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
+            .filterBounds(aoi)
+            .filterDate(start, end)
+            .filter(ee.Filter.lt("CLOUDY_PIXEL_PERCENTAGE", 30))
+        )
+        count = s2.size().getInfo()
+        ndvi_mean = None
+        if count > 0:
+            ndvi = s2.median().normalizedDifference(["B8", "B4"]).rename("NDVI")
+            ndvi_mean = ndvi.reduceRegion(ee.Reducer.mean(), aoi, 30, maxPixels=1e7).get("NDVI").getInfo()
+
+        # CHIRPS 30-day rainfall total
+        chirps = (
+            ee.ImageCollection("UCSB-CHG/CHIRPS/DAILY")
+            .filterBounds(aoi)
+            .filterDate(end.advance(-30, "day"), end)
+            .sum()
+        )
+        rain_30d = chirps.reduceRegion(ee.Reducer.mean(), aoi, 5000, maxPixels=1e6).get("precipitation").getInfo()
+
+        out = {
+            "status": "live",
+            "project": GEE_PROJECT,
+            "aoi": "Garissa Urban AOI (91.6 km²)",
+            "sentinel2_scenes_90d": count,
+            "mean_ndvi_90d": round(float(ndvi_mean), 3) if ndvi_mean is not None else None,
+            "chirps_30d_rain_mm": round(float(rain_30d), 1) if rain_30d is not None else None,
+            "note": "High NDVI along River Tana (>0.45) must be field-checked for invasive Prosopis juliflora (Mathenge).",
+            "updated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+        cache_file.write_text(json.dumps(out, indent=2), encoding="utf-8")
+        return out
+    except Exception as e:
+        return {
+            "status": "offline-fallback",
+            "project": GEE_PROJECT,
+            "error": str(e)[:180],
+            "note": "Use gee/garissa_nbsos_final_gee.js in Google Earth Engine Code Editor or run earthengine authenticate.",
+        }
+
+
+@app.get("/api/feeds")
+def api_feeds():
+    cache_file = CACHE_DIR / "feeds.json"
+    if cache_file.exists() and (time.time() - cache_file.stat().st_mtime) < 3600:
+        return json.loads(cache_file.read_text(encoding="utf-8"))
+    items = []
+    try:
+        with urllib.request.urlopen("https://www.gdacs.org/xml/rss.xml", timeout=8) as r:
+            root = ET.fromstring(r.read())
+        for it in root.findall(".//item"):
+            title = (it.findtext("title") or "").strip()
+            if any(k in title.lower() for k in ("kenya", "somalia", "ethiopia", "tana", "flood", "drought")):
+                items.append({
+                    "source": "GDACS",
+                    "title": title,
+                    "link": it.findtext("link") or "",
+                    "date": it.findtext("pubDate") or "",
+                })
+            if len(items) >= 8:
+                break
+    except Exception:
+        pass
+    out = {"items": items, "updated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    cache_file.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    return out
+
+
+@app.get("/api/report/{kind}")
+def api_report(kind: str):
+    if kind == "analysis":
+        p = REPORT_DIR / "Garissa_NBSOS_Final_Data_Analysis_Report.pdf"
+    elif kind == "tree-planting":
+        p = REPORT_DIR / "Garissa_Town_Tree_Planting_Action_Plan.pdf"
+    else:
+        raise HTTPException(status_code=404, detail="Unknown report type")
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="Report PDF not generated yet")
+    return FileResponse(path=str(p), media_type="application/pdf", filename=p.name)
+
+
+# Mount static files at root (must be last so /api/* routes take priority)
+app.mount("/", StaticFiles(directory=str(ROOT), html=True), name="static")
 
 if __name__ == "__main__":
-    print("=" * 64)
-    print(" Garissa NBSOS platform  ->  http://localhost:%d" % PORT)
-    print(" AI gateway: %s" % ("ON (key loaded, model chain: %s)" % ", ".join(TEXT_MODELS) if API_KEY else "OFF - add GEMINI_API_KEY to NBSOS/.env"))
-    print(" Press Ctrl+C to stop.")
-    print("=" * 64)
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    if "--no-browser" not in sys.argv:
-        threading.Timer(1.2, lambda: webbrowser.open(f"http://localhost:{PORT}/index.html")).start()
-    try: srv.serve_forever()
-    except KeyboardInterrupt: print("\nStopped.")
+    import uvicorn
+    port = int(os.environ.get("NBSOS_PORT", "8000"))
+    print(f"Garissa County NBSOS Portal running at http://127.0.0.1:{port}")
+    uvicorn.run("server:app", host="127.0.0.1", port=port, reload=False)
